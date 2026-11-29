@@ -1,0 +1,47 @@
+#include "common.h"
+
+typedef struct { u8 pad[0x98]; void *f98; } E1B50;
+extern s32 *D_8004A7C4;
+extern void *D_800DEF90[], *D_800DF150[];
+extern E1B50 *D_800E1B50[];
+extern s32 D_800E8920[], D_800E98E0[];
+extern f32 D_800E3210[], D_800E3750[], D_800E3C90[], D_800E64D0[], D_800E6690[], D_800E6850[], D_800E6A10[];
+extern u8 D_801F41B4[];
+extern f32 D_801F4A40, D_801F4A44, D_801F4A48;
+extern void func_800B6A2C(void), func_801E3244(void);
+extern void func_8000B6BC(s32), func_800B33F4(void);
+extern void D_801ACF84(s32);
+
+void func_801E2F68(s32 arg0) {
+    D_800DEF90[*D_8004A7C4] = func_800B6A2C;
+    D_800DF150[*D_8004A7C4] = func_801E3244;
+    D_800E1B50[*D_8004A7C4]->f98 = D_801F41B4;
+    D_800E8920[*D_8004A7C4] = 1;
+    func_800B33F4();
+    D_800E98E0[*D_8004A7C4] = 0;
+    func_8000B6BC(1);
+    D_800E8920[*D_8004A7C4] = 0;
+    D_800E64D0[*D_8004A7C4] = D_800E6A10[*D_8004A7C4] * 4.0f;
+    D_800E3210[*D_8004A7C4] = 8.0f;
+    D_800E3750[*D_8004A7C4] = D_801F4A40;
+    D_800E3C90[*D_8004A7C4] = 8.0f;
+    func_8000B6BC(3);
+    D_800E98E0[*D_8004A7C4] = 1;
+    while (D_800E8920[*D_8004A7C4] == 0) {
+        func_8000B6BC(1);
+    }
+    D_800E8920[*D_8004A7C4] = 0;
+    D_800E64D0[*D_8004A7C4] = D_800E6A10[*D_8004A7C4] * 2.0f;
+    D_800E3210[*D_8004A7C4] = 4.0f;
+    D_800E3750[*D_8004A7C4] = D_801F4A44;
+    D_800E3C90[*D_8004A7C4] = 4.0f;
+    while (D_800E8920[*D_8004A7C4] == 0) {
+        func_8000B6BC(1);
+    }
+    func_800B33F4();
+    D_800E6690[*D_8004A7C4] = 0.0f;
+    D_800E64D0[*D_8004A7C4] = D_800E6690[*D_8004A7C4];
+    D_800E6850[*D_8004A7C4] = D_801F4A48;
+    func_8000B6BC(0x3C);
+    D_801ACF84(arg0);
+}

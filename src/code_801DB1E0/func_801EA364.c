@@ -1,0 +1,24 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern f32 D_800E2790[], D_800E6A10[], D_800E6BD0[], D_800EA6E0[], D_800EAA60[], D_800EAC20[], D_800EADE0[], D_800EAFA0[];
+extern s32 D_800E5F90[], D_800E9720[], D_800E98E0[];
+extern f32 D_801F4B60, D_801F4B64;
+extern s32 func_80018A44(s32);
+extern void func_801EA4C0(void);
+
+void func_801EA364(void) {
+    if (func_80018A44(2) == 0) {
+        D_800E6A10[*D_8004A7C4] = -1.0f;
+    } else {
+        D_800E6A10[*D_8004A7C4] = 1.0f;
+    }
+    D_800E9720[*D_8004A7C4] = 0;
+    D_800E98E0[*D_8004A7C4] = D_800E5F90[*D_8004A7C4];
+    D_800EA6E0[*D_8004A7C4] = D_800E6BD0[*D_8004A7C4];
+    D_800EAA60[*D_8004A7C4] = D_801F4B60;
+    D_800EAC20[*D_8004A7C4] = 180.0f;
+    D_800EADE0[*D_8004A7C4] = D_800E6A10[*D_8004A7C4] * D_801F4B64;
+    D_800EAFA0[*D_8004A7C4] = D_800E2790[*D_8004A7C4] - 45.0f;
+    func_801EA4C0();
+}

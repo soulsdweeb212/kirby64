@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern f32 D_800E4010[], D_800E41D0[], D_800E4390[];
+extern f32 D_800E4A90[], D_800E4C50[], D_800E4E10[];
+void func_800B5E14(s32);
+
+void func_800B5FBC(s32 arg0) {
+    D_800E4010[*D_8004A7C4] += D_800E4A90[*D_8004A7C4];
+    D_800E41D0[*D_8004A7C4] += D_800E4C50[*D_8004A7C4];
+    D_800E4390[*D_8004A7C4] += D_800E4E10[*D_8004A7C4];
+    func_800B5E14(arg0);
+}

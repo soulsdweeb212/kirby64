@@ -1,0 +1,39 @@
+#include "common.h"
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    void *unk10;
+    s32 unk14;
+    u16 unk18;
+    u16 unk1A;
+} S_1C;
+extern S_1C D_80124E14[];
+extern u16 D_800E77A0[];
+extern void *D_800DEF90[];
+extern s32 *D_8004A7C4;
+
+void func_800AF980(s32);
+void func_800A9864(s32, s32, s32);
+void func_80118760(s32 *);
+void func_800A9F98(s32, f32);
+void func_800AECC0(f32);
+void func_800AED20(f32);
+
+void func_80118A60(s32 *arg0, u32 arg1) {
+    S_1C *s = &D_80124E14[D_800E77A0[*arg0]];
+
+    func_800AF980(0x17);
+    arg0[0x12] = 0;
+    func_800A9864(s->unk4, 99999, 0x10);
+    func_80118760(arg0);
+    func_800A9F98(s->unk8, arg1);
+    if (s->unkC != 0) {
+        func_800A9F98(s->unkC, arg1);
+    }
+    D_800DEF90[*D_8004A7C4] = s->unk10;
+    func_800AECC0(0.0f);
+    func_800AED20(0.0f);
+}

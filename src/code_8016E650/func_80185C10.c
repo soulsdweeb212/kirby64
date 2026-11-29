@@ -1,0 +1,19 @@
+#include "common.h"
+
+extern s32 func_800A9AA8(s32, s32);
+extern void func_800BA284(s32);
+extern s32 D_800D6B88, D_8018A714, D_8018A718, D_8018A98C;
+extern u8 D_8018EE10, D_8018EE18, D_8018EE44;
+extern s32 D_8018EE48, D_8018EE4C, D_8018EE50, D_8018EE54, D_8018EE58;
+
+void func_80185C10(void) {
+    D_8018EE10 = 0;
+    D_8018EE18 = 0;
+    D_8018EE44 = 0;
+    D_8018EE48 = 666;
+    D_8018EE4C = 666;
+    func_800BA284(D_800D6B88);
+    D_8018EE50 = func_800A9AA8(D_8018A714, 3);
+    D_8018EE54 = func_800A9AA8(D_8018A718, 3);
+    D_8018EE58 = func_800A9AA8(D_8018A98C, 3);
+}

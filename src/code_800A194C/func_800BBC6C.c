@@ -1,0 +1,36 @@
+#include "common.h"
+
+typedef struct { s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20; f32 f24; s32 f28, f2C, f30, f34, f38, f3C; u8 f40[16]; } S;
+extern S *D_800ED4E0;
+extern s32 D_800ED4EC, D_800ED4F4;
+extern s32 D_800BE4EC, D_800BE4FC, D_800BE500, D_800BE504, D_800BE508, D_800BE50C;
+extern s32 D_800BE52C, D_800BE530, D_800BE534, D_800BE538;
+extern s32 D_800D6BB0, D_800D6E4C, D_800D6E54, D_800D6E60, D_800D6E64, D_800D6F38;
+extern f32 D_800D6E50;
+extern u8 D_800D6E20[16];
+extern void func_80018998(s32, void *, s32 *, s32 *);
+extern void func_80018A94(s32);
+
+void func_800BBC6C(void) {
+    s32 i;
+    D_800ED4EC = 0;
+    D_800ED4F4 = 0;
+    func_80018A94(D_800ED4E0->f0);
+    D_800BE4EC = D_800ED4E0->f4;
+    D_800BE500 = D_800BE52C = D_800ED4E0->f8;
+    D_800BE504 = D_800BE530 = D_800ED4E0->fC;
+    D_800BE508 = D_800BE534 = D_800ED4E0->f10;
+    D_800BE50C = D_800BE538 = D_800ED4E0->f14;
+    D_800BE4FC = D_800ED4E0->f1C;
+    D_800D6E4C = D_800ED4E0->f20;
+    D_800D6E50 = D_800ED4E0->f24;
+    D_800D6E54 = D_800ED4E0->f28;
+    D_800D6E60 = D_800ED4E0->f2C;
+    D_800D6E64 = D_800ED4E0->f30;
+    D_800D6BB0 = D_800ED4E0->f34;
+    func_80018998(D_800ED4E0->f38, D_800ED4E0, &D_800BE534, &D_800BE538);
+    for (i = 0; i < 16; i++) {
+        D_800D6E20[i] = D_800ED4E0->f40[i];
+    }
+    D_800D6F38 = D_800ED4E0->f3C;
+}

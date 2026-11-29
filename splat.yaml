@@ -1,0 +1,184 @@
+name: Kirby64 (North America)
+sha1: 6cea2d46b929a3bb347b060a77fccc83526fb855
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: kirby64
+  target_path: baserom.z64
+  elf_path: build/kirby64.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+  ld_script_path: kirby64.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path: [symbol_addrs.txt]
+  reloc_addrs_path: [reloc_addrs.txt]
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+segments:
+- {name: header, type: header, start: 0}
+- {name: ipl3, type: bin, start: 64}
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - [4096, hasm]
+- name: main
+  type: code
+  start: 4192
+  vram: 2147484768
+  follows_vram: entry
+  bss_size: 362928
+  subsegments:
+  - [4192, c, main]
+  - [237392, data]
+  - {type: bss, vram: 2147756944}
+- {type: bin, start: 276368, follows_vram: main}
+- name: code_8009B550
+  type: code
+  start: 276384
+  vram: 2148119888
+  subsegments:
+  - [276384, c, code_8009B550]
+- {type: bin, start: 280368}
+- name: code_800A043C
+  type: code
+  start: 296588
+  vram: 2148140092
+  subsegments:
+  - [296588, c, code_800A043C]
+- {type: bin, start: 297984}
+- name: code_800A194C
+  type: code
+  start: 301980
+  vram: 2148145484
+  subsegments:
+  - [301980, c, code_800A194C]
+- {type: bin, start: 419376}
+- name: code_800F61A0
+  type: code
+  start: 519184
+  vram: 2148491680
+  subsegments:
+  - [519184, c, code_800F61A0]
+- {type: bin, start: 706816}
+- name: code_801290DC
+  type: code
+  start: 727884
+  vram: 2148700380
+  subsegments:
+  - [727884, c, code_801290DC]
+- {type: bin, start: 750080}
+- name: code_80142104
+  type: code
+  start: 959316
+  vram: 2148802820
+  subsegments:
+  - [959316, c, code_80142104]
+- {type: bin, start: 959328}
+- name: code_80143978
+  type: code
+  start: 965576
+  vram: 2148809080
+  subsegments:
+  - [965576, c, code_80143978]
+- {type: bin, start: 965744}
+- name: code_8015110C
+  type: code
+  start: 1017404
+  vram: 2148864268
+  subsegments:
+  - [1017404, c, code_8015110C]
+- {type: bin, start: 1053936}
+- name: code_8015C740
+  type: code
+  start: 1063856
+  vram: 2148910912
+  subsegments:
+  - [1063856, c, code_8015C740]
+- {type: bin, start: 1090208}
+- name: code_80163CC0
+  type: code
+  start: 1093936
+  vram: 2148940992
+  subsegments:
+  - [1093936, c, code_80163CC0]
+- {type: bin, start: 1121264}
+- name: code_8016A974
+  type: code
+  start: 1125316
+  vram: 2148968820
+  subsegments:
+  - [1125316, c, code_8016A974]
+- {type: bin, start: 1131552}
+- name: code_8016E650
+  type: code
+  start: 1137344
+  vram: 2148984400
+  subsegments:
+  - [1137344, c, code_8016E650]
+- {type: bin, start: 1233936}
+- name: code_8018D248
+  type: code
+  start: 1266840
+  vram: 2149110344
+  subsegments:
+  - [1266840, c, code_8018D248]
+- {type: bin, start: 1282384}
+- name: code_80198880
+  type: code
+  start: 1304824
+  vram: 2149156992
+  subsegments:
+  - [1304824, c, code_80198880]
+- {type: bin, start: 1365408}
+- name: code_801D0C60
+  type: code
+  start: 1525568
+  vram: 2149387360
+  subsegments:
+  - [1525568, c, code_801D0C60]
+- {type: bin, start: 1553248}
+- name: code_801DB1E0
+  type: code
+  start: 1883984
+  vram: 2149429728
+  subsegments:
+  - [1883984, c, code_801DB1E0]
+- {type: bin, start: 1982816}
+- name: code_8023D85C
+  type: code
+  start: 1989292
+  vram: 2149832796
+  subsegments:
+  - [1989292, c, code_8023D85C]
+- {type: bin, start: 2056400}
+- name: code_8024EFC4
+  type: code
+  start: 2060820
+  vram: 2149904324
+  subsegments:
+  - [2060820, c, code_8024EFC4]
+- {type: bin, start: 2061648}
+- name: code_80250658
+  type: code
+  start: 2066600
+  vram: 2149910104
+  subsegments:
+  - [2066600, c, code_80250658]
+- {type: bin, start: 2334080}
+- name: code_802963E8
+  type: code
+  start: 2352696
+  vram: 2150196200
+  subsegments:
+  - [2352696, c, code_802963E8]
+- {type: bin, start: 2425504}
+- [33554432]
