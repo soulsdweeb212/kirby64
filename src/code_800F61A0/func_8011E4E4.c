@@ -30,18 +30,3 @@ void func_8011E4E4(s32 arg0) {
 extern s32 D_800D6F10;
 extern s32 D_800D6F18[8];
 
-void func_8011C87C(void) {
-    s32 *p;
-    Struct8012E7C0 *s = &D_8012E7C0;
-
-    s->unk4 = 0;
-    s->unkAC = 0;
-    s->unkA8 = 0;
-    s->unk9C = 0;
-    s->unk98 = 0;
-    s->unk94 = 0;
-    for (p = D_800D6F18; p != D_800D6F18 + 8; p++) {
-        *p = 0;
-    }
-    D_800D6F10 = 0;
-}

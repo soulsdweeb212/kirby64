@@ -8,9 +8,7 @@ extern L *D_8015A570[];
 extern void func_80152B28(void);
 extern void func_8015170C(void);
 
-void func_8018F5BC(void) {
-    D_800DE350[D_8015A560->idx]->cb = func_8015170C;
-}
+void func_8018F5BC(void);
 
 void func_8018F614(void) {
     D_800DE350[D_8015A560->idx]->cb = func_80152B28;
@@ -26,11 +24,3 @@ extern P *D_8015A66C;
 extern S *D_800D799C;
 extern void func_80010988(void);
 
-void func_80190818(void) {
-    u8 *c;
-    if (D_8015A66C != NULL) {
-        c = D_8015A66C->q->r->c;
-        D_800D799C->t->col = (c[0] << 24) | (c[1] << 16) | (c[2] << 8) | 0xFF;
-    }
-    func_80010988();
-}

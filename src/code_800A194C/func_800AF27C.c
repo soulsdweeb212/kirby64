@@ -9,18 +9,7 @@ extern GObj *D_8004A7C4;
 extern u32 D_800DD8D0[];
 void func_8000B6BC(s32);
 
-s32 func_800AF230(void) {
-    u32 *p = &D_800DD8D0[D_8004A7C4->unk0];
-    u32 v = *p;
-    s32 ret;
-    if (v >> 30) {
-        ret = 1;
-        *p = v & 0x3FFFFFFF;
-    } else {
-        ret = 0;
-    }
-    return ret;
-}
+s32 func_800AF230(void);
 
 void func_800AF27C(void) {
     while (!(D_800DD8D0[D_8004A7C4->unk0] & 0xC0000000)) {

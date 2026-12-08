@@ -26,19 +26,7 @@ extern void func_801024E8(void);
 extern void func_80102364(void);
 extern void func_80103B58(s32, s32, s32, s32, s32);
 
-void func_80103DE4(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    S_80103930 s;
-    D_8012BCF8 = &s;
-    s.pos = *arg0;
-    s.rot = *arg1;
-    s.unk34 = arg2;
-    s.unk38 = arg3;
-    s.unk2C = 0;
-    s.unk3C = 0;
-    s.unk44 = func_801024E8;
-    s.unk40 = func_80101BA0;
-    func_80103B58(arg4, arg5, arg6, arg7, arg8);
-}
+void func_80103DE4(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 
 void func_80103F58(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     S_80103930 s;
@@ -54,16 +42,3 @@ void func_80103F58(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg
     func_80103B58(arg3, arg4, arg5, arg6, arg7);
 }
 
-void func_80104010(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    S_80103930 s;
-    D_8012BCF8 = &s;
-    s.pos = *arg0;
-    s.rot = *arg1;
-    s.unk2C = arg2;
-    s.unk34 = arg3;
-    s.unk44 = func_80102364;
-    s.unk40 = func_80101BA0;
-    s.unk38 = 0;
-    s.unk3C = 0;
-    func_80103B58(arg4, arg5, arg6, arg7, arg8);
-}

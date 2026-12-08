@@ -31,26 +31,5 @@ void func_8000A730(GObj *obj, s32 a1, s32 a2, s32 a3, s32 a4) {
     obj->unkE = D_8003DCA8 - 1;
 }
 
-void func_8000A764(GObj *obj, s32 a1, s32 a2, s32 a3, s32 a4) {
-    if (obj == NULL) {
-        obj = D_8004A7C4;
-    }
-    func_8000A730(obj, a1, a2, a3, a4);
-    func_800085F8(obj);
-}
 
-void func_8000A7DC(GObj *obj, s32 a1, s32 a2, s32 a3, GObj *a4) {
-    if (obj == NULL) {
-        obj = D_8004A7C4;
-    }
-    func_8000A730(obj, a1, a4->unk28, a2, a3);
-    func_80008590(obj, (s32)a4);
-}
 
-void func_8000A6D8(GObj *obj, s32 a1, s32 a2, GObj *a3) {
-    if (obj == NULL) {
-        obj = D_8004A7C4;
-    }
-    func_8000A580(obj, a1, a3->unkD, a3->unk28, a2);
-    func_80008590(obj, a3->unk8);
-}

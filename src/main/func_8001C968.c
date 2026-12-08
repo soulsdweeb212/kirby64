@@ -12,18 +12,9 @@ void func_8001C73C(f32 *m, f32 a, f32 b, f32 c);
 void func_8001B5E4(f32 *m, f32 a, f32 b, f32 c);
 void func_8001AE10(f32 *m, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g);
 
-s32 func_80030410(void) {
-    register u32 mask = func_80035360();
-    s32 pri = D_8003FD64->priority;
-    func_80035380(mask);
-    return pri;
-}
+s32 func_80030410(void);
 
-void func_8001C874(s32 arg0, f32 a, f32 b, f32 c) {
-    f32 m[16];
-    func_8001C73C(m, a, b, c);
-    func_80019C60(m, arg0);
-}
+void func_8001C874(s32 arg0, f32 a, f32 b, f32 c);
 
 void func_8001C968(f32 *m, f32 x, f32 y, f32 z, f32 a, f32 b, f32 c, f32 e, f32 f, f32 g) {
     func_8001C73C(m, a, b, c);
@@ -33,8 +24,3 @@ void func_8001C968(f32 *m, f32 x, f32 y, f32 z, f32 a, f32 b, f32 c, f32 e, f32 
     func_8001B5E4(m, e, f, g);
 }
 
-void func_8001AFA4(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g) {
-    f32 m[16];
-    func_8001AE10(m, a, b, c, d, e, f, g);
-    func_80019A30(m, arg0);
-}

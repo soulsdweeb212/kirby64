@@ -42,10 +42,4 @@ void func_80022134(s32 a0, s32 a1, s32 a2, f32 *a3) {
     }
 }
 
-s32 func_80021F80(s32 a0, s32 a1, s32 a2) {
-    return func_80033A40(a0, a1) + a2;
-}
 
-void func_80021618(s32 a0, s32 a1, f32 a2, s32 a3, s32 a4, s32 a5) {
-    func_80021444(a0, a1, (s32)(D_8003F660[a4] * a2), a3, a4, a5);
-}

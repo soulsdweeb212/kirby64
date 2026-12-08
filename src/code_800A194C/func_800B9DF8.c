@@ -14,15 +14,4 @@ s32 func_800B9DF8(s32 a) {
     return 0;
 }
 
-s32 func_800B9F64(s32 a, s32 b) {
-    return (D_800EC9F8[a].f1C >> b) & 1;
-}
 
-s32 func_800B9F90(s32 a, s32 b) {
-    s32 t = D_800D6BA0 | (1 << a);
-    D_800D6BA0 = t;
-    if (b >= 0 && b < 3) {
-        D_800EC9F8[b].f1C = t;
-    }
-    return D_800D6BA0;
-}

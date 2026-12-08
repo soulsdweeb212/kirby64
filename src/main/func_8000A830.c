@@ -24,16 +24,7 @@ void func_80008590(GObj *, s32);
 void func_8000A730(GObj *obj, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_8000B4D4(void *, void *, s32, s32);
 
-void func_8000A888(GObj *obj, u8 link, s32 a2) {
-    if (link >= 0x20) {
-        func_8002309C(D_80040490, link, obj->unk0);
-        while (1) {}
-    }
-    func_800086EC(obj, link);
-    obj->unkD = link;
-    obj->unk28 = a2;
-    func_800085F8(obj);
-}
+void func_8000A888(GObj *obj, u8 link, s32 a2);
 
 void func_8000A830(GObj *obj, s32 a1, s32 a2, s32 a3, GObj *a4) {
     if (obj == NULL) {
@@ -43,14 +34,4 @@ void func_8000A830(GObj *obj, s32 a1, s32 a2, s32 a3, GObj *a4) {
     func_80008590(obj, a4->unk8);
 }
 
-s32 *func_8000B63C(s32 *arg0, s32 arg1) {
-    s32 *ret = NULL;
-    if (arg1 == *arg0) {
-        return arg0;
-    }
-    return ret;
-}
 
-void func_8000B65C(void *arg0, s32 arg1) {
-    func_8000B4D4(arg0, func_8000B63C, arg1, 1);
-}

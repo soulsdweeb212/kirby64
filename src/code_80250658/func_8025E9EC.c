@@ -30,29 +30,5 @@ void func_800B1EC8(s32, void *);
 void func_8019BE94(s32);
 void func_801E63FC(s32);
 
-void func_801E63FC(s32 a) {
-    func_800A447C(D_800DDC50[*D_8004A7C4], 3, &D_801F4510);
-}
 
-void func_801E6564(void) {
-    s32 r = 0;
-    if (D_800E9C60[*D_8004A7C4] != 0) {
-        r = func_801A0D74(0);
-    }
-    if (r == 0) {
-        func_800A447C(D_800DDFD0[*D_8004A7C4], 3, &D_801F451C);
-    }
-    if (D_800E9C60[*D_8004A7C4] != 0) {
-        func_8019BE94(6);
-        func_801E6030();
-    }
-}
 
-void func_801E66E0(s32 a) {
-    if (D_800E9E20[*D_8004A7C4] != 0 && D_800EA520[D_800EA520[*D_8004A7C4]] != 0) {
-        func_800AECC0(D_800D6B10);
-        func_800AED20(D_800D6B10);
-        D_800DDC50[*D_8004A7C4] = 1;
-        func_800B1EC8(D_800DE510[*D_8004A7C4], func_801E63FC);
-    }
-}

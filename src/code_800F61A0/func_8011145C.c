@@ -8,12 +8,7 @@ extern s32 D_8012D58C;
 extern s32 D_8012D918;
 extern s32 D_8012D924;
 
-void func_801114E0(void) {
-    D_8012D580 = D_8012D0C0 = 0x50;
-    D_8012D584 = D_8012D588 = D_8012D58C = 0;
-    D_8012D918 = 0;
-    D_8012D924 = 0xFF800080;
-}
+void func_801114E0(void);
 
 typedef struct {
     s32 unk0;
@@ -47,9 +42,3 @@ void func_8011145C(S8011145C_0 *arg0, S8011145C_1 *arg1) {
     }
 }
 
-void func_80112F70(f32 *m, f32 *o, s16 *v) {
-    f32 x = v[0], y = v[1], z = v[2];
-    o[0] = (m[0] * x + m[4] * y + m[8] * z) + m[12];
-    o[1] = (m[1] * x + m[5] * y + m[9] * z) + m[13];
-    o[2] = (m[2] * x + m[6] * y + m[10] * z) + m[14];
-}

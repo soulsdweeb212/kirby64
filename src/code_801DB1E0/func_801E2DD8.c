@@ -27,26 +27,3 @@ void func_801E2DD8(s32 a) {
     return;
 }
 
-void func_801EF15C(s32 arg0) {
-    s32 v;
-    switch (arg0) {
-        case 1:
-            v = D_801AE7E0(8);
-            if (v != -1) {
-                D_800EC2E0[v] = 0;
-            }
-            break;
-        case 2:
-            v = D_801AE7E0(9);
-            if (v != -1) {
-                D_800E2790[v] -= 15.0f;
-            }
-            break;
-        case 3:
-            v = D_801AE7E0(8);
-            if (v != -1) {
-                D_800EC2E0[v] = 1;
-            }
-            break;
-    }
-}

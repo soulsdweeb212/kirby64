@@ -19,8 +19,3 @@ loop:
     goto loop;
 }
 
-void func_801DF4CC(void) {
-    D_800E8920[*D_8004A7C4] = 0;
-    func_801A0D74();
-    func_801E28C8(0);
-}

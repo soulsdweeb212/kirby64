@@ -24,20 +24,7 @@ typedef struct {
 } S_8012E7C0;
 extern S_8012E7C0 D_8012E7C0;
 
-s32 func_801231D8(void) {
-    s32 v = D_800E8AE0[*D_8004A7C4];
-    s32 ret;
-    if (v & 7) {
-        if (v & 6) {
-            ret = 0x13;
-        } else {
-            ret = 0xE;
-        }
-    } else {
-        ret = D_80128434[D_8012E8CA].unk1A;
-    }
-    return ret;
-}
+s32 func_801231D8(void);
 
 s32 func_80123240(void) {
     s32 v = D_800E8AE0[*D_8004A7C4];
@@ -54,25 +41,4 @@ s32 func_80123240(void) {
     return ret;
 }
 
-void func_801232A8(f32 *out, u16 idx) {
-    if (D_800E8920[*D_8004A7C4] == 0) {
-        if (D_800E8AE0[*D_8004A7C4] & 6) {
-            out[2] = D_80129094;
-        } else {
-            out[2] = D_80129098;
-        }
-        out[0] = out[1] = 1.0f;
-    } else {
-        out[0] = D_80128434[idx].v[0];
-        out[1] = D_80128434[idx].v[1];
-        out[2] = D_80128434[idx].v[2];
-    }
-}
 
-void func_80122F6C(s32 a0, u8 a1) {
-    if (a0 != 0xFFFF) {
-        D_8012E7C0.unk0 = a0;
-        D_8012E7C0.unk6 = D_8012E7C0.unk5;
-        D_8012E7C0.unk5 = a1;
-    }
-}

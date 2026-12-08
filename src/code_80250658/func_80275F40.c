@@ -10,14 +10,7 @@ void func_800A447C(s32, s32, void *);
 void func_801A3280(void);
 void func_8019BAC8(void);
 
-void func_80276378(s32 a) {
-    func_801A3280();
-    func_8019BAC8();
-    func_800A447C(D_800E7880[*D_8004A7C4], 2, func_801EFC58 + 8);
-    for (;;) {
-        func_800A447C(D_800DDC50[*D_8004A7C4], 1, func_801EFC58 + 0x10);
-    }
-}
+void func_80276378(s32 a);
 
 void func_80275F40(s32 i, s32 *x, s32 *y) {
     P *p = &func_801EFA3C[i];

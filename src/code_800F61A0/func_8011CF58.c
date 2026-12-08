@@ -20,12 +20,7 @@ typedef struct {
 } Struct8012E7C0;
 extern Struct8012E7C0 D_8012E7C0;
 
-void func_8011E4E4(s8 arg0) {
-    D_8012E7C0.unk17 = 1;
-    D_8012E7C0.unk18 = 1;
-    D_8012E7C0.unkC = arg0;
-    D_8012E7C0.unk68 = 1;
-}
+void func_8011E4E4(s8 arg0);
 
 extern s32 D_800BE4F8;
 extern s32 D_800D6B54;
@@ -38,19 +33,7 @@ void func_800A75B0(s32, s32);
 void func_800BBFE0(f32);
 void func_800FA414(s32);
 
-void func_8011D40C(void) {
-    if (D_800D6B54 == 0) {
-        D_8012E7D7 = 1;
-        func_800BBFE0(-6.0f);
-        D_800D6B54 = 1;
-        D_800D6B58 = 0x96;
-        D_800BE4F8 = 6;
-        func_800FA414(6);
-        D_800D708C = *(u16 *)(D_801290D8 + 0x14);
-        func_80020998(0, 0x7800);
-        func_800A75B0(0, 5);
-    }
-}
+void func_8011D40C(void);
 
 extern s32 *D_8004A7C4;
 extern s32 D_800E8AE0[];
@@ -70,17 +53,3 @@ void func_8011CF58(void) {
 extern s32 D_800D6F10;
 extern s32 D_800D6F18[8];
 
-void func_8011C87C(void) {
-    s32 i;
-
-    D_8012E7C0.unk4 = 0;
-    D_8012E7C0.unkAC = 0;
-    D_8012E7C0.unkA8 = 0;
-    D_8012E7C0.unk9C = 0;
-    D_8012E7C0.unk98 = 0;
-    D_8012E7C0.unk94 = 0;
-    for (i = 0; i < 8; i++) {
-        D_800D6F18[i] = 0;
-    }
-    D_800D6F10 = 0;
-}

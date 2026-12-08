@@ -20,19 +20,5 @@ Node *func_8010DC5C(void) {
     return p;
 }
 
-u16 func_8010DC24(S_DC24 *arg0) {
-    if (arg0 != NULL && arg0->unk12 == 6) {
-        return D_80124770[arg0->unkE].unk0;
-    }
-    return 0;
-}
 
-void func_8010DC00(void *arg0, f32 *arg1) {
-    func_8010DB64(arg0, 0x14, arg1);
-}
 
-void func_8010F964(f32 *out, BBox *b) {
-    out[0] = (b->min[0] + b->max[0]) * 0.5f;
-    out[1] = (b->min[1] + b->max[1]) * 0.5f;
-    out[2] = (b->min[2] + b->max[2]) * 0.5f;
-}

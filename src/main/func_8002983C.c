@@ -1,20 +1,11 @@
 #include "common.h"
 
-void func_80033B10(void *vaddr, s32 nbytes) {
-}
+void func_80033B10(void *vaddr, s32 nbytes);
 
 #define IO_READ(addr) (*(vu32 *)(addr))
 #define IO_WRITE(addr, data) (*(vu32 *)(addr) = (u32)(data))
 
-s32 func_800391F0(u32 pc) {
-    register u32 status = IO_READ(0xA4040010);
-
-    if (!(status & 1)) {
-        return -1;
-    }
-    IO_WRITE(0xA4080000, pc);
-    return 0;
-}
+s32 func_800391F0(u32 pc);
 
 typedef struct {
     u8 pad[0x4C];
@@ -43,15 +34,3 @@ typedef struct {
     f32 scale;
 } Osc;
 
-f32 func_80028080(Osc *o, s32 dt) {
-    f32 v;
-
-    o->phase += o->speed * dt;
-    o->phase = (o->phase > 2.0f) ? o->phase - 4.0f : o->phase;
-    v = o->phase;
-    if (v < 0.0f) {
-        v = -v;
-    }
-    v -= 1.0f;
-    return o->scale * v;
-}

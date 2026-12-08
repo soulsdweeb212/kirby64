@@ -7,16 +7,7 @@ extern u8 D_80048E58[];
 void func_8002D2F0(void *, void *, s32);
 void func_8002D500(void *, void *, s32);
 
-s32 func_80004C5C(u8 arg0, u8 arg1, s32 arg2, s32 arg3) {
-    s32 sp1C;
-    D_800490D0.f14 = arg2;
-    D_800490D0.f18 = arg3;
-    D_800490D0.b10 = arg0;
-    D_800490D0.b11 = arg1;
-    func_8002D2F0(D_80048DE8, D_800490D4, 1);
-    func_8002D500(D_80048E58, &sp1C, 1);
-    return D_800490D0.f1C;
-}
+s32 func_80004C5C(u8 arg0, u8 arg1, s32 arg2, s32 arg3);
 
 extern s32 D_8003DCA0;
 extern s32 D_8004A438;
@@ -41,8 +32,3 @@ void func_80005734(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void func_800056DC(s32 a, s32 b) {
-    s32 sp1C;
-    s32 sp20;
-    func_80000980(&sp1C);
-}

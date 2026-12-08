@@ -17,14 +17,7 @@ void func_800FB914(s32);
 
 typedef struct { u8 pad[0x4C]; u8 *p; } A4C;
 
-void func_8011B7CC(A4C *a) {
-    u8 *p = a->p;
-    if (func_8011E244() == *p) {
-        func_800AA018(0x6013B);
-        D_800DEF90[*D_8004A7C4] = func_80112B4C;
-        func_8011E4E4(0x55);
-    }
-}
+void func_8011B7CC(A4C *a);
 
 void func_8011B6D8(s32 *arg0) {
     s32 i = *arg0;
@@ -67,28 +60,4 @@ typedef struct {
 extern ResSlot D_8012D94C[];
 extern Res *D_80129410;
 
-void func_8011BA10(u8 *arg0, s32 arg1) {
-    Res *r;
-    Group6 *g;
-    u16 *idx;
-    u32 i;
 
-    if (arg1 != 0x14) {
-        r = D_8012D94C[arg1].res;
-    } else {
-        r = D_80129410;
-    }
-    g = &r->groups[*(u16 *)(arg0 + 0xA)];
-    idx = &r->indices[g->start];
-    for (i = 0; i < g->count; i++) {
-        r->elems[*idx++].flags &= ~3;
-    }
-}
-
-void func_8011B3F4(s32 *a) {
-    func_80112B4C();
-    if (D_800DD8D0[*a] & 0x40000000) {
-        D_800DEF90[*D_8004A7C4] = func_80112B4C;
-        func_800FB914(1);
-    }
-}

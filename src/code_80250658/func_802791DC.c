@@ -18,12 +18,7 @@ void func_800AA018(s32);
 void func_800AA154(s32);
 void func_801A3E80(s32);
 
-void func_80274BC0(s32 a) {
-    D_800E8920[*D_8004A7C4] = 0;
-    func_801DB400();
-    D_800E1B50[*D_8004A7C4]->f8c = D_801D9A20;
-    func_801DC314(0, 0, 0);
-}
+void func_80274BC0(s32 a);
 
 void func_802791DC(s32 a) {
     P *o = (P *)D_800E1B50[*D_8004A7C4];
@@ -44,7 +39,3 @@ typedef struct { char p[4]; R *r; char q[4]; Q *q2; } S;
 extern S *D_800DFBD0[];
 extern f32 D_800EAA60[], D_800EA6E0[];
 
-void func_80279290(s32 a) {
-    D_800DFBD0[*D_8004A7C4]->q2->f20 = -D_800EAA60[*D_8004A7C4];
-    D_800DFBD0[*D_8004A7C4]->r->f38 = D_800EA6E0[*D_8004A7C4];
-}

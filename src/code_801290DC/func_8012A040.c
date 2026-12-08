@@ -21,22 +21,9 @@ s32 func_801210FC(void);
 void func_80122F6C(s32, s32);
 void func_800A4270(char *, ...);
 
-s32 func_80129908(void) {
-    if (D_8012E7C0.unk151 != 0 && !(D_8012E7C0.unk34 & 1) && D_8012E7C0.unk4 == 0 &&
-        D_800E3210[*D_8004A7C4] <= 0.0f && func_801210FC() != 0) {
-        func_80122F6C(0xF, 0xC);
-        return 6;
-    }
-    return 0;
-}
+s32 func_80129908(void);
 
-s32 func_80129AC4(void) {
-    if (!(D_8012E7F4 & 1) && !(D_800D6FE8 & 0x300) && D_800E64D0[*D_8004A7C4] == 0.0f) {
-        func_80122F6C(0, 1);
-        return 0xC;
-    }
-    return 0;
-}
+s32 func_80129AC4(void);
 
 s32 func_8012A040(f32 (*src)[4], f32 (*dst)[4], u8 count, f32 scale) {
     s32 i;

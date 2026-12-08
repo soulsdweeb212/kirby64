@@ -22,30 +22,11 @@ void func_801513C8(void);
 void func_80154748(void);
 void func_80154938(void);
 
-void func_80190D48(void) {
-    func_8000AAE0();
-    func_80153064();
-    func_800AC610();
-}
+void func_80190D48(void);
 
-void func_80190D78(s32 a) {
-    s32 *p = D_8015A3B4[a];
-    D_8015A564 = p;
-    D_8015A560 = *p;
-}
+void func_80190D78(s32 a);
 
-void func_80190CE0(Gfx **g) {
-    Gfx *p = *g;
-    *g = p + 1;
-    p->w0 = 0xDE000000;
-    p->w1 = (u32)func_80154E58;
-    if (D_8015A56C != 0) {
-        s32 v = D_8004A3F8[3];
-        D_8015A670 = v;
-        D_8004A3F8[3] = v + 0x18;
-        func_8015166C();
-    }
-}
+void func_80190CE0(Gfx **g);
 
 void func_80190C54(void) {
     D_8015A694 = 0;

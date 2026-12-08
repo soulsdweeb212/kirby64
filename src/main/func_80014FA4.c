@@ -5,13 +5,7 @@ extern s32 *D_8004ABA8[2];
 extern s32 *D_8004ABB0[2];
 extern s32 D_8004ABB8[];
 
-void func_8001479C(void) {
-    D_8004ABA0[0] = D_8004ABB8;
-    D_8004ABA8[0] = D_8004ABB8;
-    D_8004ABA8[1] = D_8004ABB8;
-    D_8004ABB0[0] = D_8004ABB8;
-    D_8004ABB0[1] = D_8004ABB8;
-}
+void func_8001479C(void);
 
 typedef struct { f32 thresh; s32 val; } Entry14;
 typedef struct {

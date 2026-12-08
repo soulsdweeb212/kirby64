@@ -14,21 +14,7 @@ extern void func_800B1900(s32);
 extern void func_8019BBA8(s32);
 extern void func_801A32A8(s32);
 
-void func_8019D8A0(u16 a0) {
-    s32 i = a0;
-    Obj *o = D_800E1B50[i];
-    if (o->f34 != 0) {
-        func_800A22D4(o->f34);
-    }
-    func_800A2300(D_800DE350[i]);
-    o->f34 = 0;
-    func_8019BBA8(i);
-    func_801A32A8(i);
-    if (D_800E76C0[i] < 0x40) {
-        D_800D6C90[D_800E76C0[i]] &= 0x80;
-    }
-    func_800B1900(i & 0xFFFF);
-}
+void func_8019D8A0(u16 a0);
 
 void func_8019C6A4(s32 a0) {
     Obj *o = D_800E1B50[*D_8004A7C4];

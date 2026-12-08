@@ -35,15 +35,3 @@ void func_80122A80(void) {
     func_800A7F74(5, 1, a2, D_800E25D0[*D_8004A7C4], D_800E2790[*D_8004A7C4], D_800E2950[*D_8004A7C4]);
 }
 
-s32 func_8011BED0(u16 a, u16 b, u16 c) {
-    if (a == 9) {
-        if (b == 0) {
-            return 1;
-        }
-        if (b == c || (b < 8 && (D_80126E20[b] & D_80126E20[c]))) {
-            return 1;
-        }
-        return 0;
-    }
-    return 1;
-}

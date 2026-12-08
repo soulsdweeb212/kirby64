@@ -43,24 +43,5 @@ void func_800AF408(void) {
     D_800DD8D0[D_8004A7C4->unk0] &= 0x3FFFFFFF;
 }
 
-void func_800AF7A0(s32 arg0) {
-    if (arg0 == 99999) {
-        arg0 = D_800DF4D0[D_8004A7C4->unk0]->unk8;
-    }
-    D_8004A7C4->unk2C = D_800D4F10[arg0];
-}
 
-s32 func_800AF7EC(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    GObjR *r = func_800AC954(D_8004A7C4, arg3, func_800A8C40());
-    if (r == NULL) {
-        return 0;
-    }
-    D_800E02D0[D_8004A7C4->unk0] = arg0;
-    r->unk13 |= arg2;
-    func_8000A5FC(D_8004A7C4, func_800AD1A0, arg1, 0x80000000, arg1);
-    return 1;
-}
 
-void func_800AF890(s32 arg0, u8 arg1, u8 arg2) {
-    func_800AF7EC(arg0, arg1, arg2, 0);
-}

@@ -28,27 +28,4 @@ void func_800AEFFC(u16 n) {
     }
 }
 
-void func_800B5FBC(s32 arg0, f32 *a, f32 *b, f32 *c) {
-    a = &D_800E4010[*D_8004A7C4];
-    *a += D_800E4A90[*D_8004A7C4];
-    b = &D_800E41D0[*D_8004A7C4];
-    *b += D_800E4C50[*D_8004A7C4];
-    c = &D_800E4390[*D_8004A7C4];
-    *c += D_800E4E10[*D_8004A7C4];
-    func_800B5E14(arg0, a, b, c);
-}
 
-void func_800B63C0(s32 arg0) {
-    f32 *a;
-    f32 *b;
-    f32 *c;
-
-    func_800B5C28(arg0);
-    a = &D_800E25D0[*D_8004A7C4];
-    *a += D_800E3050[*D_8004A7C4];
-    b = &D_800E2790[*D_8004A7C4];
-    *b += D_800E3210[*D_8004A7C4];
-    c = &D_800E2950[*D_8004A7C4];
-    *c += D_800E33D0[*D_8004A7C4];
-    func_800B5FBC(arg0, a, b, c);
-}

@@ -27,19 +27,9 @@ extern void *D_800E0490[];
 extern s32 D_801926E8;
 void func_80190358(void);
 
-void func_8011DC30(void *arg0) {
-    func_800A77E8(arg0, &D_8012E820, &D_8012E824);
-}
+void func_8011DC30(void *arg0);
 
-s32 func_8011E1E8(s32 arg0, s32 arg1) {
-    if (arg1 >= 8) {
-        return arg1;
-    }
-    if (arg0 >= 8) {
-        return arg0;
-    }
-    return D_80126EF8[arg0][arg1];
-}
+s32 func_8011E1E8(s32 arg0, s32 arg1);
 
 void func_8011D614(void) {
     func_8011CF58();
@@ -49,14 +39,3 @@ void func_8011D614(void) {
     D_8012E7C0.unk154 = 2;
 }
 
-f32 func_8011E2A0(void) {
-    f32 v;
-    if (!(D_8012E7C0.unk34 & 0x4000)) {
-        v = (u32)D_8012E7C0.unk114->unk10 * D_80128F18;
-        if (v == 0.0f) {
-            return 0.0f;
-        }
-        return v * D_80128F18;
-    }
-    return 0.0f;
-}

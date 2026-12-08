@@ -11,16 +11,7 @@ extern s32 func_8002D640(s32, void *);
 extern En *func_80029908();
 extern void func_80027520();
 
-void func_8002A998(E *e) {
-    s32 s = func_8002D640(1, e);
-    e->f10 = D_8003FB14->f2C;
-    e->f0 = D_8003FB14->f0;
-    D_8003FB14->f0 = e;
-    if (D_8003FB14->fC == NULL) {
-        D_8003FB14->fC = e;
-    }
-    func_8002D640(s, e);
-}
+void func_8002A998(E *e);
 
 void func_8002A910(E *e) {
     s32 s = func_8002D640(1, e);
@@ -35,15 +26,3 @@ void func_8002A910(E *e) {
     func_8002D640(s, e);
 }
 
-void func_8002AA70(S *o) {
-    En *t;
-    if (o->p8 != NULL) {
-        t = func_80029908();
-        if (t != NULL) {
-            t->p8 = 0xF;
-            t->p0 = 0;
-            t->p4 = ((A *)D_8003FB14)->f28 + o->p8->f88;
-            func_80027520(o->p8, 3, t, o);
-        }
-    }
-}

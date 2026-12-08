@@ -24,21 +24,3 @@ void func_800AC688(BgS *bg, BgSrc *src) {
     func_80035B20(bg);
 }
 
-void func_800AC700(BgS *bg, BgSrc *src) {
-    s32 w;
-    u8 m;
-    m = D_800D4E60[src->siz];
-    w = (src->w + m) & ~m;
-    bg->imageX = bg->imageY = 0;
-    bg->frameW = src->w << 2;
-    bg->imageW = w << 2;
-    bg->frameH = bg->imageH = src->h << 2;
-    bg->frameX = bg->frameY = 0;
-    bg->imagePtr = src->ptr;
-    bg->imageLoad = 0xFFF4;
-    bg->imageFmt = src->fmt;
-    bg->imageSiz = src->siz;
-    bg->imagePal = bg->imageFlip = 0;
-    bg->scaleW = bg->scaleH = 0x400;
-    bg->imageYorig = 0;
-}

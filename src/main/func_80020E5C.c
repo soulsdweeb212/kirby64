@@ -16,32 +16,5 @@ void func_80020E5C(s32 a, u8 b) {
     }
 }
 
-s32 func_80020BE8(s32 a) {
-    s32 i;
-    for (i = 0; i < D_800964D3; i++) {
-        if (D_8009646C[i] == NULL) {
-            D_8009646C[i] = func_80023CB0(a, i, D_800964D3, a);
-            return i;
-        }
-    }
-    return -1;
-}
 
-s32 func_80020BB8(s32 a) {
-    if (D_80096478[a]->f == 0) {
-        return 0;
-    }
-    return 1;
-}
 
-void func_80020B34(s32 a, u8 b) {
-    s32 i;
-    s32 v = b;
-    if (v >= 0x80) {
-        v = 0x7F;
-    }
-    D_80096480 = v;
-    for (i = 0; i != 0x10; i++) {
-        func_800232B0(D_80096478[a], i, v);
-    }
-}

@@ -7,21 +7,11 @@ typedef struct AllocHdr {
     s32 unkC;
 } AllocHdr;
 
-void func_800A8564(void *ptr, s32 arg1) {
-    AllocHdr *h = (AllocHdr *)ptr - 1;
-    h->unkC += arg1;
-}
+void func_800A8564(void *ptr, s32 arg1);
 
-void func_800A8540(void *ptr) {
-    AllocHdr *h = (AllocHdr *)ptr - 1;
-    h->unkC &= 0xFFFFFF;
-}
+void func_800A8540(void *ptr);
 
-void func_800A8518(void *ptr) {
-    AllocHdr *h = (AllocHdr *)ptr - 1;
-    h->unkC &= 0xFFFFFF;
-    h->unkC |= 0x99000000;
-}
+void func_800A8518(void *ptr);
 
 extern s32 D_800D7BF0[4];
 extern s32 D_800D7C00[4];

@@ -25,18 +25,3 @@ void func_8011A060(A *a) {
     D_8004A7C4 = saved;
 }
 
-void func_8011A588(s32 arg0) {
-    f32 v;
-    f32 s;
-    if (func_8011E270() != 0) {
-        v = func_8011E2A0();
-        if (v != 0.0f) {
-            s = v;
-            func_800AECC0(D_800D6B10 * v * 5.0f);
-            func_800AED20(D_800D6B10 * s * 5.0f);
-        } else {
-            func_800AECC0(0.0f);
-            func_800AED20(0.0f);
-        }
-    }
-}

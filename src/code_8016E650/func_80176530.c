@@ -16,22 +16,9 @@ extern s32 D_8018E468, D_8018E46C, D_8018E470, D_8018E474;
 typedef struct { s32 a, b, c, d; } Q;
 extern Q D_800D7178[];
 
-void func_80175E98(s32 a0) {
-    D_800DEF90[*D_8004A7C4] = 0;
-    func_800B1F68(D_800DEC10[*D_8004A7C4], func_800B1434);
-    D_800DF150[*D_8004A7C4] = (s32)func_80175F50;
-    D_800DDA90[*D_8004A7C4] = 0x24;
-    while (1) {
-        func_8000B6BC(1);
-    }
-}
+void func_80175E98(s32 a0);
 
-void func_80176108(void) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        D_800D7178[i].d = func_80171768(i);
-    }
-}
+void func_80176108(void);
 
 void func_80176530(s32 a0) {
     if (D_800D6B24 == 0) {

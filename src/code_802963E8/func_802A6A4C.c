@@ -22,13 +22,7 @@ void func_8011E548(void);
 void func_8011DAF8(void);
 void func_800A7678(s32);
 
-void func_802A6658(s32 arg0) {
-    f32 sp1C[3];
-    func_800B2340(sp1C, D_800DFBD0[*D_8004A7C4]->u8, 0xFFFF);
-    D_8022FAB0.v->a = sp1C[0];
-    D_8022FAB0.v->b = D_800E2790[*D_8004A7C4];
-    D_8022FAB0.v->c = sp1C[2];
-}
+void func_802A6658(s32 arg0);
 
 void func_802A6A4C(void) {
     D_8012E7C0[0x17] = 1;
@@ -42,17 +36,4 @@ void func_802A6A4C(void) {
     D_800DDC58 = 8;
 }
 
-void func_802A55FC(s32 arg0) {
-    if (D_8012E7F0 != 0) {
-        func_80153984();
-        func_80121828(0, 0, D_8022FA34, 16.0f);
-    }
-    func_8011E548();
-    func_8011DAF8();
-}
 
-void func_802A4600(s32 a0, s32 a1, f32 a2) {
-    if (a1 == 0 && a2 != 0.0f && D_800E8920[*D_8004A7C4] != 0) {
-        func_800A7678(0x4A);
-    }
-}

@@ -16,20 +16,5 @@ void func_800AFC54(s32 a, s32 b) {
     }
 }
 
-void func_800AFBEC(s32 a, s32 b, s32 c) {
-    func_800A75B0(a, b);
-    if (c != 0) {
-        func_8000B6BC(c);
-    }
-}
 
-void func_800AFA14(void) {
-    s32 v = 0x7FFFFFFF;
-loop:
-    func_8000B6BC(v);
-    goto loop;
-}
 
-void func_800AF9B8(u16 a, u8 b) {
-    func_8000A5FC(D_8004A7C4, D_800D4F10[a], b, D_800E0810[*D_8004A7C4], b);
-}

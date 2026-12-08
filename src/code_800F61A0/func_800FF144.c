@@ -2,25 +2,7 @@
 
 typedef struct { u32 w0; u32 w1; } G;
 extern G *D_8004A3D0;
-void func_800FE0AC(f32 arg0, f32 arg1) {
-    f32 d = arg1 - arg0;
-    f32 v = d;
-    G *g;
-    if (d >= 80.0f) {
-        g = D_8004A3D0;
-        D_8004A3D0 = g + 1;
-        g->w1 = 0xFF;
-        g->w0 = 0xFA000000;
-        return;
-    }
-    if (d < 0.0f) {
-        v = 0.0f;
-    }
-    g = D_8004A3D0;
-    D_8004A3D0 = g + 1;
-    g->w0 = 0xFA000000;
-    g->w1 = (s32)(v / 80.0f * 255.0f) & 0xFF;
-}
+void func_800FE0AC(f32 arg0, f32 arg1);
 
 extern s32 *D_8004A7C4;
 extern u16 D_800E77A0[];
@@ -29,15 +11,9 @@ extern u8 D_801244A4[];
 extern s32 func_80199568();
 extern s32 func_800A447C(u16, s32, void *);
 
-void func_800FD03C(s32 arg0) {
-    func_80199568(arg0);
-    func_800A447C(D_800E77A0[*D_8004A7C4], 0x2C, D_801244DC);
-}
+void func_800FD03C(s32 arg0);
 
-void func_800FCFF0(s32 arg0) {
-    func_80199568(arg0);
-    func_800A447C(D_800E77A0[*D_8004A7C4], 0xE, D_801244A4);
-}
+void func_800FCFF0(s32 arg0);
 
 extern void *func_800FF0FC();
 extern s32 func_800FF12C(void *);

@@ -1,21 +1,6 @@
 #include "common.h"
 
-void func_801051DC(f32 *a) {
-    f32 t2 = a[2];
-    f32 t4 = a[4];
-    f32 x = a[1];
-    f32 z = a[3];
-    f32 y = t2 + t4;
-    a[15] = x;
-    a[13] = x;
-    a[10] = x;
-    a[18] = y;
-    a[17] = y;
-    a[11] = y;
-    a[16] = z;
-    a[14] = z;
-    a[12] = z;
-}
+void func_801051DC(f32 *a);
 
 extern f32 func_8012BB68[];
 void func_80103D80(s32, s32, s32, s32);
@@ -44,12 +29,3 @@ void func_80104AB4(V3 *arg0, V3 *arg1, u16 arg2, u16 arg3, s32 arg4) {
 }
 
 typedef struct { u8 pad[0x4C]; s32 p; s8 b[5]; u8 pad2[3]; s32 q; } B;
-void func_80105180(B *a) {
-    a->p = 0;
-    a->b[4] = 0x14;
-    a->b[0] = 0x14;
-    a->b[1] = 0x14;
-    a->b[3] = 0x14;
-    a->b[2] = 0x14;
-    a->q = *(s32 *)&((u8 *)func_8012BB68)[0x1D8];
-}

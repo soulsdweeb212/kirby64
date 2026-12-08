@@ -36,33 +36,5 @@ extern f32 D_800E25D0[];
 extern f32 D_800E2790[];
 extern f32 D_800E2950[];
 
-s32 func_80173778(s32 arg0)
-{
-  s32 i;
-  for (i = 0x51; i >= 0; i--) {
-    if (D_8018E478[arg0][i] != 0) {
-      if (i < D_8018E998[arg0]) {
-        func_800A4270(D_8018D7AC, i);
-      }
-      return i;
-    }
-  }
-}
 
-void func_80173564(s32 arg0)
-{
-  D_800E2410[*D_8004A7C4] = D_8018EB48[D_800E9C60[*D_8004A7C4]];
-}
 
-Vec3f func_80172B98(s32 a, s32 b)
-{
-  Vec3f v;
-  s32 idx = D_8018E478[a][b];
-  v.x = D_800E25D0[idx];
-  v.y = D_800E2790[idx];
-  v.z = D_800E2950[idx];
-  if (v.z == 0.0f) {
-    func_800A4270(D_8018D798, a);
-  }
-  return v;
-}

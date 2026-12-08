@@ -23,25 +23,4 @@ s32 func_801EEED4(s32 arg0) {
     return 0;
 }
 
-s32 func_801EEF4C(s32 arg0) {
-    B b;
-    func_80111550(*D_8004A7C4);
-    func_80111ECC(func_80111C88(D_801F3F70, *D_8004A7C4));
-    if (func_80110150(&b) != 0) {
-        func_80169430(b.x, b.a, b.b, 5);
-        func_800A7678(0x1EE);
-        return 1;
-    }
-    return 0;
-}
 
-s32 func_801EEE44(s32 arg0) {
-    B b;
-    func_80111550(*D_8004A7C4);
-    func_80111ECC(func_80111C88(D_801F3EE0, *D_8004A7C4));
-    if (func_80110150(&b) != 0 && D_800E8920[b.x] == 1) {
-        func_80169430(b.x, b.a, b.b, 3);
-        return 1;
-    }
-    return 0;
-}

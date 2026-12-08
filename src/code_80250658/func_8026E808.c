@@ -16,10 +16,3 @@ void func_8026E808(void) {
     }
 }
 
-void func_8026E784(void) {
-    if (D_800DFBD0[*D_8004A7C4]->unkC->unk1C + D_800E25D0[*D_8004A7C4] < -245.0f) {
-        D_800E9E20[*D_8004A7C4] |= 4;
-    } else {
-        D_800DFBD0[*D_8004A7C4]->unkC->unk1C -= D_800EA6E0[*D_8004A7C4];
-    }
-}

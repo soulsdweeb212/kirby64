@@ -12,7 +12,3 @@ void func_800FD03C(s32 arg0) {
     func_800A447C(D_800E77A0[*D_8004A7C4], 0x2C, D_801244DC);
 }
 
-void func_800FCFF0(s32 arg0) {
-    func_80199568();
-    func_800A447C(D_800E77A0[*D_8004A7C4], 0xE, D_801244A4);
-}

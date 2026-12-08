@@ -26,39 +26,11 @@ void func_80112B4C(void);
 
 typedef struct { s32 unk0; u8 pad[0x48]; u8 *unk4C; } SObj;
 
-void func_80115330(s32 *arg0) {
-    s32 id;
-    func_80112B4C();
-    id = *arg0;
-    if (D_800DD8D0[id] & 0x40000000) {
-        D_800DEF90[*D_8004A7C4] = D_80124E14[D_800E77A0[id]].unk10;
-    }
-}
+void func_80115330(s32 *arg0);
 
-void func_80115270(SObj *arg0) {
-    u8 *p = arg0->unk4C;
-    S_1C *s;
-    if (func_8011E244() == *p) {
-        s = &D_80124E14[D_800E77A0[arg0->unk0]];
-        func_800AECC0(D_800D6B10);
-        func_800AED20(D_800D6B10);
-        func_80113300(arg0, 0);
-        func_800AA018(s->unk8);
-        D_800DEF90[*D_8004A7C4] = s->unk14;
-    }
-}
+void func_80115270(SObj *arg0);
 
-void func_801151BC(SObj *arg0) {
-    u8 *p = arg0->unk4C;
-    S_1C *s;
-    if (func_8011E244() == *p) {
-        s = &D_80124E14[D_800E77A0[arg0->unk0]];
-        func_800AECC0(D_800D6B10);
-        func_800AED20(D_800D6B10);
-        func_800AA018(s->unk8);
-        D_800DEF90[*D_8004A7C4] = s->unk14;
-    }
-}
+void func_801151BC(SObj *arg0);
 
 s32 func_800FCA84(s32, u8, u8, u8, u8, u8, s16, s32, s32, s32);
 extern s32 D_800E8E60[];

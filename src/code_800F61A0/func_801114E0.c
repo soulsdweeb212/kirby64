@@ -32,24 +32,4 @@ typedef struct {
 
 extern s32 D_800E83E0[];
 
-void func_8011145C(S8011145C_0 *arg0, S8011145C_1 *arg1) {
-    s32 idx = arg1->unk0;
-    s32 flags;
-    if (!(arg1->unk10 & 0x80000000)) {
-        flags = arg0->unk18;
-        if (!(flags & 0x40000000) && !(arg0->unk4 & 6)) {
-            if ((flags & (0x80000000 ^ 0)) || (flags & 0x78)) {
-                D_800E83E0[idx] = 6;
-            } else {
-                D_800E83E0[idx] = (arg0->unkC << 16) + 2;
-            }
-        }
-    }
-}
 
-void func_80112F70(f32 *m, f32 *o, s16 *v) {
-    f32 x = v[0], y = v[1], z = v[2];
-    o[0] = (m[0] * x + m[4] * y + m[8] * z) + m[12];
-    o[1] = (m[1] * x + m[5] * y + m[9] * z) + m[13];
-    o[2] = (m[2] * x + m[6] * y + m[10] * z) + m[14];
-}

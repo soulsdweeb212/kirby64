@@ -20,32 +20,5 @@ void func_80182B40(s32 a) {
     }
 }
 
-void func_8017C890(void) {
-    D_8018EDDC.f24 = 0;
-    D_8018EDDC.f28 = 0;
-    D_8018EDDC.f2C = D_800D71E0;
-    D_8018EDDC.f30 = 0;
-    D_8018EDDC.f34 = 0;
-    D_8018EDDC.f5C = 0;
-    D_8018EDDC.f3C = 0;
-    D_8018EDDC.f64 = D_80189224;
-    D_8018EDDC.f5D = 1;
-    D_8018EDDC.f40 = 0;
-    D_8018EDDC.f68 = D_80189224;
-    D_8018EDDC.f5E = 1;
-    D_8018EDDC.f44 = 0;
-    D_8018EDDC.f6C = D_80189224;
-    D_8018EDDC.f5F = 1;
-    D_8018EDDC.f48 = 0;
-    D_8018EDDC.f70 = D_80189224;
-}
 
-void func_8017C834(void) {
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 7;
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 8;
-}
 
-void func_8017C7D8(void) {
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 0xB;
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 0xC;
-}

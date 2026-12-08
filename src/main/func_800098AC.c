@@ -42,10 +42,3 @@ Node97E0 *func_800098AC(s32 arg0, u8 arg1) {
     return v;
 }
 
-void func_8000A5FC(GObj *obj, s32 a1, u8 a2, s32 a3, s32 a4) {
-    if (obj == NULL) {
-        obj = D_8004A7C4;
-    }
-    func_8000A580(obj, a1, a2, a3, a4);
-    func_800085F8(obj);
-}

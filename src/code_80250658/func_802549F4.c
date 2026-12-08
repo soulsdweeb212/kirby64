@@ -20,11 +20,7 @@ void func_80111550(s32);
 N *func_80111C88(s32, s32);
 void func_80111ECC(N *);
 
-void func_802542E8(s32 a) {
-loop:
-    func_800A447C(D_800DDC50[*D_8004A7C4], 1, D_801E5C04);
-    goto loop;
-}
+void func_802542E8(s32 a);
 
 void func_802549F4(s32 a) {
     D_800E8920[*D_8004A7C4] = 0;
@@ -33,41 +29,4 @@ void func_802549F4(s32 a) {
     D_800E3C90[*D_8004A7C4] = 10.0f;
 }
 
-s32 func_8026A89C(s32 a0, s32 a1) {
-    M *o = D_800E1B50[*D_8004A7C4];
-    N *n;
-    char buf[0x20];
-    func_80111550(*D_8004A7C4);
-    n = func_80111C88(o->f8c, *D_8004A7C4);
-    if (n != NULL) {
-        if (a0 != 0) {
-            n->f24->f8 = a0;
-        }
-        if (a1 != 0) {
-            n->f24->f30 = a1;
-        }
-        func_80111ECC(n);
-    }
-    func_80110B00(buf);
-    func_80110150(buf);
-    return 0;
-}
 
-s32 func_8026A944(s32 a0) {
-    M *o = D_800E1B50[*D_8004A7C4];
-    N *n;
-    char buf[0x20];
-    func_80111550(*D_8004A7C4);
-    n = func_80111C88(o->f8c, *D_8004A7C4);
-    if (n != NULL) {
-        if (a0 != 0) {
-            n->f24->f8 = a0;
-            n->f24->f18 = o->f80->f10;
-        }
-        func_80111ECC(n);
-    }
-    func_80110B00(buf);
-    func_80110FD4(buf);
-    func_80110150(buf);
-    return 0;
-}

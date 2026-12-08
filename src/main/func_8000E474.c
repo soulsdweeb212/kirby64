@@ -18,10 +18,3 @@ f32 func_8000E474(f32 *o, s32 k) {
     }
 }
 
-f32 func_8000D030(N *n) {
-    switch (n->kind) {
-    case 2: return n->f18;
-    case 3: return func_8000CECC(n->f8, n->fC, *(s32 *)&n->f10, *(s32 *)&n->f14, n->f18, n->f1C);
-    case 1: return 0.0f;
-    }
-}

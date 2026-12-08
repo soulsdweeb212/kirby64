@@ -39,16 +39,3 @@ void func_80103DE4(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg
     func_80103B58(arg4, arg5, arg6, arg7, arg8);
 }
 
-void func_80104010(Vec3f_930 *arg0, Vec3f_930 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    S_80103930 s;
-    D_8012BCF8 = &s;
-    s.pos = *arg0;
-    s.rot = *arg1;
-    s.unk2C = arg2;
-    s.unk44 = func_80102364;
-    s.unk40 = func_80101920;
-    s.unk38 = 0;
-    s.unk3C = 0;
-    s.unk34 = arg3;
-    func_80103B58(arg4, arg5, arg6, arg7, arg8);
-}

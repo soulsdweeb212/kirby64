@@ -16,17 +16,7 @@ void func_800085F8(GObj *);
 void func_800086EC(GObj *, s32);
 void func_8002309C(char *, ...);
 
-void func_8000A888(GObj *obj, u8 link, s32 a2) {
-    s32 l = link;
-    if (l >= 0x20) {
-        func_8002309C(D_80040490, l, obj->unk0);
-        while (1) {}
-    }
-    func_800086EC(obj, link);
-    obj->unkD = link;
-    obj->unk28 = a2;
-    func_800085F8(obj);
-}
+void func_8000A888(GObj *obj, u8 link, s32 a2);
 
 s32 *func_8000B63C(s32 *arg0, s32 arg1) {
     return (arg1 == *arg0) ? arg0 : NULL;

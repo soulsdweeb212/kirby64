@@ -28,42 +28,5 @@ void func_8011A9CC(void) {
     func_80115070();
 }
 
-void func_800BDD08(void) {
-    func_800BD660();
-    if (D_800D6B30 != 0) {
-        func_800BD6E0();
-        if (D_800D6E94 == 0) {
-            func_800BD7FC();
-        }
-        func_800BD92C();
-    }
-    func_80115070();
-}
 
-void func_800BDD98(void) {
-    D_800D6EA8 = -1;
-    D_800D6EA0 = 0;
-    D_800D6EB0 = 0;
-    D_800D6EAC = 0;
-    D_800D6EA4 = 0;
-    D_800D6EC0 = 0;
-    D_800F4D10 = 0;
-    D_800D6EBC = 0;
-    D_800D6EB8 = 0;
-    D_800D6EB4 = 0;
-}
 
-void func_800BDF2C(void) {
-    u32 *a = (u32*)((u8*)D_800F5770 + (D_800D6F50 << 8));
-    u32 *b = (u32*)((u8*)D_800F4D70 + (D_800D6F50 << 8));
-    s32 i;
-    for (i = 0; i != 64; i += 4) {
-        a[0] = 0xFFFE7961; b[0] = 0;
-        a[1] = 0xFFFE7961; b[1] = 0;
-        a[2] = 0xFFFE7961; b[2] = 0;
-        a[3] = 0xFFFE7961; b[3] = 0;
-        a += 4; b += 4;
-    }
-    func_800BDD98();
-    D_800F4D14 = 1;
-}

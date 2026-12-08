@@ -31,16 +31,3 @@ void func_8002D500(OSMesgQueue_ *, void **, s32);
 void func_80000B64(void);
 extern u8 D_80048CB8[];
 
-void func_80006740(void) {
-    Msg7 m;
-    void *msg;
-    OSMesgQueue_ mq;
-    m.type = 7;
-    m.prio = 0x32;
-    func_80033AE0(&mq, &msg, 1);
-    m.fn = func_80000B64;
-    m.unk1C = 1;
-    m.mq = &mq;
-    func_8002D2F0(D_80048CB8, &m, 0);
-    func_8002D500(&mq, NULL, 1);
-}

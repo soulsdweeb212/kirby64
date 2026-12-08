@@ -8,5 +8,3 @@ s32 func_801613C0(s32 a0, s32 a1) {
     return a1;
 }
 
-void func_80161424(void) {
-}

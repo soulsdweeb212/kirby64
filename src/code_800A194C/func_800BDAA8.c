@@ -7,19 +7,7 @@ extern s32 D_800D6EA8;
 void func_800BD460(s32, u8);
 void func_800A8BAC(s32);
 
-void func_800BDFB8(s32 *arg0, s32 arg1, u32 arg2) {
-    u32 i = 0;
-    s32 *p;
-    if (arg2 != 0) {
-        p = arg0 + arg1;
-        do {
-            if (*p == 0xFFFF) return;
-            func_800A8BAC(*p);
-            i++;
-            p++;
-        } while (i < arg2);
-    }
-}
+void func_800BDFB8(s32 *arg0, s32 arg1, u32 arg2);
 
 void func_800BDAA8(void) {
     if (D_800D6E90 != D_800D6EA8) {

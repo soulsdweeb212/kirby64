@@ -19,16 +19,3 @@ void func_8015C804(S_8015C804 *arg0, f32 arg1, f32 arg2) {
     arg0->unk24 = arg2 - (arg0->unk1E * arg0->unk2C) / 2;
 }
 
-s32 func_8015F5DC(s32 arg0, s32 arg1) {
-    f32 a, b, d;
-    b = D_800E25D0[D_8018E050[arg1]];
-    a = D_800E25D0[D_8018E030[arg0]];
-    d = (a < b) ? -(a - b) : (a - b);
-    if (d < 200.0f) {
-        return 2;
-    }
-    if (a < b) {
-        return 1;
-    }
-    return 0;
-}

@@ -20,20 +20,4 @@ void func_8026005C(s32 a) {
     D_800DDC50[*D_8004A7C4] = 2;
 }
 
-void func_8025CD18(void) {
-    u8 *o = D_800E1B50[*D_8004A7C4];
-    if (D_800DDC50[D_800E0D50[*D_8004A7C4]] == 5) {
-        o[0x43] = 0;
-        func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A3E80);
-    } else {
-        D_801ACF5C();
-    }
-}
 
-void func_8025C9C8(void) {
-    s32 v = D_800D7098[D_800EC2E0[*D_8004A7C4]];
-    if (v != 0) {
-        D_800E98E0[v] = 1;
-    }
-    func_800FB914(1);
-}

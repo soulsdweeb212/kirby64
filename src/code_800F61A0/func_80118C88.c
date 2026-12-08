@@ -24,39 +24,4 @@ void func_80118C88(s32 a) {
     func_80118B60(a, 0x1E);
 }
 
-void func_80118CC8(s32 a) {
-    if (D_800D6E20[D_800BE508] != 0) {
-        func_80118A60(a, 0x1E);
-    } else {
-        func_80115578(a);
-        func_80118760(a);
-        func_800AECC0(0.0f);
-        func_800AED20(0.0f);
-        if (D_800D6E18 == 0) {
-            do {
-                func_8000B6BC(1);
-            } while (D_800D6E18 == 0);
-        }
-        func_800AECC0(D_800D6B10);
-        func_800AED20(D_800D6B10);
-    }
-    func_80008DA8(0);
-}
 
-void func_80118D84(Arg *a, s32 b) {
-    void *sp;
-    if (D_800D6E20[D_800BE508] != 0) {
-        sp = (void *)D_800DE350[a->a4c->k];
-        func_8011572C(a);
-        func_800AECC0(0.0f);
-        func_800AED20(0.0f);
-        D_8004A7C4 = sp;
-        func_800AECC0(0.0f);
-        func_800AED20(0.0f);
-        D_8004A7C4 = a;
-    } else {
-        func_80115618(a);
-        func_8011890C(a, b);
-    }
-    func_80008DA8(0);
-}

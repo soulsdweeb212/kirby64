@@ -28,17 +28,3 @@ void func_8002D1B0(Obj *a0) {
     }
 }
 
-void func_8002D250(Obj *a0, s16 a1, s32 a2) {
-    Evt *e;
-    if (a0->unk8 != NULL) {
-        e = func_80029908();
-        if (e != NULL) {
-            e->time = D_8003FB14->unk28 + a0->unk8->unk88;
-            e->type = 0xB;
-            e->unkC = a1;
-            e->unk10 = func_8002983C(a2);
-            e->unk0 = 0;
-            func_80027520(a0->unk8, 3, e);
-        }
-    }
-}

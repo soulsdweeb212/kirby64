@@ -7,13 +7,7 @@ extern s32 D_800DDC5C;
 extern s32 D_800E822C;
 extern Pair8 D_8022F548[];
 
-void func_802A03F8(void) {
-    Pair8 *p;
-    func_800AEC08(0x13, 3, 4);
-    p = &D_8022F548[D_800D6FB0 & 0xF];
-    D_800DDC5C = p->a;
-    D_800E822C = p->b;
-}
+void func_802A03F8(void);
 
 extern s32 *D_8004A7C4;
 extern s32 D_800DEC10[];

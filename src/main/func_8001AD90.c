@@ -3,25 +3,7 @@
 extern f32 D_80041CD0;
 extern f32 D_80041CD4;
 
-f32 func_80037080(s32 n) {
-    f32 r = 1.0f;
-    f32 x;
-
-    if (n >= 0) {
-        x = D_80041CD0;
-    } else {
-        x = D_80041CD4;
-        n = -n;
-    }
-    while (n != 0) {
-        if (n & 1) {
-            r *= x;
-        }
-        x *= x;
-        n >>= 1;
-    }
-    return r;
-}
+f32 func_80037080(s32 n);
 
 void func_80019A30(f32 *m, s32 arg1);
 void func_8001A964(f32 *m, s32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k);
@@ -34,14 +16,4 @@ void func_8001AD90(s32 arg0, s32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f3
     func_80019A30(m, arg0);
 }
 
-void func_8001A8EC(s32 arg0, s32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j) {
-    f32 m[16];
-    func_8001A504(m, a, b, c, d, e, f, g, h, i, j);
-    func_80019A30(m, arg0);
-}
 
-void func_8001A488(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j) {
-    f32 m[16];
-    func_8001A1B0(m, a, b, c, d, e, f, g, h, i, j);
-    func_80019A30(m, arg0);
-}

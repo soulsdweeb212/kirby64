@@ -22,45 +22,5 @@ O *func_8000A200(s32 a0, s32 a1, O *a2) {
     return o;
 }
 
-O *func_8000A24C(s32 a0, s32 a1, O *a2) {
-    O *o = func_8000A0C0(a0, a1, a2->fC, a2->f10);
-    if (o == 0) return 0;
-    func_800083CC(o, (void *)a2->f8);
-    return o;
-}
 
-void func_8000A580(O *o, s32 a1, u8 a2, s32 a3, s32 a4) {
-    s32 t = a2;
-    if (t >= 0x20) {
-        func_8002309C(D_8004044C, t, (s32)o->f0);
-        while (1) {}
-    }
-    o->fD = a2;
-    o->f28 = a3;
-    o->f2C = a1;
-    o->f34 = a4;
-    o->fE = D_8003DCA8 - 1;
-}
 
-void func_8000A29C(O *o) {
-    if (o == 0 || o == D_8004A7C4) {
-        D_8004A7D4 = 2;
-        return;
-    }
-    func_8000B870(o);
-    switch (o->fF) {
-    case 1:
-        func_8000BBE0(o);
-        break;
-    case 3:
-        func_8000A02C((O *)o->f3C);
-        break;
-    case 2:
-        break;
-    }
-    if (o->fD != 0x21) {
-        func_800086EC(o);
-    }
-    func_80008528(o);
-    func_800083A0(o);
-}

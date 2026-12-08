@@ -5,12 +5,7 @@ typedef struct { char p[0x20]; f32 f20, f24; } P;
 extern T D_801873A0;
 P *func_8015C740(s32, s32);
 
-void func_80175AD0(s32 a0, s32 idx, s32 x, s32 y) {
-    T t = D_801873A0;
-    P *p = func_8015C740(a0, t.a[idx]);
-    p->f20 = x;
-    p->f24 = y;
-}
+void func_80175AD0(s32 a0, s32 idx, s32 x, s32 y);
 
 extern s32 *D_8004A7C4;
 extern s32 D_800DEC10[], D_800DEF90[];
@@ -34,8 +29,3 @@ void func_80175A28(u8 *arg0) {
 extern f32 D_800E2410[], D_800E2950[], D_800EA6E0[], D_8018EB48[];
 extern s32 D_800E98E0[];
 
-void func_80175518(s32 a0) {
-    D_800E2950[*D_8004A7C4] += D_800EA6E0[*D_8004A7C4];
-    D_800EA6E0[*D_8004A7C4] = 0.0f;
-    D_800E2410[*D_8004A7C4] = D_8018EB48[D_800E98E0[*D_8004A7C4]];
-}

@@ -38,28 +38,11 @@ void func_80008EC4(GObj *, u8, u8, u8);
 Node97E0 *func_800087D8(void);
 void func_80008830(s32, Node97E0 *);
 
-Node97E0 *func_800097E0(s32 arg0, u8 arg1) {
-    Node97E0 *v = func_800087D8();
-    v->unk5 = 0;
-    v->unk20 = 0;
-    v->unk4 = arg1;
-    v->unkC = v->unk10 = v->unk14 = v->unk18 = v->unk1C = 0.0f;
-    v->unk8 = 1.0f;
-    func_80008830(arg0, v);
-    return v;
-}
+Node97E0 *func_800097E0(s32 arg0, u8 arg1);
 
-void func_80009628(GObj *obj, u8 a1, u8 a2) {
-    func_80008EC4(obj, a1, a2, obj->unk56);
-}
+void func_80009628(GObj *obj, u8 a1, u8 a2);
 
-void func_8000A5FC(GObj *obj, s32 a1, u8 a2, s32 a3, s32 a4) {
-    if (obj == NULL) {
-        obj = D_8004A7C4;
-    }
-    func_8000A580(obj, a1, a2, a3, a4);
-    func_800085F8(obj);
-}
+void func_8000A5FC(GObj *obj, s32 a1, u8 a2, s32 a3, s32 a4);
 
 void func_8000A684(GObj *obj, s32 a1, s32 a2, GObj *a3) {
     if (obj == NULL) {

@@ -42,50 +42,5 @@ Node *func_800A194C(void) {
     return n;
 }
 
-void func_800A238C(f32 x, f32 y, f32 z) {
-    Node **pp;
-    Node *n;
 
-    for (pp = D_800D69C8; pp < &D_800D69C8[16]; pp++) {
-        for (n = *pp; n != NULL; n = n->next) {
-            n->unk24[0] += x;
-            n->unk24[1] += y;
-            n->unk24[2] += z;
-        }
-    }
-    for (n = D_800D6A0C; n != NULL; n = n->next) {
-        n->unk14[0] += x;
-        n->unk14[1] += y;
-        n->unk14[2] += z;
-    }
-}
 
-void func_800A2440(u16 id, s32 list) {
-    Node *n;
-
-    for (n = D_800D69C8[list]; n != NULL; n = n->next) {
-        if (n->unk4 == id) {
-            n->unk6 |= 0x800;
-        }
-    }
-    for (n = D_800D6A0C; n != NULL; n = n->next) {
-        if (n->unk4 == id) {
-            n->unk6 |= 0x800;
-        }
-    }
-}
-
-void func_800A24C4(u16 id, s32 list) {
-    Node *n;
-
-    for (n = D_800D69C8[list]; n != NULL; n = n->next) {
-        if (n->unk4 == id) {
-            n->unk6 &= ~0x800;
-        }
-    }
-    for (n = D_800D6A0C; n != NULL; n = n->next) {
-        if (n->unk4 == id) {
-            n->unk6 &= ~0x800;
-        }
-    }
-}

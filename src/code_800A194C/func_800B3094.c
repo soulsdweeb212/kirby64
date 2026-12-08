@@ -21,24 +21,5 @@ void func_800B3094(s32 a) {
     p->f74 = D_800D67E4;
 }
 
-s32 func_800B30BC(f32 a, f32 b, s32 c) {
-    V4 *v = &D_800E6F50[*D_8004A7C4];
-    return ABS(v->x) < a && ABS(v->y) < b;
-}
 
-s32 func_800B3158(void) {
-    if (func_800B3234(D_800E25D0[*D_8004A7C4], D_800E2790[*D_8004A7C4], D_800E2950[*D_8004A7C4])) {
-        return 0;
-    }
-    return 1;
-}
 
-void func_800B2F90(s32 a, s32 b, f32 c) {
-    S74 *p = D_800D79D8[(a - 10) >> 1];
-    f32 t;
-    func_8000FE2C(p, b, c);
-    t = D_800D67DC;
-    while (t != p->f74) {
-        func_8000B6BC(1);
-    }
-}

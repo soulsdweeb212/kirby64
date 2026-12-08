@@ -1,19 +1,7 @@
 #include "common.h"
 
 typedef struct P { u8 p0[8]; struct P *f8; u8 pc[4]; struct P *f10; struct P *f14; } P;
-P *func_8000BE90(P *a) {
-    P *v, *w;
-    if ((v = a->f10) != 0) return v;
-    if ((v = a->f8) != 0) return v;
-    while (1) {
-        v = a->f14;
-        if (v == (P *)1) return 0;
-        w = v->f8;
-        if (w != 0) return w;
-        a = v;
-    }
-    return a;
-}
+P *func_8000BE90(P *a);
 
 void func_8000C10C(void *, s32, f32);
 extern f32 D_800406A8;

@@ -25,25 +25,3 @@ void func_8002AA70(S *o) {
     }
 }
 
-u8 func_8002B40C(Hd *h, s32 a, s32 b) {
-    Nd *n;
-    s32 sum = 0;
-    u8 r = 1;
-    for (n = h->list; n != NULL; n = n->next) {
-        Nd *next = n->next;
-        s32 sz = n->f8;
-        sum += sz;
-        if (n->fC == 5 && a == n->f10) {
-            if (b < sum) {
-                if (next != NULL) next->f8 += sz;
-                func_80025F74(n, n);
-                func_80025F50(n, (u8 *)h + 0x50);
-                r = 1;
-            } else {
-                r = 0;
-            }
-            break;
-        }
-    }
-    return r;
-}

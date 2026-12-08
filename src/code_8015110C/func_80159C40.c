@@ -14,20 +14,7 @@ extern u8 D_8018EE60[];
 extern s16 D_803B6900[];
 extern s16 D_803DA800[];
 
-void func_80159EFC(void) {
-    s32 i;
-
-    func_800208D4();
-    D_800D6B44 = 0x99999999;
-    func_80020C88();
-    D_8015C410.unkC = (s32)D_8012EB00 - 0x1900;
-    func_80007BA4(&D_8015C410);
-    D_8015C42C.unk10 = (u8 *)D_803B6900 - D_8018EE60;
-    for (i = 0; i < 320 * 240; i++) {
-        D_803B6900[i] = D_803DA800[i] = 1;
-    }
-    func_80007380(&D_8015C42C);
-}
+void func_80159EFC(void);
 
 extern s32 *D_8004A7C4;
 extern f32 D_800E41D0[];

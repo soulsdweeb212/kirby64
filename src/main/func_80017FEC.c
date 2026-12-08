@@ -3,9 +3,7 @@
 extern s32 D_8004A3D0;
 void func_800140FC(void *, s32 *);
 
-void func_800141D4(void *arg0) {
-    func_800140FC(arg0, &D_8004A3D0);
-}
+void func_800141D4(void *arg0);
 
 extern s32 *D_8004ABA0[2];
 extern s32 *D_8004ABA8;
@@ -14,13 +12,7 @@ extern s32 *D_8004ABB0;
 extern s32 *D_8004ABB4;
 extern s32 D_8004ABB8[];
 
-void func_8001479C(void) {
-    D_8004ABA0[0] = D_8004ABB8;
-    D_8004ABA8 = D_8004ABB8;
-    D_8004ABAC = D_8004ABB8;
-    D_8004ABB0 = D_8004ABB8;
-    D_8004ABB4 = D_8004ABB8;
-}
+void func_8001479C(void);
 
 typedef struct { f32 thresh; s32 val; } Entry14;
 typedef struct {
@@ -36,23 +28,7 @@ extern f32 D_8004AA94;
 f32 func_80014B04(Obj14 *);
 void func_800143D4(Obj14 *, s32);
 
-void func_80014FA4(GObj14 *arg0) {
-    Obj14 *obj = arg0->unk3C;
-    Entry14 *e;
-    f32 f;
-
-    D_8004AA94 = 1.0f;
-    if (obj->unk54 == 0) {
-        e = obj->unk50;
-        if (e != NULL) {
-            f = func_80014B04(obj);
-            while (f < e->thresh) {
-                e++;
-            }
-            func_800143D4(obj, e->val);
-        }
-    }
-}
+void func_80014FA4(GObj14 *arg0);
 
 typedef struct {
     u8 pad0[0x80];

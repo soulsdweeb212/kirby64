@@ -18,25 +18,9 @@ void func_800AA018(s32);
 void func_800AA154(s32);
 void func_801A3E80(s32);
 
-void func_80274BC0(s32 a) {
-    D_800E8920[*D_8004A7C4] = 0;
-    func_801DB400();
-    D_800E1B50[*D_8004A7C4]->f8c = D_801D9A20;
-    func_801DC314(0, 0, 0);
-}
+void func_80274BC0(s32 a);
 
-void func_802791DC(s32 a) {
-    P *o = (P *)D_800E1B50[*D_8004A7C4];
-    D_800DEF90[*D_8004A7C4] = (s32)func_800B7560;
-    D_800DF150[*D_8004A7C4] = (s32)(func_801EB20C + 0x24);
-    func_800B33F4();
-    func_800AECC0(D_800D6B10);
-    func_800AED20(D_800D6B10);
-    func_800AA018(0x105B2);
-    func_800AA154(0x105B1);
-    o->f40 = 1;
-    func_801A3E80(a);
-}
+void func_802791DC(s32 a);
 
 typedef struct { char p[0x20]; f32 f20; } Q;
 typedef struct { char p[0x38]; f32 f38; } R;

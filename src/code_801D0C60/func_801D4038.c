@@ -10,14 +10,7 @@ void func_801A0880(void);
 void func_801D4440(void);
 void func_800B1EC8(s32, void *);
 
-void func_801D3DB4(s32 a) {
-    if (D_800E98E0[*D_8004A7C4] != 0) {
-        func_801A0880();
-        if (D_800E83E0[*D_8004A7C4] == 1) {
-            func_800B1EC8(D_800DE510[*D_8004A7C4], func_801D4440);
-        }
-    }
-}
+void func_801D3DB4(s32 a);
 
 void func_801D4038(s32 a) {
     if (D_800E3210[*D_8004A7C4] == 0.0f && D_800E3050[*D_8004A7C4] == 0.0f) {

@@ -21,8 +21,3 @@ s32 func_80254154(f32 a) {
     return func_801A04B8();
 }
 
-void func_802542E8(s32 a) {
-    while (1) {
-        func_800A447C(D_800DDC50[*D_8004A7C4], 1, D_801E5C04);
-    }
-}

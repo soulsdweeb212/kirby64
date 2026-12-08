@@ -21,9 +21,7 @@ void func_801A3618(E *);
 void func_8011BF4C(E *, s32);
 void func_800A7F74(s32, s32, s32, s32, f32, f32);
 
-void func_801A0D48(s32 arg0) {
-    D_800E1B50[*D_8004A7C4]->unk9C = arg0;
-}
+void func_801A0D48(s32 arg0);
 
 void func_801A03DC(s32 arg0) {
     ObjB *o = D_800E1B50[*D_8004A7C4];
@@ -39,17 +37,4 @@ void func_801A03DC(s32 arg0) {
     func_801A04B8();
 }
 
-void func_801A36C4(s32 a) {
-    E *e;
-    e = &D_801D0450[*D_8004A7C4 - 14];
-    if (*D_8004A7C4 == 0) {
-        e = &D_801CE730;
-    }
-    func_801A3618(e);
-    e->f = D_800E17D0[*D_8004A7C4];
-    func_8011BF4C(e, a);
-}
 
-void func_801A4474(s32 arg0) {
-    func_800A7F74(3, 2, 100, D_800E25D0[*D_8004A7C4], D_800E2790[*D_8004A7C4], D_800E2950[*D_8004A7C4]);
-}

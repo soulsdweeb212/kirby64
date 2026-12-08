@@ -1,29 +1,8 @@
 #include "common.h"
 
-void *func_80033A40(u8 *dst, u8 *src, s32 n) {
-    u8 *d = dst;
-    if (n != 0) {
-        do {
-            u8 t = *src;
-            n--;
-            d++;
-            src++;
-            d[-1] = t;
-        } while (n != 0);
-    }
-    return dst;
-}
+void *func_80033A40(u8 *dst, u8 *src, s32 n);
 
-u8 *func_80033A94(u8 *s, s32 c) {
-    u8 ch = c;
-    while (ch != *s) {
-        if (*s == 0) {
-            return NULL;
-        }
-        s++;
-    }
-    return s;
-}
+u8 *func_80033A94(u8 *s, s32 c);
 
 typedef struct S160 {
     struct S160 *next;

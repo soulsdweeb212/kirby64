@@ -19,26 +19,9 @@ void func_801A3E80(void);
 void func_801A69B0(void);
 void func_801A6DF0(void);
 
-void func_8019971C(s32 arg0) {
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    D_800E83E0[*D_8004A7C4] = 1;
-    if (o->unk44 == 0) {
-        o->unk44 = 1;
-    }
-    D_800DDC50[*D_8004A7C4] = -1;
-    func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A6DF0);
-}
+void func_8019971C(s32 arg0);
 
-void func_80199854(s32 arg0) {
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    func_800FB914(1);
-    D_800E83E0[*D_8004A7C4] = 1;
-    if (o->unk44 == 0) {
-        o->unk44 = 1;
-    }
-    D_800DDC50[*D_8004A7C4] = -1;
-    func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A69B0);
-}
+void func_80199854(s32 arg0);
 
 void func_80199910(s32 arg0) {
     Obj *o = D_800E1B50[*D_8004A7C4];
@@ -46,7 +29,3 @@ void func_80199910(s32 arg0) {
     func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A3E80);
 }
 
-void func_80199978(s32 arg0) {
-    D_800DDC50[*D_8004A7C4] = -1;
-    func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A6C10);
-}

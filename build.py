@@ -3,7 +3,8 @@
 
     python3 build.py             extract what's needed from your copy (first run), build, compare
     python3 build.py check NAME  check one function's C (src/<segment>/NAME.c) against the original
-    python3 build.py status      how many functions are C so far
+    python3 build.py verify NAME...  the same check for each NAME, without recording anything (safe to run in parallel)
+    python3 build.py status      how many functions are C so far, by area, and the smallest ones left
     python3 build.py targets     each function's assembly as an object of its own: the targets objdiff.json names
 
 A function with C (src/<segment>/<name>.c) is its own object; the assembly of the functions between them is
@@ -41,7 +42,11 @@ def decompdecomps_python() -> str | None:
     except OSError:
         return None
     found = re.search(r"^#!\s*(\S*python[\d.]*)\s*$", text, re.M) or re.search(r"(/\S+/python[\d.]*)\b", text)
-    return found.group(1) if found and Path(found.group(1)).exists() else None
+    if found and Path(found.group(1)).exists():
+        return found.group(1)
+    # `decomp` isn't on PATH (or isn't readable): where `uv tool install` puts decompdecomp's environment
+    fallback = Path.home() / ".local/share/uv/tools/decompnet/bin/python"
+    return str(fallback) if fallback.exists() else None
 
 
 try:
@@ -52,7 +57,9 @@ try:
     from decompnet.rom.symbols import AUTO_NAME
 except ImportError:
     python = decompdecomps_python()
-    if python and Path(python).resolve() != Path(sys.executable).resolve():
+    # (compare the paths as written, not resolved: a venv's python is a symlink to the system python, so they resolve to
+    # the same file, but only the venv's path makes Python use the venv's packages)
+    if python and os.path.abspath(python) != os.path.abspath(sys.executable):
         os.execv(python, [python, __file__, *sys.argv[1:]])  # decompdecomp's own Python runs this build
     sys.exit("This build uses decompdecomp's pinned compilers: install decompdecomp first (https://github.com/n-delic/decompdecomp).")
 
@@ -141,9 +148,10 @@ def objects() -> tuple[list[tuple[str, str, str]], dict[str, str], list[tuple[in
         c = c_source(fn)
         if c:
             obj = f"build/{Path(c).with_suffix('.o').as_posix()}"
-            out.append(("c", c, obj))
+            if obj not in provides.values():  # (a source can hold several consecutive functions: placed once, at the first)
+                out.append(("c", c, obj))
+                placed.append((fn["vram"], fn["rom"], obj))
             provides[fn["name"]] = obj
-            placed.append((fn["vram"], fn["rom"], obj))
             runs.pop(fn["seg"], None)
             continue
         run, end = runs.get(fn["seg"], ([], None))
@@ -202,8 +210,147 @@ def trim(path: Path) -> None:
     path.write_bytes(bytes(data))
 
 
+def cut_front(path: Path, name: str) -> None:
+    """Cut the code in front of `name` out of a compiled object, so that the object starts with `name`.
+
+    IDO's assembler lays out some code (nops before a label it aligns) by the function's offset in its object. A
+    function whose address isn't a multiple of 16 only compiles to the ROM's bytes when something of the right size
+    comes before it in its file: a padding function, or a copy of a neighbour. The build places each object at its
+    function's address, so that leading code is cut out here: the code bytes move to the front, symbols and
+    relocations in the code move with them, the names defined in the cut part become undefined (so a call to one
+    reaches the real function elsewhere), and relocations against the code section get their stored addends moved.
+    Anything this can't move safely (a local name in the cut part still in use, a reference into the cut part) stops
+    the build with a message."""
+    import struct
+    from io import BytesIO
+
+    from elftools.elf.elffile import ELFFile
+
+    data = bytearray(path.read_bytes())
+    elf = ELFFile(BytesIO(bytes(data)))
+    if elf.elfclass != 32 or elf["e_machine"] != "EM_MIPS":
+        return
+    o = ">" if data[5] == 2 else "<"
+    symtab = elf.get_section_by_name(".symtab")
+    if symtab is None:
+        return
+    own = next((s for s in symtab.iter_symbols() if s.name == name and s["st_info"]["type"] == "STT_FUNC"), None)
+    if own is None or not own["st_value"]:
+        return
+    off, text = own["st_value"], own["st_shndx"]
+    sec = elf.get_section(text)
+    shoff, shentsize = elf["e_shoff"], elf["e_shentsize"]
+    body = sec.data()
+    data[sec["sh_offset"]:sec["sh_offset"] + len(body)] = body[off:] + bytes(off)
+    struct.pack_into(o + "I", data, shoff + text * shentsize + 20, sec["sh_size"] - off)
+
+    cut_syms, section_sym = set(), None
+    base = symtab["sh_offset"]
+    for i, s in enumerate(symtab.iter_symbols()):
+        if s["st_shndx"] != text:
+            continue
+        at = base + i * 16
+        if s["st_info"]["type"] == "STT_SECTION":
+            section_sym = i
+        elif s["st_value"] < off:
+            cut_syms.add(i)
+            if s["st_info"]["bind"] == "STB_LOCAL":  # a local name: harmless unless something still uses it (below)
+                struct.pack_into(o + "H", data, at + 14, 0xFFF1)  # SHN_ABS
+            else:  # value 0, size 0, undefined: the real definition elsewhere is used
+                struct.pack_into(o + "IIBBH", data, at + 4, 0, 0, s["st_info"]["bind"] == "STB_WEAK" and 0x20 or 0x10, 0, 0)
+        else:
+            struct.pack_into(o + "I", data, at + 4, s["st_value"] - off)
+
+    def fail_cut(why: str) -> None:
+        fail(f"{path.relative_to(ROOT)}: can't cut the {off:#x} bytes before {name}: {why}")
+
+    for rs_index, rs in enumerate(elf.iter_sections()):
+        if rs["sh_type"] != "SHT_REL":
+            continue
+        target = rs["sh_info"]
+        tsec = elf.get_section(target)
+        alloc = bool(tsec["sh_flags"] & 0x2)
+        kept = []
+        pending_hi = []  # HI16 relocations against the code section waiting for their LO16
+        for r in rs.iter_relocations():
+            r_off, sym, typ = r["r_offset"], r["r_info_sym"], r["r_info_type"]
+            if target == text:
+                if r_off < off:
+                    continue
+                r_off -= off
+            if sym in cut_syms:
+                if not alloc:
+                    continue  # debug or .pdr data (discarded by the link): drop it
+                if symtab.get_symbol(sym)["st_info"]["bind"] == "STB_LOCAL":
+                    fail_cut(f"local name {symtab.get_symbol(sym).name} in the cut part is still used")
+            if sym == section_sym and sym is not None and alloc:
+                where = tsec["sh_offset"] + r_off
+                if typ == 2:  # R_MIPS_32: the stored word is the address
+                    v = struct.unpack_from(o + "I", data, where)[0]
+                    if v < off and target != text:
+                        # the cut code's own data (a jump table of a padding function): own data is placed NOLOAD,
+                        # the ROM's bytes are used, so the word goes and its relocation with it
+                        struct.pack_into(o + "I", data, where, 0)
+                        continue
+                    if v < off:
+                        fail_cut(f"a word at {tsec.name}+{r_off:#x} points into the cut part")
+                    struct.pack_into(o + "I", data, where, v - off)
+                elif typ == 4:  # R_MIPS_26: a jump's 26-bit word index
+                    v = struct.unpack_from(o + "I", data, where)[0]
+                    a = (v & 0x3FFFFFF) << 2
+                    if a < off:
+                        fail_cut(f"a jump at {tsec.name}+{r_off:#x} goes into the cut part")
+                    struct.pack_into(o + "I", data, where, (v & ~0x3FFFFFF) | ((a - off) >> 2))
+                elif typ == 5:  # R_MIPS_HI16: fixed with the LO16 that follows
+                    pending_hi.append(where)
+                elif typ == 6:  # R_MIPS_LO16
+                    lo = struct.unpack_from(o + "I", data, where)[0]
+                    lo_v = (lo & 0xFFFF) - ((lo & 0x8000) << 1)
+                    if not pending_hi:
+                        fail_cut(f"a %lo at {tsec.name}+{r_off:#x} without its %hi")
+                    hi0 = struct.unpack_from(o + "I", data, pending_hi[0])[0]
+                    ahl = ((hi0 & 0xFFFF) << 16) + lo_v - off  # (the %hi parts that share one %lo hold the same value)
+                    if ahl < 0:
+                        fail_cut(f"an address at {tsec.name}+{r_off:#x} points into the cut part")
+                    for hw in pending_hi:
+                        hi = struct.unpack_from(o + "I", data, hw)[0]
+                        struct.pack_into(o + "I", data, hw, (hi & 0xFFFF0000) | (((ahl + 0x8000) >> 16) & 0xFFFF))
+                    struct.pack_into(o + "I", data, where, (lo & 0xFFFF0000) | (ahl & 0xFFFF))
+                    pending_hi = []
+                else:
+                    fail_cut(f"relocation type {typ} against the code section")
+            kept.append((r_off, r["r_info"]))
+        if pending_hi:
+            fail_cut("a %hi against the code section without its %lo")
+        at = rs["sh_offset"]
+        for i, (r_off, info) in enumerate(kept):
+            struct.pack_into(o + "II", data, at + i * 8, r_off, info)
+        struct.pack_into(o + "I", data, shoff + rs_index * shentsize + 20, len(kept) * 8)
+    path.write_bytes(bytes(data))
+
+
+def mark_o32(path: Path) -> None:
+    """IDO's -mips3 objects (libultra's 64-bit math helpers) carry no ABI flag, and ld then refuses to link them with
+    the 32-bit objects ("linking 32-bit code with 64-bit code"). They use the 32-bit calling convention, so mark them
+    o32 (EF_MIPS_ABI_O32), as other IDO decompilations do. Only the header's flags change, never the code."""
+    import struct
+
+    data = bytearray(path.read_bytes())
+    if data[:4] != b"\x7fELF" or data[4] != 1:
+        return
+    o = ">" if data[5] == 2 else "<"
+    flags = struct.unpack_from(o + "I", data, 0x24)[0]
+    if flags >> 28 >= 2 and not flags & 0xF000:  # MIPS III or later, no ABI given
+        struct.pack_into(o + "I", data, 0x24, flags | 0x1000)
+        path.write_bytes(bytes(data))
+
+
 def build_objects(todo: list[tuple[str, str, str]]) -> None:
     vram_of = {c_source(fn): fn["vram"] for fn in B["functions"] if c_source(fn)}  # a range's compiler builds its C
+    own_of = {}  # source -> its first function (by address): the one the object is placed at
+    for fn in sorted(B["functions"], key=lambda f: f["vram"]):
+        if c_source(fn):
+            own_of.setdefault(c_source(fn), fn["name"])
     configs = {}
     as_ = binutils("as")
     for kind, src, obj in todo:
@@ -225,6 +372,8 @@ def build_objects(todo: list[tuple[str, str, str]]) -> None:
                 names = {*B["symbols"], *(f["name"] for f in B["functions"])}
                 target.write_bytes(unmangle(target.read_bytes(), lambda n: n in names or bool(AUTO_NAME.match(n))))  # noqa: B023  called within this pass of the loop
             trim(target)
+            cut_front(target, own_of.get(src, Path(src).stem))
+            mark_o32(target)
             weaken_data(obj)
 
 
@@ -251,7 +400,7 @@ def _size(obj: str, sections: tuple[str, ...]) -> int:
         return sum(s["sh_size"] for s in elf.iter_sections() if s.name in sections and s["sh_type"] != "SHT_NOBITS")
 
 
-def fill_gaps(placed: list[tuple[int, int, str]]) -> list[tuple[int, str]]:
+def fill_gaps(placed: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
     """Bytes of a code segment no object covers (a splitter can miss a few at an odd segment end): assemble them
     from your copy of the game, so the build never depends on what the splitter got exactly right."""
     image = (ROOT / B["image"]).read_bytes()
@@ -268,18 +417,19 @@ def fill_gaps(placed: list[tuple[int, int, str]]) -> list[tuple[int, str]]:
             if vram > pos:
                 raw = image[seg["start"] + pos - seg["vram"]:seg["start"] + vram - seg["vram"]]
                 if raw.strip(b"\0"):
-                    src = ROOT / "build" / "gaps" / f"{pos:08X}.s"
+                    at = seg["start"] + pos - seg["vram"]  # (overlays share addresses: a gap is known by its ROM offset)
+                    src = ROOT / "build" / "gaps" / f"{at:06X}.s"
                     src.parent.mkdir(parents=True, exist_ok=True)
                     src.write_text(".section .data\n" + "".join(f".byte {', '.join(str(b) for b in raw[i:i + 16])}\n"
                                                               for i in range(0, len(raw), 16)), encoding="utf-8")
-                    obj = f"build/gaps/{pos:08X}.o"
+                    obj = f"build/gaps/{at:06X}.o"
                     run([binutils("as"), *B["as_flags"], "-o", obj, src.relative_to(ROOT).as_posix()])
-                    extra.append((pos, obj))
+                    extra.append((pos, at, obj))
             pos = max(pos, vram + size)
     return extra
 
 
-def linker_script(provides: dict[str, str], placed: list[tuple[int, int, str]], gaps: list[tuple[int, str]]) -> str:
+def linker_script(provides: dict[str, str], placed: list[tuple[int, int, str]], gaps: list[tuple[int, int, str]]) -> str:
     lines = ["/* Generated by build.py from build.json: every function and data block at its original address. */",
              "SECTIONS", "{"]
     for seg in B["segments"]:
@@ -290,7 +440,7 @@ def linker_script(provides: dict[str, str], placed: list[tuple[int, int, str]], 
         vram, start = seg["vram"], seg["start"]
         end = seg["end"] if seg["end"] is not None else 1 << 32
         items = [(p["vram"], f"{p['obj']}(.text .data .rodata .sdata .rdata)") for p in seg["pieces"]]
-        items += [(v, f"{obj}(.data)") for v, obj in gaps if vram <= v < vram + end - start]
+        items += [(v, f"{obj}(.data)") for v, rom, obj in gaps if start <= rom < end]
         items += [(v, f"{obj}(.text)") for v, rom, obj in placed if rom is not None and start <= rom < end]
         lines += [f"    .{seg['name']} 0x{vram:08X} : AT(0x{start:X}) SUBALIGN(4)", "    {"]
         lines += [f"        . = 0x{v - vram:X}; {what}" for v, what in sorted(items)]
@@ -304,7 +454,7 @@ def linker_script(provides: dict[str, str], placed: list[tuple[int, int, str]], 
     for fn in B["functions"]:
         for section, base in (fn.get("own") or {}).items():
             if c_source(fn):
-                lines.append(f"    .own_{n} 0x{base:08X} (NOLOAD) : {{ {provides[fn['name']]}({section}) }}")
+                lines.append(f"    .own_{n} 0x{base:08X} (NOLOAD) : SUBALIGN(4) {{ {provides[fn['name']]}({section}) }}")  # (not the 16 its .rodata asks for)
                 n += 1
     # own data of C functions nobody placed yet: kept out of the image; `build.py check` places it
     lines.append(f"    .unplaced 0xF0000000 (NOLOAD) : {{ build/src/*({OWN}) }}")
@@ -327,14 +477,14 @@ def linker_script(provides: dict[str, str], placed: list[tuple[int, int, str]], 
     for seg in B["segments"]:
         n, start = seg["name"], seg["start"]
         end = seg.get("end") if seg.get("end") is not None else image_size
-        lines += [f"{n}_ROM_START = 0x{start:X};", f"{n}_ROM_END = 0x{end:X};"]
+        lines += [f'"{n}_ROM_START" = 0x{start:X};', f'"{n}_ROM_END" = 0x{end:X};']  # (quoted: a name can start with a digit)
         if seg["kind"] == "code":
             vram = seg["vram"]
             bss_start = seg.get("bss_vram") or vram + end - start
             bss_end = bss_start + seg.get("bss_size", 0)
-            lines += [f"{n}_VRAM = 0x{vram:08X};", f"{n}_VRAM_END = 0x{bss_end:08X};",
-                      f"{n}_BSS_START = 0x{bss_start:08X};", f"{n}_BSS_END = 0x{bss_end:08X};",
-                      f"{n}_BSS_SIZE = 0x{bss_end - bss_start:X};"]
+            lines += [f'"{n}_VRAM" = 0x{vram:08X};', f'"{n}_VRAM_END" = 0x{bss_end:08X};',
+                      f'"{n}_BSS_START" = 0x{bss_start:08X};', f'"{n}_BSS_END" = 0x{bss_end:08X};',
+                      f'"{n}_BSS_SIZE" = 0x{bss_end - bss_start:X};']
     return "\n".join(lines) + "\n"
 
 
@@ -344,7 +494,7 @@ def build() -> bool:
     build_objects(todo)
     gaps = fill_gaps(placed)
     (ROOT / "build" / "game.ld").write_text(linker_script(provides, placed, gaps), encoding="utf-8")
-    objs = sorted({obj for _, _, obj in todo} | {obj for _, obj in gaps})
+    objs = sorted({obj for _, _, obj in todo} | {obj for _, _, obj in gaps})
     # the objects in a response file: a PSP game with its modules has 48,000 functions, past the command line's limit
     (ROOT / "build" / "objects.txt").write_text("\n".join(objs) + "\n", encoding="utf-8")
     run([binutils("ld"), *B["ld_flags"], "-T", "build/game.ld", "-o", "build/game.elf", "@build/objects.txt"])
@@ -354,6 +504,7 @@ def build() -> bool:
     if out == base:
         print(f"identical: {B['output']} matches {B['image']} byte for byte "
               f"({c_count} of {len(B['functions'])} functions in C)")
+        report()
         return True
     at = next((i for i in range(min(len(out), len(base))) if out[i] != base[i]), min(len(out), len(base)))
     where = next((fn["name"] for fn in sorted(B["functions"], key=lambda f: f["rom"] or 0, reverse=True)
@@ -362,8 +513,25 @@ def build() -> bool:
     return False
 
 
-def check(name: str) -> bool:
-    """Compile one function and link it at its address with decompdecomp's matcher; record where its data goes."""
+def expand_includes(text: str, seen: set[str] | None = None) -> str:
+    """A header with the project headers it includes (#include "x.h" from include/) written out in place, once each."""
+    seen = set() if seen is None else seen
+
+    def one(m: re.Match) -> str:
+        path = ROOT / "include" / m.group(1)
+        if not path.exists():
+            return m.group(0)
+        if m.group(1) in seen:
+            return ""
+        seen.add(m.group(1))
+        return expand_includes(path.read_text(encoding="utf-8"), seen)
+
+    return re.sub(r'^#include "([^"]+)"[ \t]*$', one, text, flags=re.M)
+
+
+def check(name: str, record: bool = True) -> bool:
+    """Compile one function and link it at its address with decompdecomp's matcher; record where its data goes
+    (unless `record` is False)."""
     from decompnet.compiler import compile_source
     from decompnet.rom import match, split
     from decompnet.rom.symbols import Symbol, SymbolTable
@@ -382,14 +550,18 @@ def check(name: str) -> bool:
         for m in re.finditer(r"dlabel (\w+)\s*\n\s*/\*\s*(?:[0-9A-F]+\s+)?([0-9A-F]{8})", text):
             found.append(Symbol(m.group(1), int(m.group(2), 16), 0, "data"))
     table = SymbolTable(found)
+    for sym in found:  # (overlays share addresses: every name of an address must resolve, not only the last)
+        table.alias(sym)
     big = B["big_endian"]
     rf = split.parse_function(ROOT / fn["asm"], fn["seg"], big)
     target = match.target_from_split(rf, table.resolve, big, B.get("gp") or 0)
     image = (ROOT / B["image"]).read_bytes()
 
+    overlay = next((s.get("overlay") for s in B["segments"] if s.get("end") and s["start"] <= fn["rom"] < s["end"]), None)
+
     def read(addr: int, n: int) -> bytes | None:
-        for seg in B["segments"]:
-            if seg["kind"] == "code":
+        for seg in B["segments"]:  # (the overlays share addresses: only the function's own overlay, and main, are in memory with it)
+            if seg.get("vram") and seg.get("overlay", overlay) == overlay:
                 size = (seg["end"] if seg["end"] is not None else len(image)) - seg["start"]
                 if seg["vram"] <= addr and addr + n <= seg["vram"] + size:
                     at = seg["start"] + addr - seg["vram"]
@@ -398,8 +570,8 @@ def check(name: str) -> bool:
 
     cfg = compiler_config(ROOT, {"compiler": compiler_for(B, fn["vram"])})
     text = (ROOT / src).read_text(encoding="utf-8")
-    m = re.match(r'\s*#include "([^"]+)"\s*\n', text)
-    header = (ROOT / "include" / m.group(1)).read_text(encoding="utf-8") if m else ""
+    m = re.match(r'\s*(?:/\* @header\n(?: \*.*\n)*? \*/\n)*#include "([^"]+)"\s*\n', text)
+    header = expand_includes(f'#include "{m.group(1)}"', set()) if m else ""
     res = compile_source(cfg, header, text[m.end():] if m else text, trusted=True)
     if not res.ok:
         print(res.log)
@@ -410,6 +582,9 @@ def check(name: str) -> bool:
         for p in linked.problems:
             print(f"  - {p}")
         return False
+    if not record:
+        print(f"{name}: identical to the original")
+        return True
     fn["c"] = src
     fn["own"] = {sec: min(a - o for o, a in offs.items()) for sec, offs in linked.placements.items()}
     (ROOT / "build.json").write_text(json.dumps(B, indent=1), encoding="utf-8")
@@ -417,15 +592,60 @@ def check(name: str) -> bool:
     return True
 
 
+def area(fn: dict) -> str:
+    overlay = next((s.get("overlay") for s in B["segments"] if s.get("end") and s["start"] <= fn["rom"] < s["end"]), None)
+    return f"overlay {overlay}" if overlay else "main"
+
+
+def progress_table() -> tuple[list[str], list[dict]]:
+    """A line for each part of the game and the total (functions and code bytes in C), and the functions still assembly."""
+    rows: dict[str, list[int]] = {}
+    left = []
+    for fn in B["functions"]:
+        size = (asm_end(fn) or fn["vram"]) - fn["vram"]
+        done = c_source(fn) is not None
+        for key in (area(fn), "total"):
+            row = rows.setdefault(key, [0, 0, 0, 0])
+            row[0] += done
+            row[1] += 1
+            row[2] += size if done else 0
+            row[3] += size
+        if not done:
+            left.append({**fn, "size": size})
+    lines = [f"  {key:<10} {r[0]:>5} / {r[1]:<5} functions ({100 * r[0] / r[1]:5.1f}%)   {100 * r[2] / r[3]:5.1f}% of its code"
+             for key, r in sorted(rows.items(), key=lambda kv: (kv[0] == "total", kv[0]))]
+    return lines, left
+
+
+def report() -> None:
+    """After an identical build: progress by area, and what became C since the last identical build (kept in build/)."""
+    lines, _ = progress_table()
+    print("\n".join(lines))
+    done = sorted(fn["name"] for fn in B["functions"] if c_source(fn))
+    saved = ROOT / "build" / "progress.json"
+    if saved.exists():
+        before = set(json.loads(saved.read_text(encoding="utf-8")))
+        new, lost = [n for n in done if n not in before], sorted(before - set(done))
+        if new:
+            print(f"newly matched ({len(new)}): " + ", ".join(new[:12]) + (f" and {len(new) - 12} more" if len(new) > 12 else ""))
+        if lost:
+            print(f"no longer C ({len(lost)}): " + ", ".join(lost[:12]) + (f" and {len(lost) - 12} more" if len(lost) > 12 else ""))
+    saved.write_text(json.dumps(done), encoding="utf-8")
+
+
 def status() -> None:
-    c = [fn["name"] for fn in B["functions"] if c_source(fn)]
-    print(f"{len(c)} of {len(B['functions'])} functions are C ({100 * len(c) / max(1, len(B['functions'])):.1f}%)")
+    lines, left = progress_table()
+    print("\n".join(lines))
+    left.sort(key=lambda fn: fn["size"])
+    print("smallest left: " + ", ".join(f"{fn['name']} (0x{fn['size']:X})" for fn in left[:8]))
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["check"] and len(args) == 2:
         sys.exit(0 if check(args[1]) else 1)
+    if args[:1] == ["verify"] and len(args) > 1:
+        sys.exit(0 if all([check(name, record=False) for name in args[1:]]) else 1)
     if args[:1] == ["status"]:
         status()
         sys.exit(0)

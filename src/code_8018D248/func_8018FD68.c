@@ -26,6 +26,3 @@ void func_8018FD68(void) {
 typedef struct Cm { u8 pad[3]; u8 idx; s32 w; } Cm;
 extern Cm *D_8015A560;
 extern void func_800AAF34(s32, s32, f32);
-void func_8018F7B0(void) {
-    func_800AAF34(0x10, D_8015A560->w, 0);
-}

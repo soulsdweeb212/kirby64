@@ -17,12 +17,7 @@ void func_800F98EC(s32, f32, void *);
 void func_800FF0C4(s32);
 void func_801A2558(s32);
 
-void func_801E6CAC(void) {
-    Obj3C *p = (Obj3C *)D_800E1B50[*D_8004A7C4];
-    if (D_800E6310[*D_8004A7C4] != 0 && p->flag == 0) {
-        func_80199F1C();
-    }
-}
+void func_801E6CAC(void);
 
 void func_801E5CF0(f32 f) {
     Obj *o = D_800E1B50[*D_8004A7C4];

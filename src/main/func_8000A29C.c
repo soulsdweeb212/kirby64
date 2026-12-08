@@ -15,32 +15,11 @@ void func_800086EC(O *);
 void func_80008528(O *);
 void func_800083A0(O *);
 
-O *func_8000A200(s32 a0, s32 a1, O *a2) {
-    O *o = func_8000A0C0(a0, a1, a2->fC, a2->f10);
-    if (o == 0) return 0;
-    func_800083CC(o, a2);
-    return o;
-}
+O *func_8000A200(s32 a0, s32 a1, O *a2);
 
-O *func_8000A24C(s32 a0, s32 a1, O *a2) {
-    O *o = func_8000A0C0(a0, a1, a2->fC, a2->f10);
-    if (o == 0) return 0;
-    func_800083CC(o, (void *)a2->f8);
-    return o;
-}
+O *func_8000A24C(s32 a0, s32 a1, O *a2);
 
-void func_8000A580(O *o, s32 a1, u8 a2, s32 a3, s32 a4) {
-    s32 t = a2;
-    if (t >= 0x20) {
-        func_8002309C(D_8004044C, t, (s32)o->f0);
-        while (1) {}
-    }
-    o->fD = a2;
-    o->f28 = a3;
-    o->f2C = a1;
-    o->f34 = a4;
-    o->fE = D_8003DCA8 - 1;
-}
+void func_8000A580(O *o, s32 a1, u8 a2, s32 a3, s32 a4);
 
 void func_8000A29C(O *o) {
     if (o == 0 || o == D_8004A7C4) {

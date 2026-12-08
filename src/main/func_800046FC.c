@@ -33,30 +33,3 @@ extern S_80048F20 D_80048F20[4];
 extern s32 D_80048F48;
 void func_80003DC0(void);
 
-void func_800041A0(void) {
-    S_80048EA0 *s;
-    S_80048F20 *d;
-
-    for (s = D_80048EA0, d = D_80048F20; d != D_80048F20 + 4; s++, d++) {
-        if (s->unk1C == 0) {
-            d->unk0 = s->unk0;
-            d->unk2 = s->unk4;
-            d->unk6 = s->unkC;
-            d->unk4 = s->unk8;
-            d->unk8 = s->unkE;
-            d->unk9 = s->unkF;
-        } else {
-            d->unk9 = 0;
-            d->unk4 = 0;
-            d->unk6 = 0;
-            d->unk2 = 0;
-            d->unk0 = 0;
-            d->unk8 = d->unk9;
-        }
-        s->unk8 = 0;
-        s->unkC = 0;
-        s->unk4 = 0;
-    }
-    func_80003DC0();
-    D_80048F48 = 0;
-}

@@ -12,9 +12,7 @@ extern s32 D_800DFD90[];
 void func_800AA49C(s32, s32, s16, s32, f32);
 void func_8000B6BC(s32);
 
-void func_800AA5C4(s32 a0, s32 a1, f32 a2) {
-    func_800AA49C(((S800AA5C4a *)D_8004A7C4)->unk3C->unk10, a0, 0, a1, a2);
-}
+void func_800AA5C4(s32 a0, s32 a1, f32 a2);
 
 void func_800AA3F0(f32 *arg0) {
     ListNode *v;

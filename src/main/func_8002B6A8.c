@@ -25,15 +25,4 @@ It *func_8002B6A8(Ow *o, u8 a, u8 b, u8 c) {
     return n;
 }
 
-void func_8002C790(Ob *o) {
-    s32 i;
-    for (i = 0; i < o->f3C; i++) {
-        o->f68[i].f0 = 0;
-        o->f68[i].f10 = 0;
-        func_8002B0A8(o, i);
-    }
-}
 
-s16 func_8002C9B0(Ob *o) {
-    return (o->f3A * o->f78) >> 7;
-}

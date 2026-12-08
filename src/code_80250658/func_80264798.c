@@ -25,16 +25,3 @@ void func_80264798(s32 a) {
     }
 }
 
-void func_80268664(s32 arg0, f32 arg1) {
-    Own *o = D_800E1B50[*D_8004A7C4];
-    Obj *t = func_801A0464();
-    if (o->f8c->f8->f4 == 0 && arg0 != 0) {
-        f32 v;
-        t->f24->f8 = arg0;
-        v = 40.0f * arg1 - 10.0f;
-        t->f24->f10 = v;
-        t->f24->f1c = -v;
-    }
-    func_80111ECC(t);
-    func_801A04B8();
-}

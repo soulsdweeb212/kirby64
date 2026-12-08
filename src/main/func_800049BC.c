@@ -9,30 +9,9 @@ extern u8 D_80048DE8[];
 extern u8 D_80048E10[];
 extern u8 D_80048E38[];
 
-void func_800046FC(s32 arg0, s32 arg1) {
-    s32 i;
-    S_80048F60 *e;
+void func_800046FC(s32 arg0, s32 arg1);
 
-    for (i = 0; i < 4; i++) {
-        if (D_80048F60[i].used == 0) {
-            break;
-        }
-    }
-    if (i == 4) {
-        func_8002D500(D_80048E10, &i, 1);
-        e = &D_80048F60[i];
-    } else {
-        e = &D_80048F60[i];
-        e->used = 1;
-    }
-    e->unk10 = arg0;
-    e->unk14 = arg1;
-    func_8002D2F0(D_80048DE8, e->unk4, 0);
-}
-
-void func_800047F0(s32 arg0) {
-    func_800046FC(arg0, 0);
-}
+void func_800047F0(s32 arg0);
 
 typedef struct { s32 unk0; s32 unk4[3]; s32 unk10; s32 unk14; s32 unk18[6]; s32 unk30; s32 unk34; s32 unk38; s32 unk3C; s32 unk40; } S_80048FC0;
 extern S_80048FC0 D_80048FC0;
@@ -60,29 +39,3 @@ extern S_80048F20 D_80048F20[4];
 extern s32 D_80048F48;
 void func_80003DC0(void);
 
-void func_800041A0(void) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (D_80048EA0[i].unk1C == 0) {
-            D_80048F20[i].unk0 = D_80048EA0[i].unk0;
-            D_80048F20[i].unk2 = D_80048EA0[i].unk4;
-            D_80048F20[i].unk6 = D_80048EA0[i].unkC;
-            D_80048F20[i].unk4 = D_80048EA0[i].unk8;
-            D_80048F20[i].unk8 = D_80048EA0[i].unkE;
-            D_80048F20[i].unk9 = D_80048EA0[i].unkF;
-        } else {
-            D_80048F20[i].unk9 = 0;
-            D_80048F20[i].unk4 = 0;
-            D_80048F20[i].unk6 = 0;
-            D_80048F20[i].unk2 = 0;
-            D_80048F20[i].unk0 = 0;
-            D_80048F20[i].unk8 = D_80048F20[i].unk9;
-        }
-        D_80048EA0[i].unk8 = 0;
-        D_80048EA0[i].unkC = 0;
-        D_80048EA0[i].unk4 = 0;
-    }
-    func_80003DC0();
-    D_80048F48 = 0;
-}

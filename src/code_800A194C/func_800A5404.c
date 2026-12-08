@@ -22,29 +22,8 @@ void func_800A5404(u8 *a, u8 *c) {
     a[0x12] = c[8];
 }
 
-void func_800A5744(u8 arg0, u8 arg1, u8 arg2) {
-    D_800D6B24 = 0;
-    D_800D6B34 = 0xA;
-    D_800D6B38 = 0xA;
-    D_800D6B3C = 0x136;
-    D_800D6B40 = 0xE6;
-    D_800D6B28 = arg0;
-    D_800D6B29 = arg1;
-    D_800D6B2A = arg2;
-}
 
-void func_800A57A0(u8 arg0, u8 arg1, u8 arg2) {
-    D_800D6B28 = arg0;
-    D_800D6B29 = arg1;
-    D_800D6B2A = arg2;
-}
 
 extern void *D_800D79B0[];
 extern void func_80010988(void *);
 
-void func_800A71A0(u32 arg0) {
-    void *p = D_800D79B0[(arg0 - 10) / 2];
-    if (p != NULL) {
-        func_80010988(p);
-    }
-}

@@ -10,31 +10,11 @@ extern u32 func_8002FFA0(u32);
 extern void func_80030020(u32, s32, s32);
 extern void func_80033B90(u32, s32, s32);
 
-s32 func_80030650(u32 addr, u32 *out) {
-    if (func_80033D60()) {
-        return -1;
-    }
-    *out = *(volatile u32 *)(addr | 0xA0000000);
-    return 0;
-}
+s32 func_80030650(u32 addr, u32 *out);
 
-void func_800305E0(u8 on) {
-    s32 s = func_80035360();
-    if (on) {
-        D_8003FD64->f0 |= 0x20;
-    } else {
-        D_8003FD64->f0 &= ~0x20;
-    }
-    func_80035380(s);
-}
+void func_800305E0(u8 on);
 
-s32 func_80030590(void **n) {
-    s32 s = func_80035360();
-    *n = D_8003FBDC;
-    D_8003FBDC = n;
-    func_80035380(s);
-    return 0;
-}
+s32 func_80030590(void **n);
 
 s32 func_800304E0(s32 k, u32 a) {
     if (*(volatile u32 *)0xA4800018 & 3) {

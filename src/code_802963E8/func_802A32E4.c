@@ -26,20 +26,9 @@ void func_800AFA14(void);
 void func_80122F6C(s32, s32);
 s32 func_80121194(void);
 
-void func_802A31B0(s32 a0) {
-    Str7 s = D_8022F684;
-    func_80153984();
-    func_80151E94(&s);
-}
+void func_802A31B0(s32 a0);
 
-void func_802A3138(s32 a0) {
-    D_8012E7F0 = 0;
-    D_800DDFD0[*D_8004A7C4] = 6;
-    func_80122B40();
-    func_801230E8(0x2038E, 0x2038F, 1);
-    D_8012E7C0.unk30++;
-    func_800AFA14();
-}
+void func_802A3138(s32 a0);
 
 void func_802A32E4(s32 a0) {
     s32 x = D_8022F68C;
@@ -54,13 +43,3 @@ void func_802A32E4(s32 a0) {
     }
 }
 
-void func_802A415C(s32 a0) {
-    s32 x = D_8022F698;
-    func_80153984();
-    if (func_80151E94(&x) == 0 && !(D_8012E7F4 & 1) && func_80121194() != 0) {
-        D_800E6690[*D_8004A7C4] = D_800E6A10[*D_8004A7C4] * 0.5f;
-    }
-    if (D_8012E7F0 != 0) {
-        func_80122F6C(6, 6);
-    }
-}

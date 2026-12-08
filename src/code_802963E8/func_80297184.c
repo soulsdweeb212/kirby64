@@ -6,9 +6,7 @@ extern char D_8022F080[];
 extern char D_8022F088[];
 void func_800A447C(u8, s32, char *);
 
-void func_802973C0(s32 arg0) {
-    func_800A447C(D_800E7880[*D_8004A7C4], 2, D_8022F080);
-}
+void func_802973C0(s32 arg0);
 
 extern void *D_800DF150[];
 extern f32 D_800E4550[];
@@ -37,13 +35,4 @@ extern s32 D_800E9FE0[];
 extern s32 D_800EBBE0[];
 void func_800B1900(u16);
 
-void func_80297124(s32 arg0) {
-    if (D_800E8060 == -1) {
-        D_800E9FE0[D_800EBBE0[*D_8004A7C4]] = 0;
-        func_800B1900(((u16 *)D_8004A7C4)[1]);
-    }
-}
 
-void func_80297874(s32 arg0) {
-    func_800A447C(D_800E7880[*D_8004A7C4], 5, D_8022F088);
-}

@@ -26,9 +26,3 @@ void func_80116118(A2 *a) {
 void func_801154F0(void *);
 void func_80116508(void *);
 extern s32 D_800D7098;
-void func_80116438(s32 *arg0) {
-    s32 v = *arg0;
-    D_800D7098 = v;
-    func_801154F0(arg0);
-    func_80116508(arg0);
-}

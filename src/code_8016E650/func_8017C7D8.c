@@ -11,38 +11,11 @@ extern f32 D_80189224;
 extern void func_8017C938(void);
 extern s32 func_800AEC70(s32, s32, s32);
 
-void func_8017CA90(s32 a) {
-    if (D_800D6B24 == 0) {
-        if (func_8018ECDC.f24 != 0) {
-            func_8017C938();
-        }
-    }
-}
+void func_8017CA90(s32 a);
 
-void func_8017C890(void) {
-    func_8018ECDC.f24 = 0;
-    func_8018ECDC.f28 = 0;
-    func_8018ECDC.f2C = D_800D71E0;
-    func_8018ECDC.f30 = 0;
-    func_8018ECDC.f34 = 0;
-    func_8018ECDC.f5C = 0;
-    func_8018ECDC.f3C = 0;
-    func_8018ECDC.f64 = D_80189224;
-    func_8018ECDC.f5D = 1;
-    func_8018ECDC.f40 = 0;
-    func_8018ECDC.f68 = D_80189224;
-    func_8018ECDC.f5E = 1;
-    func_8018ECDC.f44 = 0;
-    func_8018ECDC.f6C = D_80189224;
-    func_8018ECDC.f5F = 1;
-    func_8018ECDC.f48 = 0;
-    func_8018ECDC.f70 = D_80189224;
-}
+void func_8017C890(void);
 
-void func_8017C834(void) {
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 7;
-    D_800E98E0[func_800AEC70(10, 0, 0x70)] = 8;
-}
+void func_8017C834(void);
 
 void func_8017C7D8(void) {
     D_800E98E0[func_800AEC70(10, 0, 0x70)] = 0xB;

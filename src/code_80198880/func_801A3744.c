@@ -17,46 +17,12 @@ extern void func_800FD754(s32, s32, s32, s32);
 extern void func_801A3618(E *);
 extern void func_8011BF4C(E *, s32);
 
-s32 func_801A385C(void) {
-    Obj *o;
-    V3 v;
-    o = func_8011BABC();
-    o->b = 2;
-    func_800A7678(10);
-    func_800A4794(&v, o);
-    func_800FD754(0, v.x, v.y, v.z);
-    return 0;
-}
+s32 func_801A385C(void);
 
 typedef struct A { u8 pad[0x10]; u16 h; } A;
-s32 func_801A38B4(A *a) {
-    Obj *o;
-    V6 v1;
-    V3 v2;
-    o = func_8011BABC();
-    o->b = 2;
-    if (a->h == 0) {
-        func_800A7678(10);
-        func_800A4794(&v1, o);
-        func_800A4DB8(&v2, o);
-        func_800A802C(0, 3, 0x36, &v1, &v2);
-    }
-    return 0;
-}
+s32 func_801A38B4(A *a);
 
-void func_801A37B0(s32 a, Obj *b) {
-    E *e;
-    V3 v;
-    e = &D_801D0450[*D_8004A7C4 - 14];
-    if (*D_8004A7C4 == 0) {
-        e = &D_801CE730;
-    }
-    func_801A3618(e);
-    func_800A4794(&v, b);
-    e->v = v;
-    e->f = D_800E17D0[*D_8004A7C4];
-    func_8011BF4C(e, a);
-}
+void func_801A37B0(s32 a, Obj *b);
 
 void func_801A3744(s32 a) {
     E *e;

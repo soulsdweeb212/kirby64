@@ -27,17 +27,4 @@ void func_80254F2C(A *a) {
     }
 }
 
-void func_8025A978(s32 a) {
-    while (1) {
-        func_800A447C(D_800DDC50[*D_8004A7C4], 3, func_801E2EF0 + 0x4C);
-    }
-}
 
-void func_8026102C(s32 a) {
-    f32 v = 0.0f;
-    s32 i = D_800EBF60[*D_8004A7C4];
-    if (i != -1) {
-        v = func_8001870C(D_800E25D0[i] - D_800E25D0[*D_8004A7C4], D_800E2950[i] - D_800E2950[*D_8004A7C4]);
-    }
-    D_800DFBD0g[*D_8004A7C4]->f18->f34 = v;
-}

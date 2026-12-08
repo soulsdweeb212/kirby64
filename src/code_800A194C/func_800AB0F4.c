@@ -6,10 +6,7 @@ extern S8 *D_800DF4D0[];
 extern f32 D_800D5DFC;
 extern S74 *D_800D79D8[];
 
-void func_800AB0CC(s32 a) {
-    S74 *p = D_800D79D8[(a - 10) >> 1];
-    p->f74 = D_800D5DFC;
-}
+void func_800AB0CC(s32 a);
 
 s32 func_800AB0F4(s32 *a) {
     S8 *p = D_800DF4D0[*a];

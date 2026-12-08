@@ -30,19 +30,4 @@ void func_80001924(T *arg0) {
     D_80048B90 = arg0;
 }
 
-void func_80001FAC(void) {
-    if (D_80048BA4 == 0 && D_80048B9C != 0) {
-        D_80048BA4 = D_80048B9C;
-        func_80000E4C(D_80048B9C);
-        D_80048BA4->state = 2;
-        func_80038880(D_80048BA4->f50, D_80048BA4->f78 >> 31, D_80048BA4->f78);
-    }
-}
 
-void func_80002014(void) {
-    T *s;
-    for (s = D_80048B80; s != 0; s = s->next) {
-        func_8002D2F0(s->b, 1, 0);
-    }
-    func_80001E20();
-}

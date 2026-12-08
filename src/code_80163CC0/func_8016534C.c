@@ -33,20 +33,5 @@ extern void *D_800DE350[];
 extern f32 D_800E2790[];
 extern s32 D_800E98E0[];
 
-s32 func_801658C4(s32 arg0) {
-    if (arg0 > 0x40) {
-        return 0;
-    }
-    return *(s32 *)((u8 *)D_800DE350[D_8018E2A0[arg0]] + 0x3C);
-}
 
-s32 func_80165900(s32 arg0) {
-    if (D_800E2790[D_8018E2A0[arg0]] < 0.0f) {
-        return 0;
-    }
-    return 1;
-}
 
-s32 func_80165948(s32 arg0) {
-    return D_800E98E0[D_8018E2A0[arg0]];
-}

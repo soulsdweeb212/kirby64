@@ -16,37 +16,7 @@ extern Obj *D_8004A7C4;
 Obj *func_80008910();
 void func_80009BD4(Obj *);
 
-Obj *func_80009C38(Obj *a, s32 b) {
-    Obj *n, *c, *d, *e;
-    if (a == NULL) {
-        a = D_8004A7C4;
-    }
-    n = func_80008910(a);
-    c = a->p3C;
-    if (c != NULL) {
-        d = c;
-        e = c->p8;
-        if (e != NULL) {
-            do {
-                d = e;
-                e = e->p8;
-            } while (e != NULL);
-        }
-        d->p8 = n;
-        n->pC = d;
-    } else {
-        *((u8 *)a + 0xF) = 1;
-        a->p3C = n;
-        n->pC = NULL;
-    }
-    n->p4 = a;
-    n->p14 = (Obj *)1;
-    n->p8 = NULL;
-    n->p10 = NULL;
-    n->f50 = b;
-    func_80009BD4(n);
-    return n;
-}
+Obj *func_80009C38(Obj *a, s32 b);
 
 Obj *func_80009CE8(Obj *a, s32 b) {
     Obj *n, *c;
@@ -66,30 +36,3 @@ Obj *func_80009CE8(Obj *a, s32 b) {
     return n;
 }
 
-Obj *func_80009D5C(Obj *a, s32 b) {
-    Obj *n, *c, *d, *e;
-    n = func_80008910();
-    c = a->p10;
-    if (c != NULL) {
-        d = c;
-        e = c->p8;
-        if (e != NULL) {
-            do {
-                d = e;
-                e = e->p8;
-            } while (e != NULL);
-        }
-        d->p8 = n;
-        n->pC = d;
-    } else {
-        a->p10 = n;
-        n->pC = NULL;
-    }
-    n->p14 = a;
-    n->p10 = NULL;
-    n->p8 = NULL;
-    n->p4 = a->p4;
-    n->f50 = b;
-    func_80009BD4(n);
-    return n;
-}

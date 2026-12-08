@@ -14,11 +14,3 @@ s32 func_80112828(P *p) {
     return 0;
 }
 
-s32 func_80112768(P *p) {
-    Pl *q = &func_8012D808.cam->pl[0];
-    f32 x = p->x;
-    f32 h = p->y + p->f14;
-    f32 z = p->z;
-    if (q->a * x + q->b * h + q->c * z + q->d > 0.0f) return 1;
-    return 0;
-}

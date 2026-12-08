@@ -19,28 +19,9 @@ extern f32 D_800E5C10[];
 void func_800B62AC(s32);
 void func_800B31B4(void);
 
-void func_800B91B8(void) {
-    s32 *p;
+void func_800B91B8(void);
 
-    D_800EC9F8.unk1B0 = 0x97538642;
-    D_800EC9F8.unk118 = 0x97538642;
-    for (p = D_800ECB10; p != D_800ECB10 + 38; p++) {
-        *p = 0;
-    }
-    D_800EC9F8.unk164 = 3;
-}
-
-s32 func_800B922C(void) {
-    s32 *p;
-    s32 sum;
-
-    D_800EC9F8.unk1B0 = sum = 0x97538642;
-    D_800EC9F8.unk118 = sum;
-    for (p = D_800ECB10; p < &D_800ECB10[38]; p++) {
-        sum += *p;
-    }
-    return sum;
-}
+s32 func_800B922C(void);
 
 void func_800B742C(s32 arg0) {
     D_800E5890[*D_8004A7C4] = 0.0f;

@@ -16,38 +16,7 @@ extern Obj *D_8004A7C4;
 Obj *func_80008910();
 void func_80009BD4(Obj *);
 
-Obj *func_80009C38(Obj *a, s32 b) {
-    Obj *n, *c, *d, *e, *s;
-    s = a;
-    if (s == NULL) {
-        s = D_8004A7C4;
-    }
-    n = func_80008910(a);
-    c = s->p3C;
-    if (c != NULL) {
-        d = c;
-        e = c->p8;
-        if (e != NULL) {
-            do {
-                d = e;
-                e = e->p8;
-            } while (e != NULL);
-        }
-        d->p8 = n;
-        n->pC = d;
-    } else {
-        *((u8 *)s + 0xF) = 1;
-        s->p3C = n;
-        n->pC = NULL;
-    }
-    n->p4 = s;
-    n->p14 = (Obj *)1;
-    n->p8 = NULL;
-    n->p10 = NULL;
-    n->f50 = b;
-    func_80009BD4(n);
-    return n;
-}
+Obj *func_80009C38(Obj *a, s32 b);
 
 Obj *func_80009D5C(Obj *a, s32 b) {
     Obj *n, *c, *d, *e;

@@ -5,21 +5,9 @@ void func_80116508(void *);
 extern s32 D_800D709C;
 extern s32 D_800D70A0;
 extern s32 D_800D70A4;
-void func_8011646C(s32 *arg0) {
-    D_800D709C = *arg0;
-    func_801154F0(arg0);
-    func_80116508(arg0);
-}
-void func_801164A0(s32 *arg0) {
-    D_800D70A0 = *arg0;
-    func_801154F0(arg0);
-    func_80116508(arg0);
-}
-void func_801164D4(s32 *arg0) {
-    D_800D70A4 = *arg0;
-    func_801154F0(arg0);
-    func_80116508(arg0);
-}
+void func_8011646C(s32 *arg0);
+void func_801164A0(s32 *arg0);
+void func_801164D4(s32 *arg0);
 
 extern void func_800AECC0(f32);
 extern void func_800AED20(f32);

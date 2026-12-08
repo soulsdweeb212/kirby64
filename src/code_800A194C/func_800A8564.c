@@ -12,13 +12,4 @@ void func_800A8564(u32 ptr, s32 arg1) {
     h->unkC += arg1;
 }
 
-void func_800A8540(u32 ptr) {
-    AllocHdr *h = (AllocHdr *)(ptr - 0x10);
-    h->unkC &= 0xFFFFFF;
-}
 
-void func_800A8518(u32 ptr) {
-    AllocHdr *h = (AllocHdr *)(ptr - 0x10);
-    h->unkC &= 0xFFFFFF;
-    h->unkC |= 0x99000000;
-}

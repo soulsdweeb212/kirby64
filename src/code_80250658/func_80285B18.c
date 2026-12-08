@@ -22,8 +22,3 @@ void func_80285B18(s32 a) {
     }
 }
 
-void func_80285F78(s32 a) {
-    D_800DDFD0[*D_8004A7C4] = 4;
-    func_800AFBB4(0, D_8004A7C4);
-    func_800AFA14();
-}

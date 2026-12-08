@@ -18,12 +18,7 @@ extern u8 D_801CD288[];
 extern u8 D_801CD2AC[];
 extern f32 D_801CDBD0;
 
-void func_80199E0C(s32 arg0) {
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    o->unk98 = D_801CD2AC;
-    D_800E3210[*D_8004A7C4] = D_800EA6E0[*D_8004A7C4];
-    D_800E3750[*D_8004A7C4] = -D_800EA8A0[*D_8004A7C4];
-}
+void func_80199E0C(s32 arg0);
 
 void func_80199E88(s32 arg0) {
     Obj *o = D_800E1B50[*D_8004A7C4];

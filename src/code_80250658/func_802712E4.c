@@ -19,15 +19,7 @@ extern s32 D_800E9E20[];
 extern f32 D_800EA6E0[];
 extern f32 D_800E25D0[];
 
-void func_8026FEE4(s32 arg0) {
-    D_800DEF90[*D_8004A7C4] = func_800B7560;
-    D_800E1B50[*D_8004A7C4]->f98 = &D_801DAEF4;
-    D_800E8920[*D_8004A7C4] = 0;
-    func_800B33F4();
-    D_800D7098.unk10 = 1;
-    D_800D7098.unk8 = 0;
-    D_800DDC50[*D_8004A7C4] = D_801EF914[D_800D7098.unk8];
-}
+void func_8026FEE4(s32 arg0);
 
 void func_802712E4(s32 a) {
     D_800DDFD0[*D_8004A7C4] = 0xC;
@@ -35,22 +27,4 @@ void func_802712E4(s32 a) {
     D_800DDC50[*D_8004A7C4] = 0x21;
 }
 
-void func_8026E808(void) {
-    s32 i = *D_8004A7C4;
-    P1 *p = D_800DFBD0[i]->unkC;
-    if (p->unk1C > -10.0f) {
-        D_800E9E20[i] &= ~4;
-    } else {
-        p->unk1C -= D_800EA6E0[i];
-    }
-}
 
-void func_8026E784(void) {
-    s32 i = *D_8004A7C4;
-    P1 *p = D_800DFBD0[i]->unkC;
-    if (p->unk1C + D_800E25D0[i] < -245.0f) {
-        D_800E9E20[i] |= 4;
-    } else {
-        p->unk1C -= D_800EA6E0[i];
-    }
-}

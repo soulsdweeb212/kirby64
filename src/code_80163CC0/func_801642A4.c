@@ -17,19 +17,4 @@ void func_801642A4(s32 a0, s32 idx, s32 x, s32 y) {
     p->f24 = y;
 }
 
-u16 func_801643E8(s32 a) {
-    switch (a) {
-    case 29: return D_800ECA20[D_800D6B88].a;
-    case 31: return D_800ECA20[D_800D6B88].b;
-    case 30: return D_800ECA20[D_800D6B88].c;
-    }
-}
 
-s32 func_80164914(s32 a) {
-    s32 r = 0;
-    if (a != 0 && D_8018E1E0[a] < D_8018E1E0[0]) r = 1;
-    if (a != 1 && D_8018E1E0[a] < D_8018E1E1) r++;
-    if (a != 2 && D_8018E1E0[a] < D_8018E1E2) r++;
-    if (a != 3 && D_8018E1E0[a] < D_8018E1E3) r++;
-    return r;
-}

@@ -11,15 +11,7 @@ extern f32 D_800E2790[];
 extern f32 D_800E2950[];
 s32 func_80164914(s32);
 
-void func_801649CC(void)
-{
-    s32 i;
-    S10 *p = D_800D7178;
-    u8 *q = func_8018DFA0 + 0x284;
-    for (i = 0; i < 4; i++, p++, q++) {
-        p->d = func_80164914(i);
-    }
-}
+void func_801649CC(void);
 
 Vec3f_ func_801659DC(s32 arg1)
 {
@@ -30,14 +22,3 @@ Vec3f_ func_801659DC(s32 arg1)
     return v;
 }
 
-s32 func_80165A4C(s32 arg0)
-{
-    s32 n = 0;
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        if (D_8018E240[0x148 + i] != 0 && arg0 != i) {
-            n++;
-        }
-    }
-    return n;
-}

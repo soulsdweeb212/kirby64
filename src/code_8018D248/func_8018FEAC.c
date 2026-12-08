@@ -4,11 +4,7 @@ typedef struct Cmd { u32 pad; u32 val; } Cmd;
 extern Cmd *D_8015A560;
 extern u16 D_8015A7B8[2];
 
-void func_80190398(void) {
-    s32 v = D_8015A560->val;
-    D_8015A7B8[0] = (u32)(v & 0xFFFF0000) >> 16;
-    D_8015A7B8[1] = v;
-}
+void func_80190398(void);
 
 typedef struct L { u8 pad[0x2C]; void *cb; } L;
 extern s32 D_8015A690;

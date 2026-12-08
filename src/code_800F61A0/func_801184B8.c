@@ -12,13 +12,7 @@ extern f32 D_800E2950[];
 void func_800AA018(s32);
 void func_80112B4C();
 
-void func_80118760(A *a) {
-    f32 *p = (f32 *)a->f3c;
-    s32 i = a->f0;
-    p[7] = D_800E25D0[i];
-    p[8] = D_800E2790[i];
-    ((f32 *)(p + 7))[2] = D_800E2950[i];
-}
+void func_80118760(A *a);
 
 void func_801184B8(s32 *a) {
     s32 i = *a;

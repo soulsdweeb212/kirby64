@@ -8,19 +8,7 @@ void func_801659DC(f32 *, s32);
 s32 func_80165F1C(s32);
 void func_800B1900(u16, s32);
 
-void func_8016BAE0(s32 a0) {
-    s32 idx;
-    s32 t;
-    f32 v[3];
-    s32 s[2];
-    idx = D_800E98E0[*D_8004A7C4];
-    func_80166C68(s, idx);
-    t = s[0];
-    func_801659DC(v, idx);
-    D_800E25D0[*D_8004A7C4] = v[0];
-    D_800E2790[*D_8004A7C4] = D_8018732C[t];
-    D_800E2950[*D_8004A7C4] = v[2];
-}
+void func_8016BAE0(s32 a0);
 
 void func_8016B428(s32 a0) {
     s32 r = func_80165F1C(D_800E98E0[*D_8004A7C4]);

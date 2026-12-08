@@ -12,22 +12,9 @@ extern s32 *D_800DE350[];
 extern s32 *D_8004A7C4;
 extern u8 *D_8004A7D0;
 
-void func_800B19B8(void **arg0, s32 arg1) {
-    void **p = &arg0[arg1];
-    if (*p != NULL) {
-        func_80008DA8(*p);
-        *p = NULL;
-    }
-}
+void func_800B19B8(void **arg0, s32 arg1);
 
-void func_800B19F4(s32 arg0, s32 arg1) {
-    s32 *p = &D_800DD8D0[arg1];
-    s32 v = *p;
-    if (!(v & 0x80)) {
-        *p = (v & ~0xFF) | (arg0 & 0xFF);
-        func_800B1C7C(D_800DE350[arg1]);
-    }
-}
+void func_800B19F4(s32 arg0, s32 arg1);
 
 void func_800B1900(u16 arg0) {
     s32 *p = D_800DE350[arg0];
@@ -47,12 +34,3 @@ void func_800B1900(u16 arg0) {
     }
 }
 
-void func_800B1BF0(s32 arg0, s32 arg1) {
-    if (arg0 == 0x80) {
-        D_800DD8D0[arg1] = (D_800DD8D0[arg1] & ~0xFF) + 0x80;
-        func_800B1C7C(D_800DE350[arg1]);
-    } else {
-        D_800DD8D0[arg1] &= ~0xFF;
-        func_800B1C7C(D_800DE350[arg1]);
-    }
-}

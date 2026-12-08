@@ -15,18 +15,4 @@ void func_80190298(void) {
     D_8015A560 = (Cmd *)((u8 *)D_8015A560 - 8);
 }
 
-void func_80190240(void) {
-    Obj *o = D_800DE350[D_8015A560->idx]->o;
-    u32 v = D_8015A560->val;
-    o->b[0] = (v & 0xFF000000) >> 24;
-    o->b[1] = (v & 0xFF0000) >> 16;
-    o->b[2] = (v & 0xFF00) >> 8;
-    o->b[3] = v;
-}
 
-void func_801901C8(void) {
-    Obj *o = D_800DE350[D_8015A560->idx]->o;
-    u32 v = D_8015A560->val;
-    o->f20 = (v & 0xFFFF0000) >> 16;
-    o->f24 = v & 0xFFFF;
-}

@@ -52,11 +52,3 @@ void func_80180080(void) {
 void func_8017FA7C(void);
 void func_8017FD84(void);
 void func_8017FFB8(void);
-void func_8017F660(void) {
-    switch (D_800E98E0[*D_8004A7C4]) {
-    case 0: func_8017F6F8(); break;
-    case 1: func_8017FA7C(); break;
-    case 2: func_8017FD84(); break;
-    case 3: func_8017FFB8(); break;
-    }
-}

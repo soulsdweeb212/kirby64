@@ -27,15 +27,6 @@ extern EventState D_8009A0E0[];
 s32 func_80035360(void);
 void func_80035380(s32);
 
-void func_80032AB0(s32 e, void *mq, void *m) {
-    register s32 saveMask = func_80035360();
-    EventState *es;
-
-    es = &D_8009A0E0[e];
-    es->messageQueue = mq;
-    es->message = m;
-    func_80035380(saveMask);
-}
 
 extern u8 D_80098AB0[];
 extern u8 D_80098AF0;
@@ -45,17 +36,3 @@ void func_8002F710(s32);
 s32 func_800304E0(s32, void *);
 s32 func_8002D500(void *, void *, s32);
 
-s32 func_80032B50(void *mq) {
-    s32 ret = 0;
-
-    func_8002F460();
-    if (D_80098AF0 != 0) {
-        func_8002F710(0);
-        ret = func_800304E0(1, D_80098AB0);
-        func_8002D500(mq, 0, 1);
-    }
-    ret = func_800304E0(0, D_80098AB0);
-    D_80098AF0 = 0;
-    func_8002F4A4();
-    return ret;
-}

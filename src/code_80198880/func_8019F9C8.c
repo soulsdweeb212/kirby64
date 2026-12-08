@@ -16,25 +16,7 @@ N *func_80111C88(ObjC *, s32);
 void func_80111ECC(N *);
 void func_801A0C70(void);
 
-void func_8019F128(s32 arg0) {
-    ObjB *o;
-
-    o = D_800E1B50[*D_8004A7C4];
-    if (D_800E7CE0[*D_8004A7C4]-- <= 0) {
-        D_800E7CE0[*D_8004A7C4] = 0;
-    }
-    if (o->unk3D == 0) {
-        return;
-    }
-    if (D_800E77A0[*D_8004A7C4] >= 0x4E && D_800E77A0[*D_8004A7C4] < 0x5D) {
-        return;
-    }
-    if (o->unk6C == 2) {
-        func_801A3AE0();
-    } else {
-        func_801A3E0C();
-    }
-}
+void func_8019F128(s32 arg0);
 
 void func_8019F9C8(s32 arg0) {
     s32 pad[7];
@@ -52,14 +34,3 @@ void func_8019F9C8(s32 arg0) {
     func_801A0C70();
 }
 
-void func_8019EC0C(s32 arg0) {
-    ObjB *o;
-    s32 v;
-
-    o = D_800E1B50[*D_8004A7C4];
-    v = o->unk3B;
-    if (v != -1) {
-        D_800DDC50[*D_8004A7C4] = v;
-        o->unk3B = -1;
-    }
-}

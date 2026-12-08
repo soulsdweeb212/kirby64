@@ -7,26 +7,7 @@ typedef struct
   u32 w1;
 } G;
 
-void func_80159ED8(G **a)
-{
-  G *p = (*a)++;
-  u32 new_var2;
-  G *new_var3;
-  int new_var5;
-  int new_var;
-  u32 new_var4;
-  new_var5 = 0;
-  new_var4 = (u32) D_8015C3E0;
-  new_var2 = new_var4;
-  do
-  {
-    new_var3 = p;
-    p->w1 = new_var2;
-    new_var = new_var5;
-    new_var3->w0 = 0xDE000000;
-  }
-  while (new_var);
-}
+void func_80159ED8(G **a);
 
 void func_800208D4(void);
 void func_80020C88(void);
@@ -42,21 +23,7 @@ extern u8 D_8018EE60[];
 extern s16 D_803B6900[];
 extern s16 D_803DA800[];
 
-void func_80159EFC(void) {
-    s32 i;
-
-    func_800208D4();
-    D_800D6B44 = 0x99999999;
-    func_80020C88();
-    D_8015C410.unkC = D_8012EB00 - 0x1900;
-    func_80007BA4(&D_8015C410);
-    D_8015C42C.unk10 = (u8 *)D_803B6900 - D_8018EE60;
-    for (i = 0; i < 320 * 240; i++) {
-        D_803B6900[i] = 1;
-        D_803DA800[i] = 1;
-    }
-    func_80007380(&D_8015C42C);
-}
+void func_80159EFC(void);
 
 void func_800A9864(s32, s32, s32);
 void func_800AA018(s32);
@@ -90,9 +57,3 @@ extern f32 D_800E4C50[];
 extern f32 D_800EA6E0[];
 extern f32 D_8015C674;
 
-void func_80159C40(s32 arg0) {
-    D_800E41D0[*D_8004A7C4] += D_800EA6E0[*D_8004A7C4];
-    if (D_800E4C50[*D_8004A7C4] >= D_8015C674) {
-        D_800E4C50[*D_8004A7C4] -= D_8015C674;
-    }
-}

@@ -18,14 +18,3 @@ void func_80001FAC(void) {
     }
 }
 
-void func_80002014(void) {
-    T *s;
-    T *s1;
-    s = D_80048B80;
-    while (s != 0) {
-        s1 = s;
-        func_8002D2F0(s1->b, 1, 0);
-        s = s1->next;
-    }
-    func_80001E20();
-}

@@ -24,25 +24,5 @@ void func_8011B5AC(A4C *a) {
     func_801153B8();
 }
 
-void func_8011764C(s32 *a) {
-    s32 i = *a;
-    D_800EA6E0[i] = D_800E2790[i];
-    D_800E98E0[i] = 10;
-    func_801153B8();
-}
 
-void func_80117178(A4C *a) {
-    u8 *p = (u8*)a->p;
-    if (func_8011E244() == *p) {
-        func_800AA018(0x6009B);
-        func_800AA018(0x6009C);
-        D_800DEF90[*D_8004A7C4] = func_80112B4C;
-        func_8011E4E4(0x4A);
-    }
-}
 
-void func_80117D70(s32 a) {
-    func_80117834();
-    func_80117904(a);
-    func_80117AB4(a);
-}

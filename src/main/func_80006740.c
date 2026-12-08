@@ -5,23 +5,7 @@ void func_80000980(void *);
 extern s32 D_80048C64;
 extern s32 D_8004A3F0;
 
-s32 func_800067E0(void) {
-    Msg2 m;
-    switch (D_8004A3F0) {
-    case 1:
-        return 1;
-    case 2:
-        if (D_80048C64 != 0) {
-            m.type = 0xB;
-            m.prio = 0x64;
-            func_80000980(&m);
-            return 1;
-        }
-        return 0;
-    default:
-        return 0;
-    }
-}
+s32 func_800067E0(void);
 
 typedef struct OSMesgQueue_ { u8 pad[0x18]; } OSMesgQueue_;
 typedef struct Msg7 { s32 type; s32 prio; u8 pad8[0xC]; void *fn; s32 pad18; s32 unk1C; OSMesgQueue_ *mq; } Msg7;

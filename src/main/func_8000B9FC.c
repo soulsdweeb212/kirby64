@@ -15,23 +15,5 @@ s32 func_8000B9FC(void) {
     return v;
 }
 
-void func_8000B988(N *a) {
-    N *p = a->next;
-    if (p != 0) {
-        do {
-            func_80009B5C(p);
-            p = func_8000BE90(p);
-        } while (p != 0);
-    }
-}
 
-void func_8000B950(s32 a) {
-    func_80009658(a, 3, 0);
-    func_80009658(a, 6, 0);
-}
 
-void func_8000B908(s32 a) {
-    func_80009628(a, 0x12, 0);
-    func_80009628(a, 0x1A, 0);
-    func_80009628(a, 0x20, 0);
-}

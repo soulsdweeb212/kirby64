@@ -32,34 +32,5 @@ void func_80008528(GObj *obj) {
     }
 }
 
-void func_80008590(GObj *obj, GObj *after) {
-    obj->dlPrev = after;
-    if (after != NULL) {
-        obj->dlNext = after->dlNext;
-        after->dlNext = obj;
-    } else {
-        obj->dlNext = D_8004A680[obj->dlLink];
-        D_8004A680[obj->dlLink] = obj;
-    }
-    if (obj->dlNext != NULL) {
-        obj->dlNext->dlPrev = obj;
-    } else {
-        D_8004A708[obj->dlLink] = obj;
-    }
-}
 
-void func_800085F8(GObj *obj) {
-    GObj *p = D_8004A708[obj->dlLink];
-    while (p != NULL && p->dlPrio < obj->dlPrio) {
-        p = p->dlPrev;
-    }
-    func_80008590(obj, p);
-}
 
-void func_80008664(GObj *obj) {
-    GObj *p = D_8004A680[obj->dlLink];
-    while (p != NULL && obj->dlPrio < p->dlPrio) {
-        p = p->dlNext;
-    }
-    func_80008590(obj, p != NULL ? p->dlPrev : D_8004A708[obj->dlLink]);
-}

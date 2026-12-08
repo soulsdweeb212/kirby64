@@ -20,18 +20,3 @@ void func_8000B830(Ow *o, s32 k) {
     }
 }
 
-void func_8000B7F0(Ow *o, s32 k) {
-    Nd *p;
-    if (o == NULL) {
-        o = D_8004A7C4;
-    }
-    p = o->list;
-    if (p != NULL) {
-        do {
-            if (k == p->f20) {
-                p->f15 = 1;
-            }
-            p = p->next;
-        } while (p != NULL);
-    }
-}

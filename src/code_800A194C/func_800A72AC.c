@@ -10,19 +10,7 @@ typedef struct { u8 pad0[0x3C]; S_72AC_3C *unk3C; } S_72AC;
 extern S_72AC *D_800D79BC;
 void func_8017644C(S_72AC *);
 
-s32 func_800A8CE0(u32 arg0, s32 arg1)
-{
-  s32 i = (arg0 & 0xFFFF) * 2;
-  s32 new_var2;
-  s32 *p = (s32 *) (((char *) (*D_800D0184[arg0 >> 16])) + (i * 4));
-  int new_var;
-  s32 n = (p[1] - p[((arg0 & 0xFFFF) * 2) * 0]) | arg1;
-  s32 r = func_800A8358(n);
-  new_var2 = n;
-  new_var = r;
-  func_80002E48(p[0], r, new_var2 & 0xFFFFFC, new_var2);
-  return new_var;
-}
+s32 func_800A8CE0(u32 arg0, s32 arg1);
 
 void func_800A72AC(S_72AC *arg0) {
     S_72AC_3C *dst;

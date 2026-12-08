@@ -9,18 +9,11 @@ extern void func_801524C8(void);
 extern void func_80152C84(void);
 extern void func_801536A0(void);
 
-void func_8018F784(void) {
-    D_800DE350[D_8015A560->idx]->cb = func_801524C8;
-}
+void func_8018F784(void);
 
-void func_8018F728(void) {
-    D_800DE350[D_8015A560->idx]->cb = func_80152C84;
-    D_8015A570[D_8015A560->idx] = D_800DE350[D_8015A560->w];
-}
+void func_8018F728(void);
 
-void func_8018F820(void) {
-    D_800DE350[D_8015A560->idx]->cb = func_801536A0;
-}
+void func_8018F820(void);
 
 extern s32 D_8004A404;
 extern void func_80151E10(s32);

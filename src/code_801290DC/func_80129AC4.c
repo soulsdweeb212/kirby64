@@ -21,14 +21,7 @@ s32 func_801210FC(void);
 void func_80122F6C(s32, s32);
 void func_800A4270(char *, ...);
 
-s32 func_80129908(void) {
-    if (D_8012E7C0.unk151 != 0 && !(D_8012E7C0.unk34 & 1) && D_8012E7C0.unk4 == 0 &&
-        D_800E3210[*D_8004A7C4] <= 0.0f && func_801210FC() != 0) {
-        func_80122F6C(0xF, 0xC);
-        return 6;
-    }
-    return 0;
-}
+s32 func_80129908(void);
 
 s32 func_80129AC4(void) {
     if (!(D_8012E7F4 & 1) && !(D_800D6FE8 & 0x300) && D_800E64D0[*D_8004A7C4] == 0.0f) {
@@ -38,18 +31,3 @@ s32 func_80129AC4(void) {
     return 0;
 }
 
-s32 func_8012A040(f32 (*src)[4], f32 (*dst)[4], u8 count, f32 scale) {
-    s32 i;
-
-    if (count > 16) {
-        func_800A4270(D_80196E10, 16);
-        return 0;
-    }
-    for (i = 0; i < count; i = (u8)(i + 1)) {
-        dst[i][0] = src[i][0] * scale;
-        dst[i][1] = src[i][1] * scale;
-        dst[i][2] = src[i][2] * scale;
-        dst[i][3] = src[i][3] * scale;
-    }
-    return 1;
-}

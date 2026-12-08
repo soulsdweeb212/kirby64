@@ -9,22 +9,7 @@ extern void func_801A0D74();
 extern void func_801E28C8(s32);
 extern void func_801DBD38(void);
 
-void func_801DDAC8(s32 a0) {
-    s32 *t;
-    s32 *p;
-    s32 v;
-    t = D_8004A7C4;
-    p = &D_800E9AA0[*t];
-    v = D_801F42F0[func_80018A44(6)];
-    if (*p == v) {
-        do {
-            v = D_801F42F0[func_80018A44(6)];
-            p = &D_800E9AA0[*D_8004A7C4];
-        } while (*p == v);
-    }
-    *p = v;
-    D_800DDC50[*t] = v;
-}
+void func_801DDAC8(s32 a0);
 
 void func_801DCF48(void) {
     func_801A0D74();

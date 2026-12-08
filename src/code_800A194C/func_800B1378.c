@@ -22,15 +22,3 @@ void func_800B1378(s32 arg0, s32 arg1, f32 arg2) {
     }
 }
 
-void func_800B0D24(s32 arg0) {
-    s32 v;
-    s32 i;
-    func_800B1C7C(arg0);
-    i = *D_8004A7C4;
-    if (D_800DEDD0[i] != NULL) {
-        v = D_800DD8D0[i];
-        if (!(v & 1) && !(v & 0x80)) {
-            D_800DEDD0[i](arg0);
-        }
-    }
-}

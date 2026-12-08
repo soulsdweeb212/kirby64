@@ -33,20 +33,7 @@ void func_801F28AC(s32 a0) {
 
 extern u8 D_800D6C10, D_800D6C11[];
 
-s32 func_801F111C(void) {
-    s32 i;
-    if (D_800D6C10 == 0) return 0;
-    for (i = 0; i < 0x50; i++) {
-        if (D_800D6C11[i] == 0) return 0;
-    }
-    return 1;
-}
 
 extern s32 D_800BE500;
 extern s32 func_800F8560(void);
 
-s32 func_801EFFC0(void) {
-    if (D_800BE500 >= 6) return 0;
-    if (func_800F8560() == 3) return 1;
-    return 0;
-}

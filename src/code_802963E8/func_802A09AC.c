@@ -11,17 +11,9 @@ void func_800AFA14(void);
 void func_800A447C(s32, s32, void *);
 void func_800B1900(u16, f32 *, u8 *);
 
-void func_802A20E0(s32 arg0) {
-    D_800E9720[*D_8004A7C4] = 0;
-    func_8011CF58();
-    D_800DDFD0[*D_8004A7C4] = 1;
-    func_801230E8(0x203A2, 0x203A3, 0);
-    func_800AFA14();
-}
+void func_802A20E0(s32 arg0);
 
-void func_802A193C(s32 arg0) {
-    func_800A447C(D_800DDC50[*D_8004A7C4], 0x1A, D_8022F5B0);
-}
+void func_802A193C(s32 arg0);
 
 void func_802A09AC(s32 arg0) {
     f32 v;

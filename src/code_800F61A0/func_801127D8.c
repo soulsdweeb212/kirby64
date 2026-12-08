@@ -12,16 +12,4 @@ s32 func_801127D8(P *p) {
     return 4;
 }
 
-s32 func_80112828(P *p) {
-    Pl *q = &func_8012D808.cam->pl[1];
-    f32 h = p->y + p->f18 + 60.0f;
-    if (q->a * p->x + q->b * h + q->c * p->z + q->d > 0.0f) return 1;
-    return 0;
-}
 
-s32 func_80112768(P *p) {
-    Pl *q = &func_8012D808.cam->pl[0];
-    f32 h = p->y + p->f14;
-    if (q->a * p->x + q->b * h + q->c * p->z + q->d > 0.0f) return 1;
-    return 0;
-}

@@ -25,13 +25,3 @@ void func_801E90CC(void) {
     }
 }
 
-void func_801E5CF0(f32 f) {
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    Src *s = D_800E9AA0[*D_8004A7C4];
-    D_800E5F90[*D_8004A7C4] = s->b0;
-    D_800E6BD0[*D_8004A7C4] = s->f24;
-    D_800E8E60[*D_8004A7C4] = 0;
-    func_800F98EC(*D_8004A7C4, f, s);
-    func_801A2558(o->a88->v10);
-    func_800FF0C4(o->a80);
-}

@@ -31,16 +31,7 @@ void func_8000A580(GObj *, s32, u8, s32, s32);
 Node97E0 *func_800087D8(void);
 void func_80008830(s32, Node97E0 *);
 
-Node97E0 *func_800097E0(s32 arg0, u8 arg1) {
-    Node97E0 *v = func_800087D8();
-    v->unk4 = arg1;
-    v->unk5 = 0;
-    v->unk8 = 1.0f;
-    v->unkC = v->unk10 = v->unk14 = v->unk18 = v->unk1C = 0.0f;
-    v->unk20 = 0;
-    func_80008830(arg0, v);
-    return v;
-}
+Node97E0 *func_800097E0(s32 arg0, u8 arg1);
 
 void func_8000A640(GObj *obj, s32 a1, u8 a2, s32 a3, s32 a4) {
     if (obj == NULL) {

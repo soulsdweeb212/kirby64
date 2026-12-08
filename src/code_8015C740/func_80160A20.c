@@ -11,5 +11,3 @@ s32 func_80160A20(s32 a) {
     return 1;
 }
 
-void func_80160A70(void) {
-}

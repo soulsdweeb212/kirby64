@@ -31,33 +31,14 @@ void func_800B19F4(s32, s32);
 void func_8000B6BC(s32);
 void func_8019D958(u16);
 
-s32 filler_a(s32 a) { return a; }
-s32 filler_c(s32 a) { return a; }
+s32 filler_a(s32 a);
+s32 filler_c(s32 a);
 
-void func_80285A90(s32 a0) {
-    while (1) {
-        func_800A447C(D_800DDC50[*D_8004A7C4], 5, D_801E549C);
-    }
-}
+void func_80285A90(s32 a0);
 
-void func_802843C4(s32 a0) {
-    s32 n = D_800E9560[*D_8004A7C4];
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    if (n < 17) {
-        o->unk8C->unk8->unk14 = ((f32)n + 1.0f) / 17.0f * 45.0f;
-        func_801E14B0(o);
-    }
-}
+void func_802843C4(s32 a0);
 
-void func_80285110(s32 a0) {
-    Obj *o = D_800E1B50[*D_8004A7C4];
-    if (D_800DDC50[D_800E0D50[*D_8004A7C4]] == 4) {
-        o->unk43 = 0;
-        func_800B1EC8(D_800DE510[*D_8004A7C4], func_801A3E80);
-    } else {
-        func_801E220C();
-    }
-}
+void func_80285110(s32 a0);
 
 void func_802852C0(void) {
     Obj *o = D_800E1B50[*D_8004A7C4];

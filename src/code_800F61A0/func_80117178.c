@@ -17,18 +17,9 @@ extern void *D_800DEF90[];
 typedef struct { u8 pad[2]; u8 flags; } S4C;
 typedef struct { u8 pad[0x4C]; S4C *p; } A4C;
 
-void func_80117758(A4C *a) {
-    S4C *p = a->p;
-    p->flags |= 2;
-    func_801153B8();
-}
+void func_80117758(A4C *a);
 
-void func_8011764C(s32 *a) {
-    s32 i = *a;
-    D_800EA6E0[i] = D_800E2790[i];
-    D_800E98E0[i] = 10;
-    func_801153B8();
-}
+void func_8011764C(s32 *a);
 
 void func_80117178(A4C *a) {
     u8 *p = (u8*)a->p;
@@ -40,8 +31,3 @@ void func_80117178(A4C *a) {
     }
 }
 
-void func_80117D70(s32 a) {
-    func_80117834();
-    func_80117904(a);
-    func_80117AB4(a);
-}

@@ -22,14 +22,4 @@ void func_80269398(s32 a) {
     }
 }
 
-void func_80269418(s32 a) {
-    func_800A447C(D_800DDFD0[*D_8004A7C4], 0x1C, func_801EF3F0 + 0x180);
-}
 
-void func_80269AB4(A0 *a0, A1 *a1) {
-    D_800E83E0[*D_8004A7C4] = a1->c;
-    a0->f43 = a1->d;
-    a0->f3e = a1->a;
-    a0->f3f = a1->b;
-    a0->f3a = a1->f0c;
-}

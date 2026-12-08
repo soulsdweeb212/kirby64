@@ -11,11 +11,7 @@ extern Model *D_80129410;
 
 typedef struct { u8 pad[6]; u16 unk6; u16 unk8; } Arg0S;
 
-void func_80109F60(void *arg0) {
-    D_8012BD00 |= 0x80;
-    func_80109BF0(arg0, D_8012BCA0, 8);
-    D_8012BD00 &= 0xFF7F;
-}
+void func_80109F60(void *arg0);
 
 void func_8010DB64(Arg0S *arg0, s32 arg1, f32 *arg2) {
     Model *m;

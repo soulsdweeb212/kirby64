@@ -3,13 +3,7 @@
 typedef struct { u8 b[4]; } B4;
 typedef struct Lnk { struct Lnk *next; char pad[0x54]; B4 v; } Lnk;
 typedef struct { char pad[0x80]; Lnk *head; } Own;
-void func_8025EA1C(Own *o, B4 *src) {
-    Lnk *p = o->head;
-    while (p != NULL) {
-        p->v = *src;
-        p = p->next;
-    }
-}
+void func_8025EA1C(Own *o, B4 *src);
 
 extern s32 *D_8004A7C4;
 extern s32 D_800DDC50[];
@@ -32,8 +26,3 @@ void func_8025DC88(s32 a) {
     func_800A447C(D_800DDFD0[*D_8004A7C4], 0xC, func_801E6444 + 0x7C);
 }
 
-void func_8025DC08(s32 a) {
-    while (1) {
-        func_800A447C(D_800DDC50[*D_8004A7C4], 0x11, func_801E6444 + 0x38);
-    }
-}

@@ -14,16 +14,7 @@ extern S_C85C D_8012E948;
 void func_8015439C(void);
 s32 func_8011BF4C(S_C85C *, s32);
 
-s32 func_8012C3F8(void) {
-    s32 *p = (s32 *)D_800E0490[*D_8004A7C4];
-    if (p != NULL) {
-        if ((D_8012E948.w = *p) != 0) {
-            func_8015439C();
-            return func_8011BF4C(&D_8012E948, 0);
-        }
-    }
-    return 0;
-}
+s32 func_8012C3F8(void);
 
 void func_801529C0(void);
 s32 func_80154428(f32 *);
