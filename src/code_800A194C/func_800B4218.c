@@ -20,7 +20,7 @@ extern f32 D_800E3E50[];
         if (pos < -max) { pos = -max; } \
     }
 #define CLAMP(pos, vel, max) \
-    if (10000.0f != max) { \
+    if (65535.0f != max) { \
         if (vel != 0) { \
             if (vel > 0.0f) { \
                 POS_CLAMP(pos, max) \

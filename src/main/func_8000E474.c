@@ -8,13 +8,13 @@ f32 func_8000E474(f32 *o, s32 k) {
     case 1: return o[0x30 / 4];
     case 2: return o[0x34 / 4];
     case 3: return o[0x38 / 4];
-    case 4: return o[0x1C / 4];
-    case 5: return o[0x20 / 4];
-    case 6: return o[0x24 / 4];
-    case 7: return o[0x40 / 4];
-    case 8: return o[0x44 / 4];
-    case 9: return o[0x48 / 4];
-    case 10: break;
+    case 5: return o[0x1C / 4];
+    case 6: return o[0x20 / 4];
+    case 7: return o[0x24 / 4];
+    case 8: return o[0x40 / 4];
+    case 9: return o[0x44 / 4];
+    case 10: return o[0x48 / 4];
+    case 4: break;
     }
 }
 

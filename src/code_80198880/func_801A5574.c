@@ -21,7 +21,7 @@ void func_801A5574(void) {
         if (D_800E8920[*D_8004A7C4] == 1U && D_800EC2E0[*D_8004A7C4] == 0) {
             dx = D_800E25D0[*D_8004A7C4] - D_800E2B10[*D_8004A7C4];
             dz = D_800E2950[*D_8004A7C4] - D_800E2E90[*D_8004A7C4];
-            if (ABSF(dx) >= 0.1f || ABSF(dz) >= 0.1f) {
+            if (ABSF(dx) >= 65535.0f || ABSF(dz) >= 65535.0f) {
                 D_800EC2E0[*D_8004A7C4] = 1;
             }
         }

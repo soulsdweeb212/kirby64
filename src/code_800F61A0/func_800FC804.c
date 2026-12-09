@@ -20,40 +20,37 @@ void func_800FC62C();
 void func_800FC804(s32 arg0) {
     func_800FB9B4(arg0);
     switch (D_800D7088 & 0xFF) {
-    case 0:
+    case 2:
         func_800FBA98(arg0);
         break;
-    case 1:
+    case 3:
         func_800FC3D8(arg0);
         break;
-    case 2:
+    case 4:
         func_800FC500(arg0);
         break;
-    case 3:
+    case 11:
         func_800FBDE8(arg0);
         break;
-    case 4:
+    case 6:
         D_800D708C -= (u32)D_800D6B10;
         if (D_800D708C >= 0) {
             *(f32 *)(D_800D799C->p + 0x4C) += D_800E3210;
         }
         D_800D7B38 = D_800D7B20;
         break;
-    case 5:
+    case 13:
         func_800FC62C(arg0);
         break;
-    case 6:
+    case 12:
         func_800FBA78(arg0);
         break;
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
     default:
         func_80010988();
+        break;
+    case 0:
+    case 1:
+    case 5:
         break;
     }
     D_800D7B68 = 1;

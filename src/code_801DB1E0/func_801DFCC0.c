@@ -10,7 +10,7 @@ s32 func_801DFCC0(void)
 {
   f32 start;
   s32 done;
- start = D_800E9020[*D_8004A7C4]; if (start != 0.0f) { do { D_800E9020[*D_8004A7C4] += (D_800E6A10[*D_8004A7C4] == 1.0f) ? 0.3f : 0.1f;
+ start = D_800E9020[*D_8004A7C4]; if (start != 0.0f) { do { D_800E9020[*D_8004A7C4] += (D_800E6A10[*D_8004A7C4] == 1.0f) ? 0.31415927f : -0.31415927f;
       if (start > 0.0f) { done = D_800E9020[*D_8004A7C4] <= 0.0f; } else { done = D_800E9020[*D_8004A7C4] >= 0.0f; }
       if (done)
       {

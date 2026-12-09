@@ -80,26 +80,25 @@ SObj *func_800AC954(Owner *arg0, u32 arg1, SprDesc *arg2) {
     s->unk2C = 1.0f;
     switch (arg1) {
     case 0:
-        break;
-    case 1:
         func_800AC688(&s->cur.w[0], arg2);
         if (arg2->kind == 2) {
             func_800AC8E0(&s->cur.w[10], arg2);
         }
         break;
-    case 2:
+    case 1:
         func_800AC700(&s->cur.w[0], arg2);
         if (arg2->kind == 2) {
             func_800AC8E0(&s->cur.w[10], arg2);
         }
         break;
-    case 3:
+    case 2:
         func_800AC794(&s->cur.w[6], arg2);
         func_800AC820(&s->cur.w[0], arg2);
         if (arg2->kind == 2) {
             func_800AC8E0(&s->cur.w[12], arg2);
         }
         break;
+    case 3:
     case 4:
         func_800AC794(&s->cur.w[6], arg2);
         func_800AC820(&s->cur.w[0], arg2);

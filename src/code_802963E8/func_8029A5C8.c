@@ -41,9 +41,9 @@ void func_8029A5C8(s32 arg0) {
     v = *D_8004A7C4 * 4;
     *(f32 *)((u8 *)D_800E41D0 + v) = D_800E41D0[*(s32 *)((u8 *)D_800E0D50 + v)];
     D_800DF150[*D_8004A7C4] = D_802222F0;
-    D_800E4550[*D_8004A7C4] = 0.1f; /* placeholder: real value is rodata D_8022F7A8 */
-    D_800E4710[*D_8004A7C4] = 0.1f;
-    D_800E48D0[*D_8004A7C4] = 0.1f;
+    D_800E4550[*D_8004A7C4] = 0.2f; /* placeholder: real value is rodata D_8022F7A8 */
+    D_800E4710[*D_8004A7C4] = 0.2f;
+    D_800E48D0[*D_8004A7C4] = 0.2f;
     func_800A9864(0x2006B, 0x1869F, 0x10);
     D_800E98E0[*D_8004A7C4] = 0;
     func_801230E8(0x203AC, 0x203AD, 1);

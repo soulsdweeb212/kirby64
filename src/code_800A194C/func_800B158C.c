@@ -51,9 +51,9 @@ void func_800B158C(s32 *arg0)
     switch (e->u10)
     {
       case 0:
-        break;
-
       case 1:
+      case 2:
+      case 3:
         if (D_800E10D0[*D_8004A7C4] != 0.0f)
       {
  do { } while (0);
@@ -63,7 +63,7 @@ void func_800B158C(s32 *arg0)
         e->s5a = a;
         break;
 
-      case 2:
+      case 4:
         if (D_800E10D0[*D_8004A7C4] != 0.0f)
       {
         a = 1;
@@ -81,12 +81,6 @@ void func_800B158C(s32 *arg0)
         e->sC0 = t;
         e->s60 = t;
         break;
-
-      case 3:
-
-      case 4:
-        break;
-
     }
 
   }

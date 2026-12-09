@@ -20,7 +20,7 @@ extern f32 D_80128D20;
 extern f32 D_80128D24;
 extern f32 D_80128D28;
 
-#define LIT 3.3f
+#define LIT 65535.0f
 
 void func_80116508_filler(void) {
 }

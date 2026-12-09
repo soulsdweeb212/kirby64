@@ -14,24 +14,24 @@ void func_800BBBA0(void) {
         case 0:
             D_800ED4EC = 0;
             break;
-        case 1:
+        case 3:
+        case 4:
             D_800ED4E0 = (s32)D_8022B7C0;
             func_800BBC6C();
             func_800BB440();
             break;
-        case 2:
+        case 5:
             D_800ED4E0 = (s32)D_8022AED8;
             func_800BBC6C();
             func_800BB440();
             break;
-        case 3:
+        case 6:
             D_800ED4E0 = (s32)D_8022B428;
             func_800BBC6C();
             func_800BB440();
             break;
-        case 4:
-        case 5:
-        case 6:
+        case 1:
+        case 2:
             break;
     }
 }

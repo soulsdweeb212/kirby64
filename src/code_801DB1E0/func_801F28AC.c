@@ -18,13 +18,19 @@ void func_801F28AC(s32 a0) {
     case 3: case 4: case 5:
         func_801F1CA0(a0, t - 3);
         break;
-    case 6: case 7: case 8:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
         func_801F2098(a0, t - 6);
         break;
-    case 9: case 10: case 11:
+    case 13:
         func_801F25FC(a0, D_800E9AA0[*D_8004A7C4]);
         break;
-    case 12: case 13: case 14:
+    case 14:
         func_801F2770();
         break;
     }

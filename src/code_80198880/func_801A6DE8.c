@@ -27,7 +27,9 @@ extern void func_800FD570(s32, s32, f32, f32, f32);
 extern void func_8019B7D8(Arg *);
 extern void func_801A41D4(Arg *);
 
-/* NOTE: 0.1f is a placeholder for rodata D_801CE014 (not loaded) */
+/* NOTE: 0.1f stands in for the constant at D_801CE014, which is 0.0 in the ROM. The code matches, the value doesn't
+ * (tools/check_rodata.py lists it). IDO never stores a 0.0 literal as data, and reading D_801CE014 as a variable
+ * (extern, static, const, or into a local) changes the code, so the original C is still unknown. */
 void func_801A6DE8(Arg *arg0) {
     O *o = D_800E1B50[*D_8004A7C4];
 

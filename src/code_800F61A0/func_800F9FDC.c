@@ -36,13 +36,13 @@ void func_800F9FDC(Spline *s, void *target, s32 i, s32 arg3) {
     cur = k[i];
     if (i == 0) {
         prev = k[0];
-        cur = prev + 0.1;
+        cur = prev + 0.002;
     } else {
         prev = k[i - 1];
     }
     if (i >= s->count - 1) {
         next = k[s->count - 1];
-        cur = next - 0.1;
+        cur = next - 0.002;
     } else {
         next = k[i + 1];
     }

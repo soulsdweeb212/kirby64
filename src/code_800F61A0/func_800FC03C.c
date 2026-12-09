@@ -7,15 +7,15 @@ extern StateB2 func_80129258;
 s32 func_800FC03C(f32 *cur, f32 *target, f32 *speed) {
     f32 c, t;
 
-    if (0.1f == *speed) {
+    if (9999.0f == *speed) {
         *cur = *target;
         return 1;
     }
-    if (0.1f == *target || 0.2f == *target) {
+    if (9999.0f == *target || (-9999.0f) == *target) {
         return 1;
     }
-    c = *cur + 0.3f;
-    t = *target + 0.3f;
+    c = *cur + 2e+04f;
+    t = *target + 2e+04f;
     *speed += func_80129258.f19C;
     if (20.0f <= *speed) {
         *speed = 20;
@@ -23,18 +23,18 @@ s32 func_800FC03C(f32 *cur, f32 *target, f32 *speed) {
     if (c < t) {
         c += *speed;
         if (t <= c) {
-            *speed = 0.1f;
+            *speed = 9999.0f;
             *cur = *target;
             return 1;
         }
     } else {
         c -= *speed;
         if (c <= t) {
-            *speed = 0.1f;
+            *speed = 9999.0f;
             *cur = *target;
             return 1;
         }
     }
-    *cur = c - 0.3f;
+    *cur = c - 2e+04f;
     return 0;
 }

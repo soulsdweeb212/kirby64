@@ -18,16 +18,15 @@ void func_801D447C(s32 arg0) {
     }
     switch (D_800E7880[*D_8004A7C4]) {
     case 0:
-        func_8000B6BC(0x5A);
-        if (D_800BE4F8 == 1) {
-            func_800F6C40(D_800BE508 + 1, 0);
-        }
-        break;
     case 1:
     case 2:
     case 3:
     case 4:
     case 5:
+        func_8000B6BC(0x5A);
+        if (D_800BE4F8 == 1) {
+            func_800F6C40(D_800BE508 + 1, 0);
+        }
         break;
     }
     func_800AFA14();

@@ -58,13 +58,15 @@ void func_800A2550(Entry800A2550 *arg0) {
             s->dir[2] = m[0][2] * x + m[1][2] * y + m[2][2] * z;
             switch (s->type) {
             case 0:
-            case 1:
             case 2:
-                s->radius *= sqrtf(m[0][0] * m[0][0] + m[1][0] * m[1][0] + m[2][0] * m[2][0]);
-                break;
             case 3:
             case 4:
-            case 5:
+            case 6:
+            case 7:
+            case 8:
+                s->radius *= sqrtf(m[0][0] * m[0][0] + m[1][0] * m[1][0] + m[2][0] * m[2][0]);
+                break;
+            case 1:
                 x = s->m[0][0];
                 y = s->m[0][1];
                 z = s->m[0][2];
@@ -72,9 +74,7 @@ void func_800A2550(Entry800A2550 *arg0) {
                 s->m[0][1] = m[0][1] * x + m[1][1] * y + m[2][1] * z + m[3][1];
                 s->m[0][2] = m[0][2] * x + m[1][2] * y + m[2][2] * z + m[3][2];
                 break;
-            case 6:
-            case 7:
-            case 8:
+            case 5:
                 x = s->m[0][0];
                 y = s->m[1][1];
                 z = s->m[2][2];

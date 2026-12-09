@@ -3,12 +3,12 @@
 extern u8 D_800ECA1B[], D_800ECA1C[];
 u8 func_80157258(s32 a0, s32 a1) {
     switch (a1) {
+    case 5: return 1;
     case 0: return 1;
     case 1: return 1;
     case 2: return 1;
-    case 3: return 1;
-    case 4: return D_800ECA1B[a0 * 88];
-    case 5: return D_800ECA1C[a0 * 88];
+    case 3: return D_800ECA1B[a0 * 88];
+    case 4: return D_800ECA1C[a0 * 88];
     }
 }
 

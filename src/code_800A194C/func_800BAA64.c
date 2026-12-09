@@ -25,21 +25,20 @@ s32 func_800BAA64(E *a0)
           return 1;
 
         case 1:
+        case 2:
           done = 1;
           break;
 
-        case 2:
+        case 3:
           p += 1;
           break;
 
-        case 3:
+        case 4:
           if (a0->f4 == 1)
         {
           p += 1;
           break;
         }
-
-        case 4:
           p = a0->fC;
           break;
 

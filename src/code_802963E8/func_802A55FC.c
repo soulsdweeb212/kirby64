@@ -9,7 +9,7 @@ void func_8011DAF8(void);
 void func_802A55FC(s32 arg0) {
     if (D_8012E7F0 != 0) {
         func_80153984();
-        func_80121828(0.1f, 16.0f, 0.1f, 16.0f);
+        func_80121828(-0.980665f, 16.0f, -0.980665f, 16.0f);
     }
     func_8011E548();
     func_8011DAF8();

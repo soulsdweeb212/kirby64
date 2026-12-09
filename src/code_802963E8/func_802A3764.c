@@ -33,7 +33,7 @@ void func_80153B98(void);
 s32 func_80151E94(char *);
 
 void func_802A3764(s32 arg0) {
-    char sp1C[3] = "ab";
+    char sp1C[3] = "\x02\x09\x0F";
 
     if (D_800E98E0[*D_8004A7C4] != 5) {
         func_80153B98();

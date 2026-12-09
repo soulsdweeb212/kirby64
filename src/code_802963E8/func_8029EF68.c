@@ -105,8 +105,6 @@ void func_8029EF68(s32 arg0) {
                 }
                 break;
             case 4:
-                break;
-            case 5:
                 if (D_8012E7C0.unk30 != 0) {
                     if (D_800E8920[*D_8004A7C4] != 0) {
                         D_8012E7C0.unk44 = 0;
@@ -115,7 +113,7 @@ void func_8029EF68(s32 arg0) {
                     }
                 }
                 break;
-            case 6:
+            case 7:
                 if (D_8012E7C0.unk30 == 0) {
                     return;
                 }
@@ -128,7 +126,8 @@ void func_8029EF68(s32 arg0) {
                 D_800BE4F8 = 2;
                 D_8012E7C0.unk30 = 0;
                 return;
-            case 7:
+            case 5:
+            case 6:
                 break;
         }
         if (D_800E7B20[*D_8004A7C4] != 0.0f && D_800D6B54 == 0 && D_8012E7C0.unk44 != 4) {

@@ -55,12 +55,12 @@ s32 func_80129E64(u8 *arg0, s32 arg1) {
                 v = func_80151938();
             }
             break;
-        case 7:
+        case 8:
             if (D_8012E7C0.f17 == 0) {
                 v = func_801518E0();
             }
             break;
-        case 8:
+        case 7:
             if (D_8012E7C0.f17 == 0) {
                 v = func_8015190C();
             }
@@ -70,19 +70,19 @@ s32 func_80129E64(u8 *arg0, s32 arg1) {
                 v = func_80151448();
             }
             break;
-        case 10:
+        case 11:
             v = func_801519D4();
             break;
-        case 11:
+        case 12:
             v = func_80151AF4();
             break;
-        case 12:
+        case 13:
             v = func_80151B78();
             break;
-        case 13:
+        case 14:
             v = func_80151C78();
             break;
-        case 14:
+        case 10:
             break;
         }
         if (v != 0) {

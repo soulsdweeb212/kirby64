@@ -23,7 +23,7 @@ void func_80153984(void);
 s32 func_80151E94(char *);
 
 void func_802A1F14(s32 arg0) {
-    char sp28[5] = "abcd";
+    char sp28[5] = "\x02\x03\x09\x0B\x0F";
 
     D_800E98E0[*D_8004A7C4] = D_8012E7C0.unk150;
     func_80153984();

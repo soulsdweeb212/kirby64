@@ -34,5 +34,5 @@ f32 func_80167164(s32 arg0)
     if (D_80048F20[arg0].flags & 0x200) {
         return 270.0f;
     }
-    return -87040.375f;
+    return -666.0f;
 }

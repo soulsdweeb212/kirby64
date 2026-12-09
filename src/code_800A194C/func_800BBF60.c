@@ -12,19 +12,19 @@ void func_800BBDC4(void);
 
 void func_800BBF60(void) {
     switch (D_800D6F3C) {
-    case 0:
-        func_800BBDC4();
-        break;
-    case 1:
-        func_800BBDC4();
-        break;
-    case 2:
-        func_800BBDC4();
-        break;
     case 3:
     case 4:
+        func_800BBDC4();
+        break;
     case 5:
+        func_800BBDC4();
+        break;
     case 6:
+        func_800BBDC4();
+        break;
+    case 0:
+    case 1:
+    case 2:
         break;
     }
 }

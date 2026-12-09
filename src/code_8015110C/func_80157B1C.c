@@ -9,19 +9,19 @@ void func_80157B1C(void) {
     case 0x16:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 5;
         return;
-    case 0x17:
+    case 0x19:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 3;
         return;
-    case 0x18:
+    case 0x1b:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 0;
         return;
-    case 0x19:
+    case 0x1a:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 4;
         return;
-    case 0x1A:
+    case 0x17:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 2;
         return;
-    case 0x1B:
+    case 0x18:
         D_8015C6D4 = 1; D_8015C6DC = 1; D_8015C6E0 = 1;
         return;
     default:

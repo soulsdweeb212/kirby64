@@ -84,7 +84,7 @@ void func_80155890(s32 arg0) {
                 D_800D6B88--;
             }
             break;
-        case -2:
+        case 2:
             func_800A7678(0x113);
             D_800E9AA0[*D_8004A7C4] = 1;
             if (D_8015C6D4 == 0) {
@@ -93,7 +93,7 @@ void func_80155890(s32 arg0) {
                 D_8015C6D4--;
             }
             break;
-        case 2:
+        case -2:
             func_800A7678(0x113);
             D_800E9AA0[*D_8004A7C4] = 1;
             if (D_8015C6D4 == 2) {

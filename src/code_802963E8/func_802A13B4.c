@@ -37,10 +37,10 @@ void func_802A13B4(s32 arg0) {
     D_800E6690[*D_8004A7C4] = 0;
     v = *D_8004A7C4 * 4;
     AT(D_800E64D0, f32, v) = AT(D_800E6690, f32, v);
-    D_800E6850[*D_8004A7C4] = 0.1f; /* placeholder: real value is rodata D_8022F96C */
+    D_800E6850[*D_8004A7C4] = 65535.0f; /* placeholder: real value is rodata D_8022F96C */
     D_800E3750[*D_8004A7C4] = 0;
     v = *D_8004A7C4 * 4;
     AT(D_800E3210, f32, v) = AT(D_800E3750, f32, v);
-    D_800E3C90[*D_8004A7C4] = 0.1f;
+    D_800E3C90[*D_8004A7C4] = 65535.0f;
     func_800AFA14();
 }

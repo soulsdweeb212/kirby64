@@ -22,7 +22,7 @@ void func_800AABD4(s32 *a0, f32 a1, f32 a2)
   N *n;
   O *o;
 
-  if (a1 != -1.1f) {
+  if (a1 != 65535.0f) {
     i = 0;
     v = a0[0];
     while (v != -1) {
@@ -32,7 +32,7 @@ void func_800AABD4(s32 *a0, f32 a1, f32 a2)
       v = a0[i];
     }
   }
-  if (a2 != -1.1f) {
+  if (a2 != 65535.0f) {
     i = 0;
     v = a0[0];
     while (v != -1) {

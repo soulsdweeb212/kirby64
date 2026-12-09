@@ -14,8 +14,8 @@ extern s32 D_80129408, D_8012940C;
 /* NOTE: 0.1f is a placeholder for rodata D_801287EC (not loaded) */
 void func_800FA2D4(A0 *arg0, A1 *arg1) {
     O *o = D_800D799C->o;
-    f32 a = D_8012940C * 0.1f;
-    f32 b = D_80129408 * 0.1f;
+    f32 a = D_8012940C * 0.01f;
+    f32 b = D_80129408 * 0.01f;
 
     D_800D7B38 = D_800D7B20;
     o->v3C.x = arg1->q.x + D_80129400 * a;

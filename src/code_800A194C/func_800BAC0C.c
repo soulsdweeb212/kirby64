@@ -13,10 +13,10 @@ void func_800BAC0C(S *s) {
     case 0:
         func_800BB08C(s->c, s->d, s->e);
         break;
-    case 1:
+    case 2:
         func_800BB198(s->c, s->d);
         break;
-    case 2:
+    case 1:
         func_800BB12C(s->c);
         break;
     case 3:

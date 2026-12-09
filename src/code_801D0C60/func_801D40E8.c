@@ -19,7 +19,7 @@ void func_801D40E8(s32 arg0) {
     case 0:
         func_800AA018(0x105F9);
         func_800AA018(0x105FA);
-        for (s = 0.5f; s < 1.5f; s += 0.1f) {
+        for (s = 0.5f; s < 1.5f; s += 0.05f) {
             D_800E4550[*D_8004A7C4] = s;
             D_800E4710[*D_8004A7C4] = s;
             D_800E48D0[*D_8004A7C4] = s;
