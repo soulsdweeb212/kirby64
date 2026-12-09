@@ -36,6 +36,11 @@ OWN = (".rodata", ".data", ".sdata", ".rdata", ".lit4", ".lit8")
 REAL_VRAM = {  # segment -> its real address, where splat's is wrong
     "code_801290DC": 0x8015110C,  # (func_80129E64's jump table); the same address as code_8015110C: an overlay
     "code_802963E8": 0x8021DF28,  # (func_8029EF68's jump table)
+    "code_8018D248": 0x80151108,  # (func_8018EFE8's jump table); 4 bytes from code_8015110C's address: an overlay there
+    # code_80198880's addresses in data, pointers and jump tables are 8 bytes above the map's: its 19 fixed-address
+    # function names are each a function's start + 8, and 49 of 52 table entries are 8 bytes into a case body. Only
+    # its calls (jal) use the map's addresses.
+    "code_80198880": 0x80198888,
 }
 SEGS = {s["name"]: s for s in B["segments"]}
 FNS = {f["name"]: f for f in B["functions"]}
