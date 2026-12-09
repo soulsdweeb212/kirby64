@@ -42,6 +42,10 @@ REAL_VRAM = {  # segment -> its real address, where splat's is wrong
     # its calls (jal) use the map's addresses.
     "code_80198880": 0x80198888,
 }
+# Segments whose real address isn't known yet, so their data can't be found in the ROM: they aren't checked. Their
+# calls (jal) don't reach their own functions at the map's address; they point to about 0x801C25F8 and 0x801DB1EC,
+# but the data their code loads falls inside the code there, so each is probably several overlays.
+UNKNOWN_VRAM = {"code_80250658", "code_8023D85C"}
 SEGS = {s["name"]: s for s in B["segments"]}
 FNS = {f["name"]: f for f in B["functions"]}
 
@@ -175,7 +179,7 @@ def check(fn: dict, obj: Path) -> list[str]:
 
 
 def main() -> None:
-    ok, bad, unplaced = 0, [], []
+    ok, bad, unplaced, unknown = 0, [], [], []
     for fn in B["functions"]:
         c = fn.get("c") or f"src/{fn['seg']}/{fn['name']}.c"
         if not (root / c).exists():
@@ -189,6 +193,9 @@ def main() -> None:
             if secs:
                 unplaced.append(f"{fn['name']} ({', '.join(secs)})")
             continue
+        if fn["seg"] in UNKNOWN_VRAM:
+            unknown.append(fn["name"])
+            continue
         problems = check(fn, obj)
         if problems:
             bad.append((fn["name"], problems))
@@ -199,6 +206,8 @@ def main() -> None:
         print(f"  {name}:")
         for p in problems:
             print(f"    {p}")
+    if unknown:
+        print(f"{len(unknown)} functions not checked: their segment's real address is unknown (UNKNOWN_VRAM)")
     if unplaced:
         print(f"{len(unplaced)} functions have data the build doesn't place (their code doesn't use it):")
         for u in unplaced:
