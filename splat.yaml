@@ -40,145 +40,183 @@ segments:
   - [4192, c, main]
   - [237392, data]
   - {type: bss, vram: 2147756944}
-- {type: bin, start: 276368, follows_vram: main}
-- name: code_8009B550
+- name: ovl0
   type: code
-  start: 276384
-  vram: 2148119888
+  start: 0x43790
+  vram: 0x8009B540
+  bss_size: 0x1F7E0
   subsegments:
-  - [276384, c, code_8009B550]
-- {type: bin, start: 280368}
-- name: code_800A043C
+  - [0x43790, c, ovl0]
+  - [0x66630, bin, ovl0_data]
+- name: ovl1
   type: code
-  start: 296588
-  vram: 2148140092
+  start: 0x7EC10
+  vram: 0x800F61A0
+  bss_size: 0x5A20
   subsegments:
-  - [296588, c, code_800A043C]
-- {type: bin, start: 297984}
-- name: code_800A194C
+  - [0x7EC10, c, ovl1]
+  - [0xAC900, bin, ovl1_data]
+- name: ovl5
   type: code
-  start: 301980
-  vram: 2148145484
+  start: 0xB1B40
+  vram: 0x80151100
+  bss_size: 0xC80
+  exclusive_ram_id: s80151100
   subsegments:
-  - [301980, c, code_800A194C]
-- {type: bin, start: 419376}
-- name: code_800F61A0
+  - [0xB1B40, c, ovl5]
+  - [0xF0D50, bin, ovl5_data]
+- name: ovl2
   type: code
-  start: 519184
-  vram: 2148491680
+  start: 0xF8630
+  vram: 0x80151100
+  bss_size: 0xB0
+  exclusive_ram_id: s80151100
   subsegments:
-  - [519184, c, code_800F61A0]
-- {type: bin, start: 706816}
-- name: code_801290DC
+  - [0xF8630, c, ovl2]
+  - [0x1014F0, bin, ovl2_data]
+- name: ovl3
   type: code
-  start: 727884
-  vram: 2148700380
+  start: 0x103BB0
+  vram: 0x8015C740
+  bss_size: 0xE40
+  exclusive_ram_id: s8015C740
   subsegments:
-  - [727884, c, code_801290DC]
-- {type: bin, start: 750080}
-- name: code_80142104
+  - [0x103BB0, c, ovl3]
+  - [0x12D410, bin, ovl3_data]
+- name: ovl4
   type: code
-  start: 959316
-  vram: 2148802820
+  start: 0x135490
+  vram: 0x80151100
+  bss_size: 0x270
+  exclusive_ram_id: s80151100
   subsegments:
-  - [959316, c, code_80142104]
-- {type: bin, start: 959328}
-- name: code_80143978
+  - [0x135490, c, ovl4]
+  - [0x139150, bin, ovl4_data]
+- name: ovl6
   type: code
-  start: 965576
-  vram: 2148809080
+  start: 0x13E8F0
+  vram: 0x80198880
+  bss_size: 0x2590
+  exclusive_ram_id: s80198880
   subsegments:
-  - [965576, c, code_80143978]
-- {type: bin, start: 965744}
-- name: code_8015110C
+  - [0x13E8F0, c, ovl6]
+  - [0x168840, bin, ovl6_data]
+- name: ovl7
   type: code
-  start: 1017404
-  vram: 2148864268
+  start: 0x174740
+  vram: 0x801D0C60
+  bss_size: 0x10
+  exclusive_ram_id: s801D0C60
   subsegments:
-  - [1017404, c, code_8015110C]
-- {type: bin, start: 1053936}
-- name: code_8015C740
+  - [0x174740, c, ovl7]
+  - [0x17B360, bin, ovl7_data]
+- name: ovl8
   type: code
-  start: 1063856
-  vram: 2148910912
+  start: 0x17ECB0
+  vram: 0x801D0C60
+  bss_size: 0x10
+  exclusive_ram_id: s801D0C60
   subsegments:
-  - [1063856, c, code_8015C740]
-- {type: bin, start: 1090208}
-- name: code_80163CC0
+  - [0x17ECB0, c, ovl8]
+  - [0x1C9B00, bin, ovl8_data]
+- name: ovl9
   type: code
-  start: 1093936
-  vram: 2148940992
+  start: 0x1CBF50
+  vram: 0x801DB1E0
+  bss_size: 0x80
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1093936, c, code_80163CC0]
-- {type: bin, start: 1121264}
-- name: code_8016A974
+  - [0x1CBF50, c, ovl9]
+  - [0x1E4160, bin, ovl9_data]
+- name: ovl10
   type: code
-  start: 1125316
-  vram: 2148968820
+  start: 0x1E5AA0
+  vram: 0x801DB1E0
+  bss_size: 0x30
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1125316, c, code_8016A974]
-- {type: bin, start: 1131552}
-- name: code_8016E650
+  - [0x1E5AA0, c, ovl10]
+  - [0x1EB3C0, bin, ovl10_data]
+- name: ovl11
   type: code
-  start: 1137344
-  vram: 2148984400
+  start: 0x1EB520
+  vram: 0x801DB1E0
+  bss_size: 0x10
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1137344, c, code_8016E650]
-- {type: bin, start: 1233936}
-- name: code_8018D248
+  - [0x1EB520, c, ovl11]
+  - [0x1F2DE0, bin, ovl11_data]
+- name: ovl12
   type: code
-  start: 1266840
-  vram: 2149110344
+  start: 0x1F3160
+  vram: 0x801DB1E0
+  bss_size: 0x10
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1266840, c, code_8018D248]
-- {type: bin, start: 1282384}
-- name: code_80198880
+  - [0x1F3160, c, ovl12]
+  - [0x1FDA00, bin, ovl12_data]
+- name: ovl13
   type: code
-  start: 1304824
-  vram: 2149156992
+  start: 0x1FDDD0
+  vram: 0x801DB1E0
+  bss_size: 0x10
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1304824, c, code_80198880]
-- {type: bin, start: 1365408}
-- name: code_801D0C60
+  - [0x1FDDD0, c, ovl13]
+  - [0x205A90, bin, ovl13_data]
+- name: ovl14
   type: code
-  start: 1525568
-  vram: 2149387360
+  start: 0x205D40
+  vram: 0x801DB1E0
+  bss_size: 0x10
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1525568, c, code_801D0C60]
-- {type: bin, start: 1553248}
-- name: code_801DB1E0
+  - [0x205D40, c, ovl14]
+  - [0x210FB0, bin, ovl14_data]
+- name: ovl15
   type: code
-  start: 1883984
-  vram: 2149429728
+  start: 0x211490
+  vram: 0x801DB1E0
+  bss_size: 0x110
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1883984, c, code_801DB1E0]
-- {type: bin, start: 1982816}
-- name: code_8023D85C
+  - [0x211490, c, ovl15]
+  - [0x225770, bin, ovl15_data]
+- name: ovl16
   type: code
-  start: 1989292
-  vram: 2149832796
+  start: 0x2263D0
+  vram: 0x801DB1E0
+  bss_size: 0x70
+  exclusive_ram_id: s801DB1E0
   subsegments:
-  - [1989292, c, code_8023D85C]
-- {type: bin, start: 2056400}
-- name: code_8024EFC4
+  - [0x2263D0, c, ovl16]
+  - [0x230050, bin, ovl16_data]
+- name: ovl18
   type: code
-  start: 2060820
-  vram: 2149904324
+  start: 0x2308C0
+  vram: 0x8021DF20
+  bss_size: 0xB0
+  exclusive_ram_id: s8021DF20
   subsegments:
-  - [2060820, c, code_8024EFC4]
-- {type: bin, start: 2061648}
-- name: code_80250658
+  - [0x2308C0, c, ovl18]
+  - [0x239D80, bin, ovl18_data]
+- name: ovl17
   type: code
-  start: 2066600
-  vram: 2149910104
+  start: 0x23E630
+  vram: 0x8021DF20
+  bss_size: 0xA0
+  exclusive_ram_id: s8021DF20
   subsegments:
-  - [2066600, c, code_80250658]
-- {type: bin, start: 2334080}
-- name: code_802963E8
+  - [0x23E630, c, ovl17]
+  - [0x24F750, bin, ovl17_data]
+- name: ovl19
   type: code
-  start: 2352696
-  vram: 2150196200
+  start: 0x2501C0
+  vram: 0x80300000
+  bss_size: 0xD0
+  exclusive_ram_id: s80300000
   subsegments:
-  - [2352696, c, code_802963E8]
-- {type: bin, start: 2425504}
-- [33554432]
+  - [0x2501C0, c, ovl19]
+  - [0x2502A0, bin, ovl19_data]
+- {type: bin, start: 0x250320}
+- [0x2000000]

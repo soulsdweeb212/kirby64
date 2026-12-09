@@ -17,11 +17,9 @@ Reading the result: DIFFERS lists each word that isn't the ROM's. In a jump tabl
 goes to: relabel the cases so each value reaches the body the ROM's word names. Anything else is usually a constant: use
 the ROM's value. CAN'T CHECK means a relocation this script doesn't resolve.
 
-Where things are: own data is at the address the original code loads it from, which is the module's real address.
-build.py places code at splat's address for its segment (splat.yaml), and for a few segments that address is wrong;
-their calls still match through the fixed-address names in build.json. REAL_VRAM gives those segments' real address
-(found from their jump tables, which hold real code addresses). A segment's data comes after its code in the ROM, in the
-"raw" blob splat leaves after it, at the same distance from its address."""
+Where things are: own data is at the address the original code loads it from. Every segment is at its real address
+(splat.yaml follows the game's own overlay table), and a segment's data comes after its code in the ROM, in the
+"raw" blob splat leaves after it (an overlay's `_data`), at the same distance from its address."""
 import json, struct, sys
 from pathlib import Path
 
@@ -33,19 +31,6 @@ B = json.loads((root / "build.json").read_text())
 rom = (root / B["image"]).read_bytes()
 R_MIPS_32, R_MIPS_HI16, R_MIPS_LO16 = 2, 5, 6
 OWN = (".rodata", ".data", ".sdata", ".rdata", ".lit4", ".lit8")
-REAL_VRAM = {  # segment -> its real address, where splat's is wrong
-    "code_801290DC": 0x8015110C,  # (func_80129E64's jump table); the same address as code_8015110C: an overlay
-    "code_802963E8": 0x8021DF28,  # (func_8029EF68's jump table)
-    "code_8018D248": 0x80151108,  # (func_8018EFE8's jump table); 4 bytes from code_8015110C's address: an overlay there
-    # code_80198880's addresses in data, pointers and jump tables are 8 bytes above the map's: its 19 fixed-address
-    # function names are each a function's start + 8, and 49 of 52 table entries are 8 bytes into a case body. Only
-    # its calls (jal) use the map's addresses.
-    "code_80198880": 0x80198888,
-}
-# Segments whose real address isn't known yet, so their data can't be found in the ROM: they aren't checked. Their
-# calls (jal) don't reach their own functions at the map's address; they point to about 0x801C25F8 and 0x801DB1EC,
-# but the data their code loads falls inside the code there, so each is probably several overlays.
-UNKNOWN_VRAM = {"code_80250658", "code_8023D85C"}
 SEGS = {s["name"]: s for s in B["segments"]}
 FNS = {f["name"]: f for f in B["functions"]}
 
@@ -53,7 +38,7 @@ FNS = {f["name"]: f for f in B["functions"]}
 def delta(fn: dict) -> int:
     """Real address minus ROM offset, for fn's segment."""
     seg = SEGS[fn["seg"]]
-    return REAL_VRAM.get(seg["name"], seg["vram"]) - seg["start"]
+    return seg["vram"] - seg["start"]
 
 with open(root / "build" / "game.elf", "rb") as fh:
     linked = {s.name: s["st_value"] for s in ELFFile(fh).get_section_by_name(".symtab").iter_symbols()
@@ -179,7 +164,7 @@ def check(fn: dict, obj: Path) -> list[str]:
 
 
 def main() -> None:
-    ok, bad, unplaced, unknown = 0, [], [], []
+    ok, bad, unplaced = 0, [], []
     for fn in B["functions"]:
         c = fn.get("c") or f"src/{fn['seg']}/{fn['name']}.c"
         if not (root / c).exists():
@@ -193,9 +178,6 @@ def main() -> None:
             if secs:
                 unplaced.append(f"{fn['name']} ({', '.join(secs)})")
             continue
-        if fn["seg"] in UNKNOWN_VRAM:
-            unknown.append(fn["name"])
-            continue
         problems = check(fn, obj)
         if problems:
             bad.append((fn["name"], problems))
@@ -206,8 +188,6 @@ def main() -> None:
         print(f"  {name}:")
         for p in problems:
             print(f"    {p}")
-    if unknown:
-        print(f"{len(unknown)} functions not checked: their segment's real address is unknown (UNKNOWN_VRAM)")
     if unplaced:
         print(f"{len(unplaced)} functions have data the build doesn't place (their code doesn't use it):")
         for u in unplaced:

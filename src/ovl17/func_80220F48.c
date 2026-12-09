@@ -1,0 +1,17 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern u8 D_800E7880[];
+extern char D_8022F0E8[], D_8022F13C[], D_8022F144[];
+extern s32 D_800D71F8;
+extern s32 D_800E98E0[];
+extern s32 D_800EC2E0[];
+void func_800A447C(u8, s32, char *);
+s32 D_8021E2D0(s32, s32);
+
+void func_80220F48(s32 arg0) {
+    func_800A447C(D_800E7880[*D_8004A7C4], 4, D_8022F0E8);
+}
+
+
+

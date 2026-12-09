@@ -593,8 +593,11 @@ def check(name: str, record: bool = True) -> bool:
 
 
 def area(fn: dict) -> str:
-    overlay = next((s.get("overlay") for s in B["segments"] if s.get("end") and s["start"] <= fn["rom"] < s["end"]), None)
-    return f"overlay {overlay}" if overlay else "main"
+    seg = next((s for s in B["segments"] if s.get("end") and s["start"] <= fn["rom"] < s["end"]), {})
+    overlay = seg.get("overlay")
+    if overlay is None and re.fullmatch(r"ovl\d+", seg.get("name", "")):
+        overlay = int(seg["name"][3:])  # (an overlay that never shares its addresses is a plain segment)
+    return f"overlay {overlay}" if overlay is not None else "main"
 
 
 def progress_table() -> tuple[list[str], list[dict]]:
@@ -613,7 +616,7 @@ def progress_table() -> tuple[list[str], list[dict]]:
         if not done:
             left.append({**fn, "size": size})
     lines = [f"  {key:<10} {r[0]:>5} / {r[1]:<5} functions ({100 * r[0] / r[1]:5.1f}%)   {100 * r[2] / r[3]:5.1f}% of its code"
-             for key, r in sorted(rows.items(), key=lambda kv: (kv[0] == "total", kv[0]))]
+             for key, r in sorted(rows.items(), key=lambda kv: (kv[0] == "total", kv[0] != "main", int(kv[0].split()[-1]) if kv[0].startswith("overlay") else 0))]
     return lines, left
 
 

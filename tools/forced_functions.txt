@@ -1,0 +1,12 @@
+# Functions splat can't find by itself: an empty function (jr ra; nop) right after another function's jr ra, that no
+# branch reaches and no jal calls (the game reaches it through a pointer), so splat counts it as part of the function
+# before. tools/make_map.py gives each one a start of its own. Format: segment address  # the function it follows
+ovl2 0x801555EC  # after func_801555AC
+ovl2 0x80158188  # after func_80158120
+ovl3 0x8015CB74  # after func_8015C9B4
+ovl3 0x8015CE6C  # after func_8015CD00
+ovl3 0x80160504  # after func_80160120
+ovl3 0x80160A70  # after func_80160A20
+ovl3 0x80161424  # after func_801613C0
+ovl3 0x80174624  # after func_80174368
+ovl3 0x8017AEE0  # after func_8017AD54
