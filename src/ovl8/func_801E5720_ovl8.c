@@ -1,0 +1,37 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern s32 D_800DDC50[];
+extern void *D_800DEF90[];
+extern void *D_800DF150[];
+extern u8 D_800E7880[];
+extern s32 D_800E8AE0[];
+extern f32 D_800EADE0[];
+void func_800A447C(s32, s32, void *);
+void func_800B6A2C(s32 arg0);
+void func_801A0D50(void *);
+void func_801A6C10(s32 arg0);
+void func_801E5A74_ovl8(s32 arg0);
+
+extern s32 D_8021BEE0;
+extern s32 D_8021BEF0;
+extern s32 func_801E5858_ovl8;
+
+void func_801E5720_ovl8(s32 arg0) {
+    s32 var_v0;
+
+    D_800DEF90[*D_8004A7C4] = func_800B6A2C;
+    D_800DF150[*D_8004A7C4] = func_801E5A74_ovl8;
+    func_801A0D50(&func_801E5858_ovl8);
+    D_800EADE0[*D_8004A7C4] = 1.0f;
+    var_v0 = *D_8004A7C4;
+    if (D_800E8AE0[var_v0] & 1) {
+        D_800DDC50[var_v0] = -1;
+        func_801A6C10(arg0);
+        var_v0 = *D_8004A7C4;
+    }
+    func_800A447C((s32) D_800E7880[var_v0], 4, &D_8021BEE0);
+loop_3:
+    func_800A447C(D_800DDC50[*D_8004A7C4], 0xB, &D_8021BEF0);
+    goto loop_3;
+}

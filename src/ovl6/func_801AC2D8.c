@@ -1,0 +1,16 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern void *D_800DF150[];
+void func_8000B6BC(s32);
+void func_800B19F4(s32, s32);
+void func_8019BB58(void);
+void func_8019D958(u16);
+
+void func_801AC2D8(s32 arg0) {
+    D_800DF150[(*(s32 *)((u8 *)(D_8004A7C4) + 0))] = NULL;
+    func_800B19F4(0x7D, (*(s32 *)((u8 *)(D_8004A7C4) + 0)));
+    func_8019BB58();
+    func_8000B6BC(0xF);
+    func_8019D958((*(u16 *)((u8 *)(D_8004A7C4) + 2)));
+}
