@@ -1,0 +1,13 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern f32 D_800E64D0[];
+extern f32 D_800E6A10[];
+extern u8 D_800E7880[];
+extern f32 D_800EAC20[];
+extern f32 D_8021BDB8[];
+
+void func_801DF220_ovl8(s32 arg0) {
+    D_800E6A10[*D_8004A7C4] = -D_800E6A10[*D_8004A7C4];
+    D_800E64D0[*D_8004A7C4] = D_800E6A10[*D_8004A7C4] * (D_8021BDB8[D_800E7880[*D_8004A7C4]] * D_800EAC20[*D_8004A7C4]);
+}
