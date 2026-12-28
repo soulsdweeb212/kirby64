@@ -1,0 +1,26 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern s32 D_800DDC50[];
+extern f32 D_800E2790[];
+extern f32 D_800E4010[];
+extern f32 D_800E4390[];
+extern s32 D_800E5F90[];
+extern f32 D_800E6A10[];
+extern f32 D_800E6BD0[];
+extern s32 D_800E98E0[];
+extern s32 D_800E9AA0[];
+extern f32 D_800EA6E0[];
+extern f32 D_800EA8A0[];
+
+
+void func_801EAE1C_ovl8(s32 arg0) {
+    D_800E6A10[*D_8004A7C4] = 1.0f;
+    D_800E98E0[*D_8004A7C4] = D_800E5F90[*D_8004A7C4];
+    D_800EA6E0[*D_8004A7C4] = D_800E6BD0[*D_8004A7C4];
+    D_800EA8A0[*D_8004A7C4] = D_800E2790[*D_8004A7C4];
+    D_800E9AA0[*D_8004A7C4] = 0x1E;
+    D_800E4010[*D_8004A7C4] = 0.0f;
+    D_800E4390[*D_8004A7C4] = D_800E4010[*D_8004A7C4];
+    D_800DDC50[*D_8004A7C4] = 1;
+}

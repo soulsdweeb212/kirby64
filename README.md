@@ -1,7 +1,7 @@
 # Kirby64 (decompilation)
 
 A matching decompilation of Kirby64 for the Nintendo 64, started with [decompdecomp](https://github.com/n-delic/decompdecomp).
-5519 of 6558 functions (63.1% of the code) are C that compiles to exactly the original code; the rest are still assembly.
+5932 of 6558 functions (68.8% of the code) are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 ## Build

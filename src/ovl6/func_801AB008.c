@@ -1,0 +1,30 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern f32 D_800E41D0[];
+extern f32 D_800E4390[];
+extern f32 D_800E4C50[];
+extern f32 D_800EA6E0[];
+
+extern f32 D_801CE12C;
+extern f32 D_801CE130;
+extern f32 D_801CE134;
+extern f32 D_801CE138;
+extern f32 D_801CE13C;
+extern f32 D_801CE140;
+extern f32 D_801CE144;
+extern f32 D_801CE148;
+
+void func_801AB008(void) {
+    D_800E4C50[*D_8004A7C4] += 0.34906587f;
+    if (D_800E4C50[*D_8004A7C4] >= 6.2831855f) {
+        D_800E4C50[*D_8004A7C4] -= 6.2831855f;
+    }
+    D_800E41D0[*D_8004A7C4] = D_800E4C50[*D_8004A7C4];
+    if (D_800E4390[*D_8004A7C4] > 0.69813174f && D_800E4390[*D_8004A7C4] < 1.5707964f) {
+        D_800EA6E0[*D_8004A7C4] = -0.06981317f;
+    } else if (D_800E4390[*D_8004A7C4] < 5.585054f && D_800E4390[*D_8004A7C4] > 1.5707964f) {
+        D_800EA6E0[*D_8004A7C4] = 0.06981317f;
+    }
+    D_800E4390[*D_8004A7C4] += D_800EA6E0[*D_8004A7C4];
+}
