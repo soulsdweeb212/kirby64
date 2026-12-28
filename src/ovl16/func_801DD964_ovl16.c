@@ -1,0 +1,57 @@
+#include "common.h"
+
+extern s32 *D_8004A7C4;
+extern s32 D_800D709C;
+extern s32 D_800DDC50[];
+extern void *D_800DEF90[];
+extern s32 D_800E0D50[];
+extern f32 D_800E4010[];
+extern f32 D_800E41D0[];
+extern f32 D_800E4390[];
+extern f32 D_800E7B20[];
+extern s32 D_800E8E60[];
+extern s32 D_800E98E0[];
+extern s32 D_800E9AA0[];
+extern s32 D_800E9C60[];
+extern s32 D_800E9E20[];
+extern s32 D_800E9FE0[];
+extern s32 D_800EA1A0[];
+extern s32 D_800EA360[];
+extern s32 D_800EA520[];
+extern f32 D_800EA6E0[];
+extern f32 D_800EA8A0[];
+extern f32 D_800EAA60[];
+extern f32 D_800EAC20[];
+extern f32 D_800EADE0[];
+extern f32 D_800EAFA0[];
+void func_800B4924(void);
+
+void func_801DDB8C_ovl16();
+
+void func_801DD964_ovl16(s32 arg0) {
+
+    D_800DEF90[*D_8004A7C4] = func_800B4924;
+    D_800E8E60[*D_8004A7C4] = 1;
+    D_800EA6E0[*D_8004A7C4] = 0.0f;
+    D_800E4010[*D_8004A7C4] = D_800EA6E0[*D_8004A7C4];
+    D_800EA8A0[*D_8004A7C4] = 0.0f;
+    D_800E41D0[*D_8004A7C4] = D_800EA8A0[*D_8004A7C4];
+    D_800EAA60[*D_8004A7C4] = 0.0f;
+    D_800E4390[*D_8004A7C4] = D_800EAA60[*D_8004A7C4];
+    D_800E98E0[*D_8004A7C4] = 0;
+    D_800E9AA0[*D_8004A7C4] = 0;
+    D_800E9C60[*D_8004A7C4] = 0;
+    D_800E9E20[*D_8004A7C4] = 0;
+    D_800E9FE0[*D_8004A7C4] = 0;
+    D_800EA1A0[*D_8004A7C4] = 0;
+    D_800EA360[*D_8004A7C4] = 0;
+    D_800EA520[*D_8004A7C4] = 0;
+    D_800EAC20[*D_8004A7C4] = 0;
+    D_800EADE0[*D_8004A7C4] = 0;
+    D_800EAFA0[*D_8004A7C4] = 0;
+    D_800D709C = 0;
+    D_800E7B20[*D_8004A7C4] = 60.0f;
+    D_800E0D50[*D_8004A7C4] = -1;
+    D_800DDC50[*D_8004A7C4] = 0;
+    func_801DDB8C_ovl16(arg0, D_800EA6E0, D_800EA8A0, D_800EAA60);
+}
