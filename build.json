@@ -6197,7 +6197,9 @@
    "seg": "main",
    "vram": 2147614052,
    "rom": 133476,
-   "asm": "asm/nonmatchings/main/func_8001FD64.s"
+   "asm": "asm/nonmatchings/main/func_8001FD64.s",
+   "c": "src/main/func_8001FD64.c",
+   "own": {}
   },
   {
    "name": "func_80020878",
@@ -11738,7 +11740,11 @@
    "seg": "ovl0",
    "vram": 2148192672,
    "rom": 349168,
-   "asm": "asm/nonmatchings/ovl0/func_800AD1A0.s"
+   "asm": "asm/nonmatchings/ovl0/func_800AD1A0.s",
+   "c": "src/ovl0/func_800AD1A0.c",
+   "own": {
+    ".rodata": 2148361876
+   }
   },
   {
    "name": "func_800ADD14",
@@ -17253,7 +17259,11 @@
    "seg": "ovl1",
    "vram": 2148611016,
    "rom": 638520,
-   "asm": "asm/nonmatchings/ovl1/func_801133C8.s"
+   "asm": "asm/nonmatchings/ovl1/func_801133C8.s",
+   "c": "src/ovl1/func_801133C8.c",
+   "own": {
+    ".rodata": 2148699360
+   }
   },
   {
    "name": "func_80113F08",
@@ -24618,7 +24628,11 @@
    "seg": "ovl5",
    "vram": 2149079708,
    "rom": 943324,
-   "asm": "asm/nonmatchings/ovl5/func_80185A9C_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_80185A9C_ovl5.s",
+   "c": "src/ovl5/func_80185A9C_ovl5.c",
+   "own": {
+    ".rodata": 2149152760
+   }
   },
   {
    "name": "func_80186248_ovl5",
@@ -27740,7 +27754,11 @@
    "seg": "ovl3",
    "vram": 2149010144,
    "rom": 1163088,
-   "asm": "asm/nonmatchings/ovl3/func_80174AE0.s"
+   "asm": "asm/nonmatchings/ovl3/func_80174AE0.s",
+   "c": "src/ovl3/func_80174AE0.c",
+   "own": {
+    ".rodata": 2149112936
+   }
   },
   {
    "name": "func_80175518",
@@ -57404,7 +57422,11 @@
    "seg": "ovl16",
    "vram": 2149448380,
    "rom": 2272428,
-   "asm": "asm/nonmatchings/ovl16/func_801DFABC_ovl16.s"
+   "asm": "asm/nonmatchings/ovl16/func_801DFABC_ovl16.s",
+   "c": "src/ovl16/func_801DFABC_ovl16.c",
+   "own": {
+    ".rodata": 2149471828
+   }
   },
   {
    "name": "func_801E069C_ovl16",
@@ -60176,7 +60198,11 @@
    "seg": "ovl17",
    "vram": 2149724672,
    "rom": 2373904,
-   "asm": "asm/nonmatchings/ovl17/func_80223200.s"
+   "asm": "asm/nonmatchings/ovl17/func_80223200.s",
+   "c": "src/ovl17/func_80223200.c",
+   "own": {
+    ".rodata": 2149775328
+   }
   },
   {
    "name": "func_80223E68",
@@ -60226,7 +60252,11 @@
    "seg": "ovl17",
    "vram": 2149730496,
    "rom": 2379728,
-   "asm": "asm/nonmatchings/ovl17/func_802248C0.s"
+   "asm": "asm/nonmatchings/ovl17/func_802248C0.s",
+   "c": "src/ovl17/func_802248C0.c",
+   "own": {
+    ".rodata": 2149775448
+   }
   },
   {
    "name": "func_80225620",
