@@ -43875,7 +43875,9 @@
    "seg": "ovl8",
    "vram": 2149602024,
    "rom": 1782584,
-   "asm": "asm/nonmatchings/ovl8/func_802052E8_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_802052E8_ovl8.s",
+   "c": "src/ovl8/func_802052E8_ovl8.c",
+   "own": {}
   },
   {
    "name": "func_80205360_ovl8",
@@ -53483,7 +53485,9 @@
    "seg": "ovl12",
    "vram": 2149437828,
    "rom": 2052356,
-   "asm": "asm/nonmatchings/ovl12/func_801DD184_ovl12.s"
+   "asm": "asm/nonmatchings/ovl12/func_801DD184_ovl12.s",
+   "c": "src/ovl12/func_801DD184_ovl12.c",
+   "own": {}
   },
   {
    "name": "func_801DD3A8_ovl12",
