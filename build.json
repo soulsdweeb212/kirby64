@@ -4507,7 +4507,11 @@
    "seg": "main",
    "vram": 2147562240,
    "rom": 81664,
-   "asm": "asm/nonmatchings/main/func_80013300.s"
+   "asm": "asm/nonmatchings/main/func_80013300.s",
+   "c": "src/main/func_80013300.c",
+   "own": {
+    ".rodata": 2147748716
+   }
   },
   {
    "name": "func_800140FC",
@@ -4703,7 +4707,9 @@
    "seg": "main",
    "vram": 2147571852,
    "rom": 91276,
-   "asm": "asm/nonmatchings/main/func_8001588C.s"
+   "asm": "asm/nonmatchings/main/func_8001588C.s",
+   "c": "src/main/func_8001588C.c",
+   "own": {}
   },
   {
    "name": "func_80015BCC",
@@ -10997,7 +11003,9 @@
    "seg": "ovl0",
    "vram": 2148176008,
    "rom": 332504,
-   "asm": "asm/nonmatchings/ovl0/func_800A9088.s"
+   "asm": "asm/nonmatchings/ovl0/func_800A9088.s",
+   "c": "src/ovl0/func_800A9088.c",
+   "own": {}
   },
   {
    "name": "func_800A9250",
@@ -13452,7 +13460,9 @@
    "seg": "ovl0",
    "vram": 2148242136,
    "rom": 398632,
-   "asm": "asm/nonmatchings/ovl0/func_800B92D8.s"
+   "asm": "asm/nonmatchings/ovl0/func_800B92D8.s",
+   "c": "src/ovl0/func_800B92D8.c",
+   "own": {}
   },
   {
    "name": "func_800B94FC",
@@ -14822,7 +14832,11 @@
    "seg": "ovl1",
    "vram": 2148509996,
    "rom": 537500,
-   "asm": "asm/nonmatchings/ovl1/func_800FA92C.s"
+   "asm": "asm/nonmatchings/ovl1/func_800FA92C.s",
+   "c": "src/ovl1/func_800FA92C.c",
+   "own": {
+    ".rodata": 2148698124
+   }
   },
   {
    "name": "func_800FAC74",
@@ -15273,7 +15287,11 @@
    "seg": "ovl1",
    "vram": 2148524372,
    "rom": 551876,
-   "asm": "asm/nonmatchings/ovl1/func_800FE154.s"
+   "asm": "asm/nonmatchings/ovl1/func_800FE154.s",
+   "c": "src/ovl1/func_800FE154.c",
+   "own": {
+    ".rodata": 2148698512
+   }
   },
   {
    "name": "func_800FEE6C",
@@ -16489,7 +16507,9 @@
    "seg": "ovl1",
    "vram": 2148582004,
    "rom": 609508,
-   "asm": "asm/nonmatchings/ovl1/func_8010C274.s"
+   "asm": "asm/nonmatchings/ovl1/func_8010C274.s",
+   "c": "src/ovl1/func_8010C274.c",
+   "own": {}
   },
   {
    "name": "func_8010C608",
@@ -21011,7 +21031,11 @@
    "seg": "ovl1",
    "vram": 2148656456,
    "rom": 683960,
-   "asm": "asm/nonmatchings/ovl1/func_8011E548.s"
+   "asm": "asm/nonmatchings/ovl1/func_8011E548.s",
+   "c": "src/ovl1/func_8011E548.c",
+   "own": {
+    ".rodata": 2148699944
+   }
   },
   {
    "name": "func_8011E978",
@@ -21974,7 +21998,11 @@
    "seg": "ovl5",
    "vram": 2148886456,
    "rom": 750072,
-   "asm": "asm/nonmatchings/ovl5/func_801567B8_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_801567B8_ovl5.s",
+   "c": "src/ovl5/func_801567B8_ovl5.c",
+   "own": {
+    ".rodata": 2149150488
+   }
   },
   {
    "name": "func_80157738_ovl5",
@@ -22320,7 +22348,11 @@
    "seg": "ovl5",
    "vram": 2148901964,
    "rom": 765580,
-   "asm": "asm/nonmatchings/ovl5/func_8015A44C_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8015A44C_ovl5.s",
+   "c": "src/ovl5/func_8015A44C_ovl5.c",
+   "own": {
+    ".rodata": 2149150652
+   }
   },
   {
    "name": "func_8015A92C_ovl5",
@@ -22336,7 +22368,9 @@
    "seg": "ovl5",
    "vram": 2148903416,
    "rom": 767032,
-   "asm": "asm/nonmatchings/ovl5/func_8015A9F8_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8015A9F8_ovl5.s",
+   "c": "src/ovl5/func_8015A9F8_ovl5.c",
+   "own": {}
   },
   {
    "name": "func_8015AC90_ovl5",
@@ -22381,7 +22415,11 @@
    "seg": "ovl5",
    "vram": 2148906844,
    "rom": 770460,
-   "asm": "asm/nonmatchings/ovl5/func_8015B75C_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8015B75C_ovl5.s",
+   "c": "src/ovl5/func_8015B75C_ovl5.c",
+   "own": {
+    ".rodata": 2149150816
+   }
   },
   {
    "name": "func_8015BBE4_ovl5",
@@ -22408,7 +22446,9 @@
    "seg": "ovl5",
    "vram": 2148911092,
    "rom": 774708,
-   "asm": "asm/nonmatchings/ovl5/func_8015C7F4_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8015C7F4_ovl5.s",
+   "c": "src/ovl5/func_8015C7F4_ovl5.c",
+   "own": {}
   },
   {
    "name": "func_8015CC84_ovl5",
@@ -22491,7 +22531,11 @@
    "seg": "ovl5",
    "vram": 2148920620,
    "rom": 784236,
-   "asm": "asm/nonmatchings/ovl5/func_8015ED2C_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8015ED2C_ovl5.s",
+   "c": "src/ovl5/func_8015ED2C_ovl5.c",
+   "own": {
+    ".rodata": 2149150880
+   }
   },
   {
    "name": "func_8015F950_ovl5",
@@ -23164,7 +23208,11 @@
    "seg": "ovl5",
    "vram": 2148971536,
    "rom": 835152,
-   "asm": "asm/nonmatchings/ovl5/func_8016B410_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8016B410_ovl5.s",
+   "c": "src/ovl5/func_8016B410_ovl5.c",
+   "own": {
+    ".rodata": 2149151312
+   }
   },
   {
    "name": "func_8016B74C_ovl5",
@@ -24113,7 +24161,11 @@
    "seg": "ovl5",
    "vram": 2149032848,
    "rom": 896464,
-   "asm": "asm/nonmatchings/ovl5/func_8017A390_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8017A390_ovl5.s",
+   "c": "src/ovl5/func_8017A390_ovl5.c",
+   "own": {
+    ".rodata": 2149152152
+   }
   },
   {
    "name": "func_8017B068_ovl5",
@@ -24265,7 +24317,11 @@
    "seg": "ovl5",
    "vram": 2149048160,
    "rom": 911776,
-   "asm": "asm/nonmatchings/ovl5/func_8017DF60_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8017DF60_ovl5.s",
+   "c": "src/ovl5/func_8017DF60_ovl5.c",
+   "own": {
+    ".rodata": 2149152396
+   }
   },
   {
    "name": "func_8017E074_ovl5",
@@ -24310,7 +24366,9 @@
    "seg": "ovl5",
    "vram": 2149050892,
    "rom": 914508,
-   "asm": "asm/nonmatchings/ovl5/func_8017EA0C_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8017EA0C_ovl5.s",
+   "c": "src/ovl5/func_8017EA0C_ovl5.c",
+   "own": {}
   },
   {
    "name": "func_8017EDDC_ovl5",
@@ -24852,7 +24910,11 @@
    "seg": "ovl5",
    "vram": 2149118824,
    "rom": 982440,
-   "asm": "asm/nonmatchings/ovl5/func_8018F368_ovl5.s"
+   "asm": "asm/nonmatchings/ovl5/func_8018F368_ovl5.s",
+   "c": "src/ovl5/func_8018F368_ovl5.c",
+   "own": {
+    ".rodata": 2149153716
+   }
   },
   {
    "name": "func_80151100",
@@ -26468,7 +26530,9 @@
    "seg": "ovl3",
    "vram": 2148937264,
    "rom": 1090208,
-   "asm": "asm/nonmatchings/ovl3/func_80162E30.s"
+   "asm": "asm/nonmatchings/ovl3/func_80162E30.s",
+   "c": "src/ovl3/func_80162E30.c",
+   "own": {}
   },
   {
    "name": "func_80163CC0",
@@ -27079,7 +27143,11 @@
    "seg": "ovl3",
    "vram": 2148968308,
    "rom": 1121252,
-   "asm": "asm/nonmatchings/ovl3/func_8016A774.s"
+   "asm": "asm/nonmatchings/ovl3/func_8016A774.s",
+   "c": "src/ovl3/func_8016A774.c",
+   "own": {
+    ".rodata": 2149111620
+   }
   },
   {
    "name": "func_8016B754",
@@ -30420,7 +30488,11 @@
    "seg": "ovl4",
    "vram": 2148877864,
    "rom": 1280440,
-   "asm": "asm/nonmatchings/ovl4/func_80154628_ovl4.s"
+   "asm": "asm/nonmatchings/ovl4/func_80154628_ovl4.s",
+   "c": "src/ovl4/func_80154628_ovl4.c",
+   "own": {
+    ".bss": 2148902256
+   }
   },
   {
    "name": "func_80154690_ovl4",
@@ -32385,7 +32457,11 @@
    "seg": "ovl6",
    "vram": 2149217572,
    "rom": 1365396,
-   "asm": "asm/nonmatchings/ovl6/func_801A7524.s"
+   "asm": "asm/nonmatchings/ovl6/func_801A7524.s",
+   "c": "src/ovl6/func_801A7524.c",
+   "own": {
+    ".rodata": 2149376080
+   }
   },
   {
    "name": "func_801A8BAC",
@@ -36318,7 +36394,11 @@
    "seg": "ovl7",
    "vram": 2149408648,
    "rom": 1546856,
-   "asm": "asm/nonmatchings/ovl7/func_801D5F88.s"
+   "asm": "asm/nonmatchings/ovl7/func_801D5F88.s",
+   "c": "src/ovl7/func_801D5F88.c",
+   "own": {
+    ".rodata": 2149429668
+   }
   },
   {
    "name": "func_801D6534",
@@ -37272,7 +37352,11 @@
    "seg": "ovl8",
    "vram": 2149418272,
    "rom": 1598832,
-   "asm": "asm/nonmatchings/ovl8/func_801D8520_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_801D8520_ovl8.s",
+   "c": "src/ovl8/func_801D8520_ovl8.c",
+   "own": {
+    ".rodata": 2149699308
+   }
   },
   {
    "name": "func_801D8C80_ovl8",
@@ -38645,7 +38729,9 @@
    "seg": "ovl8",
    "vram": 2149463416,
    "rom": 1643976,
-   "asm": "asm/nonmatchings/ovl8/func_801E3578_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_801E3578_ovl8.s",
+   "c": "src/ovl8/func_801E3578_ovl8.c",
+   "own": {}
   },
   {
    "name": "func_801E38F0_ovl8",
@@ -38697,14 +38783,20 @@
    "seg": "ovl8",
    "vram": 2149466084,
    "rom": 1646644,
-   "asm": "asm/nonmatchings/ovl8/func_801E3FE4_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_801E3FE4_ovl8.s",
+   "c": "src/ovl8/func_801E3FE4_ovl8.c",
+   "own": {}
   },
   {
    "name": "func_801E429C_ovl8",
    "seg": "ovl8",
    "vram": 2149466780,
    "rom": 1647340,
-   "asm": "asm/nonmatchings/ovl8/func_801E429C_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_801E429C_ovl8.s",
+   "c": "src/ovl8/func_801E429C_ovl8.c",
+   "own": {
+    ".rodata": 2149699540
+   }
   },
   {
    "name": "func_801E4A1C_ovl8",
@@ -39329,7 +39421,11 @@
    "seg": "ovl8",
    "vram": 2149487324,
    "rom": 1667884,
-   "asm": "asm/nonmatchings/ovl8/func_801E92DC_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_801E92DC_ovl8.s",
+   "c": "src/ovl8/func_801E92DC_ovl8.c",
+   "own": {
+    ".rodata": 2149699772
+   }
   },
   {
    "name": "func_801E9648_ovl8",
@@ -44227,7 +44323,11 @@
    "seg": "ovl8",
    "vram": 2149612020,
    "rom": 1792580,
-   "asm": "asm/nonmatchings/ovl8/func_802079F4_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_802079F4_ovl8.s",
+   "c": "src/ovl8/func_802079F4_ovl8.c",
+   "own": {
+    ".rodata": 2149702340
+   }
   },
   {
    "name": "func_80207B30_ovl8",
@@ -45854,7 +45954,11 @@
    "seg": "ovl8",
    "vram": 2149644456,
    "rom": 1825016,
-   "asm": "asm/nonmatchings/ovl8/func_8020F8A8_ovl8.s"
+   "asm": "asm/nonmatchings/ovl8/func_8020F8A8_ovl8.s",
+   "c": "src/ovl8/func_8020F8A8_ovl8.c",
+   "own": {
+    ".rodata": 2149702764
+   }
   },
   {
    "name": "func_8020FC14_ovl8",
@@ -50678,7 +50782,12 @@
    "seg": "ovl9",
    "vram": 2149515344,
    "rom": 1969600,
-   "asm": "asm/nonmatchings/ovl9/func_801F0050.s"
+   "asm": "asm/nonmatchings/ovl9/func_801F0050.s",
+   "c": "src/ovl9/func_801F0050.c",
+   "own": {
+    ".rodata": 2149534816,
+    ".bss": 2149535080
+   }
   },
   {
    "name": "func_801F0DD0",
@@ -61043,7 +61152,9 @@
    "seg": "ovl19",
    "vram": 2150629376,
    "rom": 2425280,
-   "asm": "asm/nonmatchings/ovl19/func_80300000.s"
+   "asm": "asm/nonmatchings/ovl19/func_80300000.s",
+   "c": "src/ovl19/func_80300000.c",
+   "own": {}
   }
  ],
  "symbols": {
@@ -67863,6 +67974,9 @@
   "D_801290DC": 2148700380,
   "D_80129120": 2148700448,
   "D_80129128": 2148700456,
-  "D_80129130": 2148700464
+  "D_80129130": 2148700464,
+  "D_8012B9A0": 2148710816,
+  "D_8012BCA8": 2148711592,
+  "func_8012BCA0": 2148711584
  }
 }
